@@ -11,13 +11,16 @@ https://github.com/TBearz97/Team-5/projects/1
 
 
 •	Torbjørn og Ole har gått spillprogrammering på FHS, Torbjørn har gjort mer i ettertid også (Unity og Unreal)
-•	Jonas er OK i det meste. 
+•	Jonas og Mikkel er OK i det meste. 
 
 Roller
 •	Torbjørn – Teamlead
 •	Jonas – kundekontakt
 •	Mikkel – testing
-•	Ole – human relations
+•	Ole – 
+•	Andrej – 
+
+
 *Legg inn kort beskrivelse på hvorfor vi valgte de gitte rollene*
 Vi har møte hver tirsdag, hvor vi vil diskutere mulige oppgaver og fordeling, og vurdere hvorvidt vi eventuelt trenger et møte til i løpet av uka. 
 
