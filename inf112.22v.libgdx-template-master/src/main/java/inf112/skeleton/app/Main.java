@@ -8,7 +8,7 @@ public class Main {
         Lwjgl3ApplicationConfiguration cfg = new Lwjgl3ApplicationConfiguration();
         cfg.setTitle("hello-world");
         cfg.setWindowedMode(480, 320);
-        System.out.println("deos it work?");
+        System.out.println("does it work?");
 
         new Lwjgl3Application(new HelloWorld(), cfg);
     }
