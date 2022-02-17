@@ -15,13 +15,12 @@ https://github.com/TBearz97/Team-5/projects/1
 
 Roller
 •	Torbjørn – Teamlead
-•	Jonas – kundekontakt
-•	Mikkel – testing
-•	Ole – 
-•	Andrej – 
+•	Jonas – Kundekontakt
+•	Mikkel – Testing
+•	Ole – Design 
+•	Andrej – Testing 
 
 
-*Legg inn kort beskrivelse på hvorfor vi valgte de gitte rollene*
 Vi har møte hver tirsdag, hvor vi vil diskutere mulige oppgaver og fordeling, og vurdere hvorvidt vi eventuelt trenger et møte til i løpet av uka. 
 
 Kort beskrivelse av prosjektet:
