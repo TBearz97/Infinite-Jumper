@@ -1,22 +1,20 @@
 package inf112.skeleton.app;
 
-import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Vector2;
 
 public abstract class Entity {
-	
+
 	protected Vector2 pos;
 	protected EntityType type;
 	protected float velocityY = 0;
 	protected GameMap  map;
 	protected boolean grounded= false;
-	
+
 	public Entity(float x, float y, EntityType type, GameMap map) {
 		this.pos= new Vector2(x,y);
 		this.type=type;
 		this.map=map;
-
 
 	}
 	public void update(float deltaTime, float gravity) {
@@ -27,18 +25,17 @@ public abstract class Entity {
 			if(velocityY<0) {
 				this.pos.y=(float) Math.floor(pos.y);
 				grounded=true;
-				
+
 			}
 			this.velocityY=0;
 		}else {
 			this.pos.y= newY;
 			grounded= false;
-			
 		}
 	}
 	public abstract void render(SpriteBatch batch);
-	
-	
+
+
 	protected boolean moveX(float amount) {
 		float newX=pos.x+amount;
 		if(!map.doesRectCollideWithMap(newX, pos.y,getWidth(),getHeight())) {
@@ -47,6 +44,24 @@ public abstract class Entity {
 		}
 		return false;
 	}
+
+	protected boolean tryNewY(float y) {
+		if(!map.doesRectCollideWithMap(pos.x, y,getWidth(),getHeight())) {
+			return true;
+		}
+		else return false;
+	}
+
+	protected boolean moveY(float amount) {
+		float newY=pos.y+amount;
+		if(!map.doesRectCollideWithMap(pos.x, newY,getWidth(),getHeight())) {
+			this.pos.y=newY;
+			return true;
+		}
+		return false;
+	}
+
+
 	public Vector2 getPos() {
 		return pos;
 	}
@@ -71,6 +86,5 @@ public abstract class Entity {
 	public float getWeight() {
 		return type.getWeight();
 	}
-
 
 }
