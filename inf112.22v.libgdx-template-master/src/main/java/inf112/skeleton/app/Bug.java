@@ -7,7 +7,7 @@ import com.badlogic.gdx.Gdx;
 
 public class Bug extends Entity{
 	
-	private static final int SPEED = 80;
+	private static final int SPEED = 40;
 	private int state = 0;
 	Texture image;
 

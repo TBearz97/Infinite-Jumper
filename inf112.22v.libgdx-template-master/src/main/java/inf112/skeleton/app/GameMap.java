@@ -54,6 +54,8 @@ public abstract class GameMap implements ApplicationListener {
 		return false;
 }
 
+
+
 	
 	public abstract int getWidth();
 	public abstract int getHeight();

@@ -1,5 +1,6 @@
 package inf112.skeleton.app;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Vector2;
 
@@ -15,6 +16,7 @@ public abstract class Entity {
 		this.pos= new Vector2(x,y);
 		this.type=type;
 		this.map=map;
+
 
 	}
 	public void update(float deltaTime, float gravity) {
@@ -44,8 +46,6 @@ public abstract class Entity {
 			return true;
 		}
 		return false;
-			
-		
 	}
 	public Vector2 getPos() {
 		return pos;
@@ -71,5 +71,6 @@ public abstract class Entity {
 	public float getWeight() {
 		return type.getWeight();
 	}
+
 
 }

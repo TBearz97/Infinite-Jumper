@@ -9,7 +9,7 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 public class Character extends Entity{
 	
-	private static final int SPEED = 120;
+	public static final int SPEED = 60;
 	Texture image;
 	HashMap<String, Texture> animationStates;
 	private int animationFrames = 10;
@@ -32,7 +32,7 @@ public class Character extends Entity{
 	@Override
 	public void render(SpriteBatch batch) {
 		if (Gdx.input.isKeyJustPressed(Keys.SPACE) && isGrounded()) {
-			update(Gdx.graphics.getDeltaTime(), (float) 750);
+			update(Gdx.graphics.getDeltaTime(), (float) 300);
 			image = animationStates.get("jump");
 		}
 		if (!isGrounded()) {
@@ -74,6 +74,9 @@ public class Character extends Entity{
 				animationTracker = 0;
 			}
 			else animationTracker++;
+	}
+	private void levelComplete(){
+
 	}
 
 }
