@@ -47,6 +47,7 @@ public class PlatformerGame  extends ApplicationAdapter{
 			cam.translate( Gdx.graphics.getDeltaTime() * Character.SPEED, deltaY);
 			cam.update();
 		}
+
 		//renders the map
 		cam.update();
 		gameMap.update(Gdx.graphics.getDeltaTime());
