@@ -16,6 +16,9 @@ public abstract class GameMap implements ApplicationListener {
 		entities = new ArrayList<Entity>();
 		entities.add(new Bug(300,272, this));
 		entities.add(new Character(250, 272, this));
+		entities.add(new goldCoin(300,350,this));
+		entities.add(new goldCoin(700,450,this));
+
 	}
 	
 	public void render (OrthographicCamera camera, SpriteBatch batch) {
@@ -27,6 +30,7 @@ public abstract class GameMap implements ApplicationListener {
 		for(Entity entity:entities) {
 			entity.update(delta, -9.8f);
 		}
+
 	
 	}
 	

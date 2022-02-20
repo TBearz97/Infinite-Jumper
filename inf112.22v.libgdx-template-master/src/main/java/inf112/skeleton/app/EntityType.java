@@ -3,7 +3,10 @@ package inf112.skeleton.app;
 public enum EntityType {
 	
 	BUG("bug",14,32,40),
+	Coin("bug",20,20,40),
 	Character("Character", 14, 32 ,40);
+
+
 	
 	private String id;
 	private int width, height;

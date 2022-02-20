@@ -1,0 +1,23 @@
+package inf112.skeleton.app;
+
+
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.Gdx;
+
+public class goldCoin extends Entity{
+
+    Texture image;
+
+    public goldCoin(float x, float y, GameMap map) {
+        super(x, y, EntityType.Coin, map);
+        image = new Texture("Plain-Game-Gold-Coin-PNG-File.png");
+    }
+
+    @Override
+    public void render(SpriteBatch batch) {
+        float amount;
+        batch.draw(image, (int) pos.x, (int) pos.y, getWidth(), getHeight());
+    }
+
+}
