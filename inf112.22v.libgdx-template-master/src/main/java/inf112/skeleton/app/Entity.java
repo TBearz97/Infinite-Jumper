@@ -37,10 +37,14 @@ public abstract class Entity {
 	public abstract void render(SpriteBatch batch);
 	
 	
-	protected void moveX(float amount) {
+	protected boolean moveX(float amount) {
 		float newX=pos.x+amount;
-		if(!map.doesRectCollideWithMap(newX, pos.y,getWidth(),getHeight()))
+		if(!map.doesRectCollideWithMap(newX, pos.y,getWidth(),getHeight())) {
 			this.pos.x=newX;
+			return true;
+		}
+		return false;
+			
 		
 	}
 	public Vector2 getPos() {
@@ -66,5 +70,13 @@ public abstract class Entity {
 	}
 	public float getWeight() {
 		return type.getWeight();
+	}
+	
+	public boolean doesCollide(GameMap map, float x, float y) {
+		if (map.doesRectCollideWithMap(x, y, getWidth(), getHeight())) 
+			return true;
+		else
+			return false;
+		
 	}
 }

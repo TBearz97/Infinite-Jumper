@@ -14,7 +14,8 @@ public abstract class GameMap implements ApplicationListener {
 	
 	public GameMap() {
 		entities = new ArrayList<Entity>();
-		entities.add(new Bug(300,270, this));
+		entities.add(new Bug(300,272, this));
+		entities.add(new Character(250, 272, this));
 	}
 	
 	public void render (OrthographicCamera camera, SpriteBatch batch) {
