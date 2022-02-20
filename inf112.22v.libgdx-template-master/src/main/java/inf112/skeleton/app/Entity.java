@@ -31,7 +31,6 @@ public abstract class Entity {
 		}else {
 			this.pos.y= newY;
 			grounded= false;
-			
 		}
 	}
 	public abstract void render(SpriteBatch batch);
@@ -44,9 +43,25 @@ public abstract class Entity {
 			return true;
 		}
 		return false;
-			
-		
+	}	
+	
+	protected boolean tryNewY(float y) {
+		if(!map.doesRectCollideWithMap(pos.x, y,getWidth(),getHeight())) {
+			return true;
+		}
+		else return false;
 	}
+		
+	protected boolean moveY(float amount) {
+		float newY=pos.y+amount;
+		if(!map.doesRectCollideWithMap(pos.x, newY,getWidth(),getHeight())) {
+			this.pos.y=newY;
+			return true;
+		}
+		return false;
+	}
+		
+
 	public Vector2 getPos() {
 		return pos;
 	}

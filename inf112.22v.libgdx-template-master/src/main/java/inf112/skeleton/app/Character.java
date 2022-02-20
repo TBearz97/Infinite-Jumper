@@ -11,14 +11,13 @@ public class Character extends Entity{
 	
 	private static final int SPEED = 120;
 	Texture image;
-	HashMap<String, Texture> animationStates;
+	HashMap<String, Texture> animationStates = new HashMap<String, Texture>();
 	private int animationFrames = 10;
 	private int animationTracker = 0;
 
 	public Character(float x, float y, GameMap map) {
 		super(x, y, EntityType.Character, map);
 		
-		animationStates = new HashMap<String, Texture>();
 		animationStates.put("idle", new Texture("characterIdle.png"));
 		animationStates.put("run1", new Texture("characterRun1.png"));
 		animationStates.put("run2", new Texture("characterJump.png"));
@@ -31,6 +30,8 @@ public class Character extends Entity{
 
 	@Override
 	public void render(SpriteBatch batch) {
+		if (velocityY == 0 && !tryNewY((float) -1)) update(Gdx.graphics.getDeltaTime(), (float) -10);
+		
 		if (Gdx.input.isKeyJustPressed(Keys.SPACE) && isGrounded()) {
 			update(Gdx.graphics.getDeltaTime(), (float) 750);
 			image = animationStates.get("jump");
@@ -42,16 +43,19 @@ public class Character extends Entity{
 		if (Gdx.input.isKeyPressed(Keys.LEFT) || Gdx.input.isKeyPressed(Keys.A)) {
 			
 			float amount = 0 - Gdx.graphics.getDeltaTime() * SPEED;
-			if (moveX(amount) && isGrounded())
+			if (moveX(amount) && isGrounded()) {
 				updateRunAnimation();
-			}	
+
+			}
+		}	
 		else if (Gdx.input.isKeyPressed(Keys.RIGHT) || Gdx.input.isKeyPressed(Keys.D)) {
 			
 			float amount = Gdx.graphics.getDeltaTime() * SPEED;
-			if (moveX(amount) && isGrounded())
+			if (moveX(amount) && isGrounded()) {
 				updateRunAnimation();
 			}
-		
+			
+		}
 		else {
 			if (isGrounded())
 				image = animationStates.get("idle");
