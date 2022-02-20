@@ -71,12 +71,5 @@ public abstract class Entity {
 	public float getWeight() {
 		return type.getWeight();
 	}
-	
-	public boolean doesCollide(GameMap map, float x, float y) {
-		if (map.doesRectCollideWithMap(x, y, getWidth(), getHeight())) 
-			return true;
-		else
-			return false;
-		
-	}
+
 }

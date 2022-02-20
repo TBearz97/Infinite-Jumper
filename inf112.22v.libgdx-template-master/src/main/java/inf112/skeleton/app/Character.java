@@ -9,16 +9,19 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 public class Character extends Entity{
 	
-	private static final int SPEED = 80;
+	private static final int SPEED = 120;
 	Texture image;
 	HashMap<String, Texture> animationStates;
+	private int animationFrames = 10;
+	private int animationTracker = 0;
 
 	public Character(float x, float y, GameMap map) {
 		super(x, y, EntityType.Character, map);
 		
 		animationStates = new HashMap<String, Texture>();
 		animationStates.put("idle", new Texture("characterIdle.png"));
-		animationStates.put("run", new Texture("characterJump.png"));
+		animationStates.put("run1", new Texture("characterRun1.png"));
+		animationStates.put("run2", new Texture("characterJump.png"));
 		animationStates.put("jump", new Texture("characterJump.png"));
 		
 		image = animationStates.get("idle");
@@ -28,24 +31,49 @@ public class Character extends Entity{
 
 	@Override
 	public void render(SpriteBatch batch) {
+		if (Gdx.input.isKeyJustPressed(Keys.SPACE) && isGrounded()) {
+			update(Gdx.graphics.getDeltaTime(), (float) 750);
+			image = animationStates.get("jump");
+		}
+		if (!isGrounded()) {
+			update(Gdx.graphics.getDeltaTime(), (float) -10);
+		}
+		
 		if (Gdx.input.isKeyPressed(Keys.LEFT) || Gdx.input.isKeyPressed(Keys.A)) {
 			
 			float amount = 0 - Gdx.graphics.getDeltaTime() * SPEED;
-			if (moveX(amount))
-				image = animationStates.get("run");
+			if (moveX(amount) && isGrounded())
+				updateRunAnimation();
 			}	
 		else if (Gdx.input.isKeyPressed(Keys.RIGHT) || Gdx.input.isKeyPressed(Keys.D)) {
 			
 			float amount = Gdx.graphics.getDeltaTime() * SPEED;
-			if (moveX(amount))
-				image = animationStates.get("run");
+			if (moveX(amount) && isGrounded())
+				updateRunAnimation();
 			}
 		
 		else {
-			if (image.toString() == "characterJump.png") 
+			if (isGrounded())
 				image = animationStates.get("idle");
 		}
 		batch.draw(image, (int) pos.x, (int) pos.y, getWidth(), getHeight());	
+	}
+	
+	
+	private void updateRunAnimation() {
+		if (image == animationStates.get("run1")) {
+			if (animationTracker == animationFrames) {
+			image = animationStates.get("run2");
+			animationTracker = 0;
+			} 
+			else animationTracker++;
+		}
+		else
+			if (animationTracker == animationFrames) {
+				image = animationStates.get("run1");
+				animationTracker = 0;
+			}
+			else animationTracker++;
 	}
 
 }
