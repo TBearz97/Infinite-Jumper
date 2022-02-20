@@ -1,6 +1,7 @@
 package inf112.skeleton.app;
 
 import com.badlogic.gdx.graphics.OrthographicCamera;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.maps.tiled.TiledMap;
 import com.badlogic.gdx.maps.tiled.TiledMapTile;
 import com.badlogic.gdx.maps.tiled.TiledMapTileLayer;
@@ -21,9 +22,15 @@ public class TiledGameMap extends GameMap {
 	
 	//sets the view point to the camera
 	@Override
-	public void render(OrthographicCamera camera) {
+	public void render(OrthographicCamera camera, SpriteBatch batch) {
 		tiledMapRenderer.setView(camera);
 		tiledMapRenderer.render();
+		
+		batch.setProjectionMatrix(camera.combined);
+		
+		batch.begin();
+		super.render(camera, batch);
+		batch.end();
 	}
 
 	@Override
@@ -67,6 +74,41 @@ public class TiledGameMap extends GameMap {
 	@Override
 	public int getLayers() {
 		return tiledMap.getLayers().getCount();
+	}
+
+
+	@Override
+	public void create() {
+		// TODO Auto-generated method stub
+		
+	}
+
+
+	@Override
+	public void resize(int width, int height) {
+		// TODO Auto-generated method stub
+		
+	}
+
+
+	@Override
+	public void render() {
+		// TODO Auto-generated method stub
+		
+	}
+
+
+	@Override
+	public void pause() {
+		// TODO Auto-generated method stub
+		
+	}
+
+
+	@Override
+	public void resume() {
+		// TODO Auto-generated method stub
+		
 	}
 
 }
