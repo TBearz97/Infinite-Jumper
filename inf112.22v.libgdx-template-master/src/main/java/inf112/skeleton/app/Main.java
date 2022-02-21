@@ -8,6 +8,6 @@ public class Main {
         Lwjgl3ApplicationConfiguration cfg = new Lwjgl3ApplicationConfiguration();
         cfg.setTitle("hello-world");
         cfg.setWindowedMode(500, 500);
-        new Lwjgl3Application(new PlatformerGame(), cfg);
+        new Lwjgl3Application(new D2game(), cfg);
     }
 }

@@ -1,26 +1,29 @@
 package inf112.skeleton.app;
 
 import com.badlogic.gdx.ApplicationAdapter;
+import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
+import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Vector3;
 
-public class PlatformerGame  extends ApplicationAdapter{
+public class PlatformerGame implements Screen{
 	
 	SpriteBatch batch;
 	OrthographicCamera cam;
-
+	Game game;
 	
 	GameMap gameMap;
 	
 	float deltaX, deltaY;
 	
-	@Override
-	public void create() {
+	
+	public  PlatformerGame(Game game) {
+		this.game = game;
 		batch = new SpriteBatch();
 		float w = Gdx.graphics.getWidth();
 		float h = Gdx.graphics.getHeight();
@@ -34,9 +37,26 @@ public class PlatformerGame  extends ApplicationAdapter{
 		gameMap = new TiledGameMap();
 	}
 	
+	
+	
+	
 	@Override
-	public void render() {
-		// Renders the area that is out of bounds to red
+	public void dispose () {
+		batch.dispose();
+		gameMap.dispose();
+
+	}
+
+
+
+	@Override
+	public void show() {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void render(float delta) {
 		Gdx.gl.glClearColor(1, 0, 0, 1);
 		Gdx.gl.glBlendFunc(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA);
 		Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
@@ -52,14 +72,31 @@ public class PlatformerGame  extends ApplicationAdapter{
 		cam.update();
 		gameMap.update(Gdx.graphics.getDeltaTime());
 		gameMap.render(cam,batch);
+		
 	}
-	
-	
-	@Override
-	public void dispose () {
-		batch.dispose();
-		gameMap.dispose();
 
+	@Override
+	public void resize(int width, int height) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void pause() {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void resume() {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void hide() {
+		// TODO Auto-generated method stub
+		
 	}
 }
 
