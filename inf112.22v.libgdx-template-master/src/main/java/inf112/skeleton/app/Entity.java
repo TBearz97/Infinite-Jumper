@@ -17,6 +17,15 @@ public abstract class Entity {
 		this.map=map;
 
 	}
+	
+	/**
+	 * Updates the velocity of the entity in the Y direction over time interval deltaTime and given a gravity value.
+	 * Higher gravity value gives higher Y velocity and vice versa
+	 * 
+	 * Does only increase velocity if allowed to do so (e.g. does not collide with anything)
+	 * @param deltaTime
+	 * @param gravity
+	 */
 	public void update(float deltaTime, float gravity) {
 		float newY=pos.y;
 		this.velocityY+=gravity*deltaTime*getWeight();
@@ -35,7 +44,13 @@ public abstract class Entity {
 	}
 	public abstract void render(SpriteBatch batch);
 
-
+	
+	/**
+	 * Changes the entity's position on the x axis by @param amount. Returns true if successful 
+	 * (did not collide with something), false otherwise.
+	 * @param amount
+	 * @return
+	 */
 	protected boolean moveX(float amount) {
 		float newX=pos.x+amount;
 		if(!map.doesRectCollideWithMap(newX, pos.y,getWidth(),getHeight())) {
@@ -44,14 +59,25 @@ public abstract class Entity {
 		}
 		return false;
 	}
-
+	
+	/**
+	 * Helper-method which checks if a position with a new Y coordinate is legal
+	 * @param y
+	 * @return
+	 */
 	protected boolean tryNewY(float y) {
 		if(!map.doesRectCollideWithMap(pos.x, y,getWidth(),getHeight())) {
 			return true;
 		}
 		else return false;
 	}
-
+	
+	/**
+	 * Changes the entity's position on the y axis by @param amount. Returns true if successful 
+	 * (did not collide with something), false otherwise.
+	 * @param amount
+	 * @return
+	 */
 	protected boolean moveY(float amount) {
 		float newY=pos.y+amount;
 		if(!map.doesRectCollideWithMap(pos.x, newY,getWidth(),getHeight())) {

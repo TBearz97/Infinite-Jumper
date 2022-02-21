@@ -25,27 +25,33 @@ public class Character extends Entity{
 
 		image = animationStates.get("idle");
 	}
-
-
+	
 
 	@Override
 	public void render(SpriteBatch batch) {
-		if (velocityY == 0 && !tryNewY((float) -1)) update(Gdx.graphics.getDeltaTime(), (float) -10);
-
+		
+		// if the character is airborn without having jumped (walked off a ledge etc), accelerate downwards until the ground is reached
+		if (velocityY == 0 && !tryNewY((float) -1)) update(Gdx.graphics.getDeltaTime(), (float) -10); 
+		
+		// Accelerate upwards (jump) if its legal (the player is currently on the ground)
 		if (Gdx.input.isKeyJustPressed(Keys.SPACE) && isGrounded()) {
 			update(Gdx.graphics.getDeltaTime(), (float) 400);
 			image = animationStates.get("jump");
 		}
+		
+		// Pull character downwards after jumping to simulate gravity
 		if (!isGrounded()) {
 			update(Gdx.graphics.getDeltaTime(), (float) -10);
 		}
 
+		
+		
+		// Move according to key press and update animation accordingly
 		if (Gdx.input.isKeyPressed(Keys.LEFT) || Gdx.input.isKeyPressed(Keys.A)) {
 
 			float amount = 0 - Gdx.graphics.getDeltaTime() * SPEED;
 			if (moveX(amount) && isGrounded()) {
 				updateRunAnimation();
-
 			}
 		}
 		else if (Gdx.input.isKeyPressed(Keys.RIGHT) || Gdx.input.isKeyPressed(Keys.D)) {
@@ -56,6 +62,8 @@ public class Character extends Entity{
 			}
 
 		}
+		
+		// If the character is not moving and is on the ground, enter idle animation
 		else {
 			if (isGrounded())
 				image = animationStates.get("idle");
@@ -64,6 +72,9 @@ public class Character extends Entity{
 	}
 
 
+	/**
+	 * Help-method which updates the running animation every 10 frames
+	 */
 	private void updateRunAnimation() {
 		if (image == animationStates.get("run1")) {
 			if (animationTracker == animationFrames) {
