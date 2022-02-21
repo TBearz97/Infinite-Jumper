@@ -44,8 +44,8 @@ public class GUI implements Screen{
 		
 		
 		int x = 500 / 2 - PLAY_BUTTON_WIDTH / 2;
-		if(Gdx.input.getX() < x + PLAY_BUTTON_WIDTH && Gdx.input.getX() > x && 500 - Gdx.input.getY() < PLAY_BUTTON_Y + PLAY_BUTTON_HEIGHT && 500 - Gdx.input.getY() > PLAY_BUTTON_Y) { // finds area where playbutton is
-			game.batch.draw(playButtonActive, x, PLAY_BUTTON_Y, PLAY_BUTTON_WIDTH, PLAY_BUTTON_HEIGHT);// if mouse is over play button it changes to another color
+		if(Gdx.input.getX() < x + PLAY_BUTTON_WIDTH && Gdx.input.getX() > x && 500 - Gdx.input.getY() < PLAY_BUTTON_Y + PLAY_BUTTON_HEIGHT && 500 - Gdx.input.getY() > PLAY_BUTTON_Y) { // finds area where play button is
+			game.batch.draw(playButtonActive, x, PLAY_BUTTON_Y, PLAY_BUTTON_WIDTH, PLAY_BUTTON_HEIGHT);// if mouse is over play button change to active play button
 			if (Gdx.input.isTouched()) {
 				game.setScreen(new PlatformerGame(game)); // if play button is clicked start new screen platformergame
 		}
@@ -55,8 +55,8 @@ public class GUI implements Screen{
 		}
 		
 		x = 500 / 2 - EXIT_BUTTON_WIDTH / 2;
-		if(Gdx.input.getX() < x + EXIT_BUTTON_WIDTH && Gdx.input.getX() > x && 500 - Gdx.input.getY() < EXIT_BUTTON_Y + EXIT_BUTTON_HEIGHT && 500 - Gdx.input.getY() > EXIT_BUTTON_Y) { // finds area where exitbutton is
-			game.batch.draw(exitButtonActive, x, EXIT_BUTTON_Y, EXIT_BUTTON_WIDTH, EXIT_BUTTON_HEIGHT); // if mouse is over change to active exit button
+		if(Gdx.input.getX() < x + EXIT_BUTTON_WIDTH && Gdx.input.getX() > x && 500 - Gdx.input.getY() < EXIT_BUTTON_Y + EXIT_BUTTON_HEIGHT && 500 - Gdx.input.getY() > EXIT_BUTTON_Y) { // finds area where exit button is
+			game.batch.draw(exitButtonActive, x, EXIT_BUTTON_Y, EXIT_BUTTON_WIDTH, EXIT_BUTTON_HEIGHT); // if mouse is there draw active exit button
 			if (Gdx.input.isTouched()) { // if pressed exit game
 				Gdx.app.exit();
 			}
