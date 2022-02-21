@@ -20,7 +20,7 @@ public class Character extends Entity{
 
 		animationStates.put("idle", new Texture("characterIdle.png"));
 		animationStates.put("run1", new Texture("characterRun1.png"));
-		animationStates.put("run2", new Texture("characterJump.png"));
+		animationStates.put("run2", new Texture("characterRun2.png"));
 		animationStates.put("jump", new Texture("characterJump.png"));
 
 		image = animationStates.get("idle");
