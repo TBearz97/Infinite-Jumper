@@ -19,6 +19,12 @@ public abstract class GameMap implements ApplicationListener {
 		entities.add(new goldCoin(300,350,this));
 		entities.add(new goldCoin(700,450,this));
 
+		if (GUI.MultiPlayer){
+			entities.add(new Character2(400,272,this));
+
+		}
+
+
 	}
 	
 	public void render (OrthographicCamera camera, SpriteBatch batch) {

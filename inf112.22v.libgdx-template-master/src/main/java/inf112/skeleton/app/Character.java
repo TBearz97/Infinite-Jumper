@@ -32,7 +32,7 @@ public class Character extends Entity{
 	public void render(SpriteBatch batch) {
 		if (velocityY == 0 && !tryNewY((float) -1)) update(Gdx.graphics.getDeltaTime(), (float) -10);
 
-		if (Gdx.input.isKeyJustPressed(Keys.SPACE) && isGrounded()) {
+		if (Gdx.input.isKeyJustPressed(Keys.UP) && isGrounded()) {
 			update(Gdx.graphics.getDeltaTime(), (float) 400);
 			image = animationStates.get("jump");
 		}
@@ -40,7 +40,7 @@ public class Character extends Entity{
 			update(Gdx.graphics.getDeltaTime(), (float) -10);
 		}
 
-		if (Gdx.input.isKeyPressed(Keys.LEFT) || Gdx.input.isKeyPressed(Keys.A)) {
+		if (Gdx.input.isKeyPressed(Keys.LEFT)) {
 
 			float amount = 0 - Gdx.graphics.getDeltaTime() * SPEED;
 			if (moveX(amount) && isGrounded()) {
@@ -48,7 +48,7 @@ public class Character extends Entity{
 
 			}
 		}
-		else if (Gdx.input.isKeyPressed(Keys.RIGHT) || Gdx.input.isKeyPressed(Keys.D)) {
+		else if (Gdx.input.isKeyPressed(Keys.RIGHT)) {
 
 			float amount = Gdx.graphics.getDeltaTime() * SPEED;
 			if (moveX(amount) && isGrounded()) {

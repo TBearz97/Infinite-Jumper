@@ -16,8 +16,10 @@ public class GUI implements Screen{
 	public static final int EXIT_BUTTON_HEIGHT = 120;
 	public static final int PLAY_BUTTON_Y = 230;
 	public static final int EXIT_BUTTON_Y = 100;
-	
-	
+	public static boolean MultiPlayer = false;
+
+
+
 	private D2game game;
 	
 	Texture exitButtonActive;
