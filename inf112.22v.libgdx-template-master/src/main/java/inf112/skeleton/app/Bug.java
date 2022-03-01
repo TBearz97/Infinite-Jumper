@@ -18,6 +18,8 @@ public class Bug extends Entity{
 
 	@Override
 	public void render(SpriteBatch batch) {
+		// Move left until colliding with something, then move right until collision (infinite loop)
+		
 		float amount;
 		if (state == 0)  {
 			amount = 0 - Gdx.graphics.getDeltaTime() * SPEED;

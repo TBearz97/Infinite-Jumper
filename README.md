@@ -35,6 +35,3 @@ Første iterasjon:
 -	Minimum to plattformer, movement på plass
 
 
-
-
-.
