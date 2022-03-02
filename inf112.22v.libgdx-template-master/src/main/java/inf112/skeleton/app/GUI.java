@@ -8,32 +8,39 @@ import com.badlogic.gdx.graphics.Texture;
 
 
 public class GUI implements Screen{
-	public static final int PLAY_BUTTON_WIDTH = 250;
+	public static final int PLAY_BUTTON_WIDTH = 300;
 	public static final int PLAY_BUTTON_HEIGHT = 120;
 	public static final int EXIT_BUTTON_WIDTH = 300;
 	public static final int EXIT_BUTTON_HEIGHT = 120;
+	public static final int TWO_PLAYER_BUTTON_HEIGHT = 120;
+	public static final int TWO_PLAYER_BUTTON_WIDTH = 300;
+	public static boolean MultiPlayer = false;
 	public static final int PLAY_BUTTON_Y = 230;
 	public static final int EXIT_BUTTON_Y = 100;
-	public static boolean MultiPlayer = false;
-
+	public static final int TWO_PLAYER_BUTTON_y = 360;
 
 
 	private D2game game;
-	
+
 	Texture exitButtonActive;
 	Texture exitButtonInactive;
 	Texture playButtonActive;
 	Texture playButtonInactive;
-	
+	Texture twoPlayerButton;
+	Texture twoPlayerButtonInactive;
+
 	public GUI(D2game game) {
 		this.game = game;
 		//sets Texture as new png
-		playButtonActive = new Texture("start.png");
-		playButtonInactive = new Texture("startIna.png");
-		exitButtonActive = new Texture("ExitAct.png");
-		exitButtonInactive = new Texture("ExitIna.png");	
+		playButtonActive = new Texture("GuiPictures\\Singleplayer1.png");
+		playButtonInactive = new Texture("GuiPictures\\Singplayer2.png");
+		exitButtonActive = new Texture("GuiPictures\\Quit.png");
+		exitButtonInactive = new Texture("GuiPictures\\Quit2.png");
+		twoPlayerButton = new Texture("GuiPictures\\Multiplayer1.png");
+		twoPlayerButtonInactive = new Texture("GuiPictures\\Multiplayer2.png");
+
 	}
-	
+
 
 	@Override
 	public void show() {}
@@ -41,21 +48,21 @@ public class GUI implements Screen{
 	@Override
 	public void render(float delta) {
 		Gdx.gl.glClearColor(1, 1, 1, 1); //Sets color
-        Gdx.gl.glClear(GL30.GL_COLOR_BUFFER_BIT);
-		game.batch.begin(); 
-		
-		
+		Gdx.gl.glClear(GL30.GL_COLOR_BUFFER_BIT);
+		game.batch.begin();
+
+
 		int x = 500 / 2 - PLAY_BUTTON_WIDTH / 2;
 		if(Gdx.input.getX() < x + PLAY_BUTTON_WIDTH && Gdx.input.getX() > x && 500 - Gdx.input.getY() < PLAY_BUTTON_Y + PLAY_BUTTON_HEIGHT && 500 - Gdx.input.getY() > PLAY_BUTTON_Y) { // finds area where play button is
 			game.batch.draw(playButtonActive, x, PLAY_BUTTON_Y, PLAY_BUTTON_WIDTH, PLAY_BUTTON_HEIGHT);// if mouse is over play button change to active play button
 			if (Gdx.input.isTouched()) {
 				game.setScreen(new PlatformerGame(game)); // if play button is clicked start new screen platformergame
-		}
+			}
 		}
 		else {
 			game.batch.draw(playButtonInactive, x, PLAY_BUTTON_Y, PLAY_BUTTON_WIDTH, PLAY_BUTTON_HEIGHT); // else show inactive start button
 		}
-		
+
 		x = 500 / 2 - EXIT_BUTTON_WIDTH / 2;
 		if(Gdx.input.getX() < x + EXIT_BUTTON_WIDTH && Gdx.input.getX() > x && 500 - Gdx.input.getY() < EXIT_BUTTON_Y + EXIT_BUTTON_HEIGHT && 500 - Gdx.input.getY() > EXIT_BUTTON_Y) { // finds area where exit button is
 			game.batch.draw(exitButtonActive, x, EXIT_BUTTON_Y, EXIT_BUTTON_WIDTH, EXIT_BUTTON_HEIGHT); // if mouse is there draw active exit button
@@ -64,11 +71,25 @@ public class GUI implements Screen{
 			}
 		}
 		else {
-		game.batch.draw(exitButtonInactive, x, EXIT_BUTTON_Y, EXIT_BUTTON_WIDTH, EXIT_BUTTON_HEIGHT); // else draw inactive exit button
+			game.batch.draw(exitButtonInactive, x, EXIT_BUTTON_Y, EXIT_BUTTON_WIDTH, EXIT_BUTTON_HEIGHT); // else draw inactive exit button
 		}
-		
+
+		x = 500 / 2 - TWO_PLAYER_BUTTON_WIDTH / 2;
+		if(Gdx.input.getX() < x + TWO_PLAYER_BUTTON_WIDTH && Gdx.input.getX() > x && 500 - Gdx.input.getY() < TWO_PLAYER_BUTTON_y + TWO_PLAYER_BUTTON_HEIGHT && 500 - Gdx.input.getY() > TWO_PLAYER_BUTTON_y) {
+			game.batch.draw(twoPlayerButton, x, TWO_PLAYER_BUTTON_y, TWO_PLAYER_BUTTON_WIDTH, TWO_PLAYER_BUTTON_HEIGHT);
+			if (Gdx.input.isTouched()) { // if pressed exit game
+				MultiPlayer = true;
+				game.setScreen(new PlatformerGame(game));
+			}
+		}
+			else{
+				game.batch.draw(twoPlayerButtonInactive, x, TWO_PLAYER_BUTTON_y, TWO_PLAYER_BUTTON_WIDTH, TWO_PLAYER_BUTTON_HEIGHT); // else draw inactive exit button
+
+			}
+
+
 		game.batch.end();
-       
+
 	}
 
 	@Override

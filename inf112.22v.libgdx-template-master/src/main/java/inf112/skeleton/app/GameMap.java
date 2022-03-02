@@ -21,7 +21,6 @@ public abstract class GameMap implements ApplicationListener {
 
 		if (GUI.MultiPlayer){
 			entities.add(new Character2(400,272,this));
-
 		}
 
 

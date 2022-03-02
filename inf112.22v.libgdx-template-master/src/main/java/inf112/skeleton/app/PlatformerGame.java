@@ -15,6 +15,7 @@ public class PlatformerGame implements Screen{
 	
 	SpriteBatch batch;
 	OrthographicCamera cam;
+	private Entity entity;
 	Game game;
 	
 	GameMap gameMap;
@@ -32,6 +33,7 @@ public class PlatformerGame implements Screen{
 		
 		cam = new OrthographicCamera();
 		cam.setToOrtho(false,w,h);
+
 		cam.update();
 		
 		gameMap = new TiledGameMap();
@@ -60,14 +62,9 @@ public class PlatformerGame implements Screen{
 		Gdx.gl.glClearColor(1, 0, 0, 1);
 		Gdx.gl.glBlendFunc(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA);
 		Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
-		//If key LEFT is pressed camera moves to the left
-		if (Gdx.input.isKeyPressed(Input.Keys.LEFT)) {
-			cam.translate(- Gdx.graphics.getDeltaTime() * Character.SPEED, deltaY);
-			cam.update();
-		}else if (Gdx.input.isKeyPressed(Input.Keys.RIGHT)) { //If key Right is pressed camera moves to the Right
-			cam.translate( Gdx.graphics.getDeltaTime() * Character.SPEED, deltaY);
-			cam.update();
-		}
+
+		cam.position.x= Character.POSX;
+		cam.position.y= Character.POSY;
 
 		//renders the map
 		cam.update();

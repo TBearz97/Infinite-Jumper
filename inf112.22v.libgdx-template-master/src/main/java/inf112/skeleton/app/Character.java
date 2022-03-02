@@ -10,6 +10,8 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 public class Character extends Entity{
 
 	public static final int SPEED = 80;
+	public static int POSX = 0;
+	public static int POSY = 0;
 	Texture image;
 	HashMap<String, Texture> animationStates = new HashMap<String, Texture>();
 	private int animationFrames = 10;
@@ -60,6 +62,8 @@ public class Character extends Entity{
 			if (isGrounded())
 				image = animationStates.get("idle");
 		}
+		POSX = Math.round(pos.x);
+		POSY = Math.round(pos.y);
 		batch.draw(image, (int) pos.x, (int) pos.y, getWidth(), getHeight());
 	}
 
