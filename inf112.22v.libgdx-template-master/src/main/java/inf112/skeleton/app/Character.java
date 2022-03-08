@@ -6,6 +6,7 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.*;
 
 public class Character extends Entity{
@@ -17,6 +18,7 @@ public class Character extends Entity{
 	HashMap<String, Texture> animationStates = new HashMap<String, Texture>();
 	private int animationFrames = 10;
 	private int animationTracker = 0;
+	public World world;
 
 	public Character(float x, float y, GameMap map) {
 		super(x, y, EntityType.Character, map);
@@ -27,6 +29,10 @@ public class Character extends Entity{
 		animationStates.put("jump", new Texture("res/character/characterJump.png"));
 
 		image = animationStates.get("idle");
+		
+		Vector2 gravity = new Vector2(0, -10.0f);
+		boolean doSleep = true;
+		world = new World(gravity, doSleep);
 	}
 
 
