@@ -32,12 +32,12 @@ public class GUI implements Screen{
 	public GUI(D2game game) {
 		this.game = game;
 		//sets Texture as new png
-		playButtonActive = new Texture("GuiPictures\\Singleplayer1.png");
-		playButtonInactive = new Texture("GuiPictures\\Singplayer2.png");
-		exitButtonActive = new Texture("GuiPictures\\Quit.png");
-		exitButtonInactive = new Texture("GuiPictures\\Quit2.png");
-		twoPlayerButton = new Texture("GuiPictures\\Multiplayer1.png");
-		twoPlayerButtonInactive = new Texture("GuiPictures\\Multiplayer2.png");
+		playButtonActive = new Texture("res/menu/Singleplayer1.png");
+		playButtonInactive = new Texture("res/menu/Singplayer2.png");
+		exitButtonActive = new Texture("res/menu/Quit.png");
+		exitButtonInactive = new Texture("res/menu/Quit2.png");
+		twoPlayerButton = new Texture("res/menu/Multiplayer1.png");
+		twoPlayerButtonInactive = new Texture("res/menu/Multiplayer2.png");
 
 	}
 

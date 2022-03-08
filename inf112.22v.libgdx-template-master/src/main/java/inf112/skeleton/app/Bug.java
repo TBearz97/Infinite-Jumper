@@ -12,7 +12,7 @@ public class Bug extends Entity{
 
 	public Bug(float x, float y, GameMap map) {
 		super(x, y, EntityType.BUG, map);
-		image = new Texture("greenslime_down_2.png");
+		image = new Texture("res/greenslime_down_2.png");
 	}
 
 	@Override
