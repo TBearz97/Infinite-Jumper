@@ -32,8 +32,6 @@ public abstract class Entity {
 		if (!gameTick.tickConcluded(deltaTime)) return;
 		if (gravity > 0) 
 			gravity = gameTick.adjustForRefreshRate(gravity);
-
-		System.out.println(pos.y);
 		float newY=pos.y;
 		this.velocityY+=gravity * gameTick.getPhysicsTimeStep() * getWeight();
 		newY+=this.velocityY *gameTick.getPhysicsTimeStep();
