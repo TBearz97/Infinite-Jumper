@@ -9,11 +9,11 @@ import com.badlogic.gdx.Gdx;
     Gold Coin
  */
 
-public class goldCoin extends Entity{
+public class GoldCoin extends Entity{
 
     Texture image;
 
-    public goldCoin(float x, float y, GameMap map) {
+    public GoldCoin(float x, float y, GameMap map) {
         super(x, y, EntityType.Coin, map);
         image = new Texture("res/Plain-Game-Gold-Coin-PNG-File.png");
     }

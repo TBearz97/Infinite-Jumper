@@ -10,6 +10,8 @@ public abstract class Entity {
 	protected float velocityY = 0;
 	protected GameMap  map;
 	protected boolean grounded= false;
+	private GameTick gameTick = new GameTick();
+	
 
 	public Entity(float x, float y, EntityType type, GameMap map) {
 		this.pos= new Vector2(x,y);
@@ -27,9 +29,14 @@ public abstract class Entity {
 	 * @param gravity
 	 */
 	public void update(float deltaTime, float gravity) {
+		if (!gameTick.tickConcluded(deltaTime)) return;
+		if (gravity > 0) 
+			gravity = gameTick.adjustForRefreshRate(gravity);
+
+		System.out.println(pos.y);
 		float newY=pos.y;
-		this.velocityY+=gravity*deltaTime*getWeight();
-		newY+=this.velocityY*deltaTime;
+		this.velocityY+=gravity * gameTick.getPhysicsTimeStep() * getWeight();
+		newY+=this.velocityY *gameTick.getPhysicsTimeStep();
 		if(map.doesRectCollideWithMap(pos.x, newY, getWidth(), getHeight())) {
 			if(velocityY<0) {
 				this.pos.y=(float) Math.floor(pos.y);
@@ -43,6 +50,8 @@ public abstract class Entity {
 		}
 	}
 	public abstract void render(SpriteBatch batch);
+	
+	
 
 	
 	/**
@@ -112,5 +121,7 @@ public abstract class Entity {
 	public float getWeight() {
 		return type.getWeight();
 	}
+	
+
 
 }

@@ -3,6 +3,7 @@ package inf112.skeleton.app;
 import java.util.ArrayList;
 
 import com.badlogic.gdx.ApplicationListener;
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Files.FileType;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
@@ -10,14 +11,14 @@ import inf112.skeleton.app.Entity;
 import inf112.skeleton.app.Bug;
 public abstract class GameMap implements ApplicationListener {
 	
+	private float gravity = -9.8f;
 	protected ArrayList<Entity>entities;
-	
 	public GameMap() {
 		entities = new ArrayList<Entity>();
 		entities.add(new Bug(300,272, this));
 		entities.add(new Character(250, 272, this));
-		entities.add(new goldCoin(300,350,this));
-		entities.add(new goldCoin(700,450,this));
+		entities.add(new GoldCoin(300,350,this));
+		entities.add(new GoldCoin(700,450,this));
 
 		if (GUI.MultiPlayer){
 			entities.add(new Character2(400,272,this));
@@ -33,7 +34,7 @@ public abstract class GameMap implements ApplicationListener {
 }
 	public void update (float delta) {
 		for(Entity entity:entities) {
-			entity.update(delta, -9.8f);
+			entity.update(delta, gravity);
 		}
 
 	
@@ -79,4 +80,5 @@ public abstract class GameMap implements ApplicationListener {
 		return this.getHeight() * TileType.TILE_SIZE;
 		
 	}
+	
 }

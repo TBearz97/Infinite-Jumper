@@ -6,8 +6,6 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import com.badlogic.gdx.math.Vector2;
-import com.badlogic.gdx.physics.box2d.*;
 
 public class Character extends Entity{
 
@@ -18,7 +16,8 @@ public class Character extends Entity{
 	HashMap<String, Texture> animationStates = new HashMap<String, Texture>();
 	private int animationFrames = 10;
 	private int animationTracker = 0;
-	public World world;
+	private int jumpVelocity = 380;
+	private int gravitationalPull = -10;
 
 	public Character(float x, float y, GameMap map) {
 		super(x, y, EntityType.Character, map);
@@ -29,24 +28,17 @@ public class Character extends Entity{
 		animationStates.put("jump", new Texture("res/character/characterJump.png"));
 
 		image = animationStates.get("idle");
-		
-		Vector2 gravity = new Vector2(0, -10.0f);
-		boolean doSleep = true;
-		world = new World(gravity, doSleep);
 	}
 
 
 
 	@Override
 	public void render(SpriteBatch batch) {
-		if (velocityY == 0 && !tryNewY((float) -1)) update(Gdx.graphics.getDeltaTime(), (float) -10);
+		update(Gdx.graphics.getDeltaTime(), (float) gravitationalPull);
 
 		if (Gdx.input.isKeyJustPressed(Keys.UP) && isGrounded()) {
-			update(Gdx.graphics.getDeltaTime(), (float) 400);
+			update(Gdx.graphics.getDeltaTime(), (float) jumpVelocity);
 			image = animationStates.get("jump");
-		}
-		if (!isGrounded()) {
-			update(Gdx.graphics.getDeltaTime(), (float) -10);
 		}
 
 		if (Gdx.input.isKeyPressed(Keys.LEFT)) {
@@ -90,5 +82,6 @@ public class Character extends Entity{
 		}
 		else animationTracker++;
 	}
-
+	
+	
 }
