@@ -1,7 +1,10 @@
 package inf112.skeleton.app;
 
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Vector2;
+
 
 public abstract class Entity {
 
@@ -10,8 +13,20 @@ public abstract class Entity {
 	protected float velocityY = 0;
 	protected GameMap  map;
 	protected boolean grounded= false;
+	protected float gravitationalPull = -10.0f;
 	private GameTick gameTick = new GameTick();
+	protected STATE state;
+	protected Texture image;
 	
+	public enum STATE {
+		RUNLEFT,
+		RUNRIGHT,
+		JUMPLEFT,
+		JUMPRIGHT,
+		IDLE,
+		ROTATERIGHT,
+		ROTATELEFT,
+	}
 
 	public Entity(float x, float y, EntityType type, GameMap map) {
 		this.pos= new Vector2(x,y);
@@ -49,7 +64,7 @@ public abstract class Entity {
 	}
 	public abstract void render(SpriteBatch batch);
 	
-	
+	public abstract void updateAnimation();
 
 	
 	/**
@@ -68,18 +83,6 @@ public abstract class Entity {
 	}
 	
 	/**
-	 * Helper-method which checks if a position with a new Y coordinate is legal
-	 * @param y
-	 * @return
-	 */
-	protected boolean tryNewY(float y) {
-		if(!map.doesRectCollideWithMap(pos.x, y,getWidth(),getHeight())) {
-			return true;
-		}
-		else return false;
-	}
-	
-	/**
 	 * Changes the entity's position on the y axis by @param amount. Returns true if successful 
 	 * (did not collide with something), false otherwise.
 	 * @param amount
@@ -93,7 +96,22 @@ public abstract class Entity {
 		}
 		return false;
 	}
+	
+	protected void applyGravity() {
+		update(Gdx.graphics.getDeltaTime(), gravitationalPull);
+	}
 
+	public void setState(STATE state) {
+		this.state = state;
+	}
+	
+	public STATE getState() {
+		return state;
+	}
+	
+	protected void setImage(Texture image) {
+		this.image = image;
+	}
 
 	public Vector2 getPos() {
 		return pos;

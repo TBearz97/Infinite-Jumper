@@ -3,12 +3,9 @@ package inf112.skeleton.app;
 import java.util.ArrayList;
 
 import com.badlogic.gdx.ApplicationListener;
-import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.Files.FileType;
+import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import inf112.skeleton.app.Entity;
-import inf112.skeleton.app.Bug;
 public abstract class GameMap implements ApplicationListener {
 	
 	private float gravity = -9.8f;
@@ -16,15 +13,13 @@ public abstract class GameMap implements ApplicationListener {
 	public GameMap() {
 		entities = new ArrayList<Entity>();
 		entities.add(new Bug(300,272, this));
-		entities.add(new Character(250, 272, this));
+		entities.add(new PlayableCharacter(250, 272, this, 380, 80, Keys.UP, Keys.LEFT, Keys.RIGHT));
 		entities.add(new GoldCoin(300,350,this));
 		entities.add(new GoldCoin(700,450,this));
 
 		if (GUI.MultiPlayer){
-			entities.add(new Character2(400,272,this));
+			entities.add(new PlayableCharacter(400, 272, this, 380, 80, Keys.W, Keys.A, Keys.D));
 		}
-
-
 	}
 	
 	public void render (OrthographicCamera camera, SpriteBatch batch) {

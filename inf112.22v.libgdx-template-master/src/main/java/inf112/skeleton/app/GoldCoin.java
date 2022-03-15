@@ -3,15 +3,12 @@ package inf112.skeleton.app;
 
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import com.badlogic.gdx.Gdx;
 
 /*
     Gold Coin
  */
 
 public class GoldCoin extends Entity{
-
-    Texture image;
 
     public GoldCoin(float x, float y, GameMap map) {
         super(x, y, EntityType.Coin, map);
@@ -23,5 +20,11 @@ public class GoldCoin extends Entity{
         float amount;
         batch.draw(image, (int) pos.x, (int) pos.y, getWidth(), getHeight());
     }
+
+	@Override
+	public void updateAnimation() {
+		// TODO Auto-generated method stub
+		
+	}
 
 }

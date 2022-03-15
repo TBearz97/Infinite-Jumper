@@ -8,7 +8,6 @@ public class Bug extends Entity{
 	
 	private static final int SPEED = 40;
 	private int state = 0;
-	Texture image;
 
 	public Bug(float x, float y, GameMap map) {
 		super(x, y, EntityType.BUG, map);
@@ -33,6 +32,12 @@ public class Bug extends Entity{
 		      }
 		}
 		batch.draw(image, (int) pos.x, (int) pos.y, getWidth(), getHeight());	
+	}
+
+	@Override
+	public void updateAnimation() {
+		// TODO Auto-generated method stub
+		
 	}
 
 }
