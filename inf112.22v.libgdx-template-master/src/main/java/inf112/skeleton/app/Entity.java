@@ -13,19 +13,19 @@ public abstract class Entity {
 	protected float velocityY = 0;
 	protected GameMap  map;
 	protected boolean grounded= false;
-	protected float gravitationalPull = -10.0f;
 	private GameTick gameTick = new GameTick();
-	protected STATE state;
+	protected STATE state = STATE.IDLERIGHT;
 	protected Texture image;
 	
 	public enum STATE {
-		RUNLEFT,
-		RUNRIGHT,
+		MOVELEFT,
+		MOVERIGHT,
 		JUMPLEFT,
 		JUMPRIGHT,
-		IDLE,
-		ROTATERIGHT,
+		IDLELEFT,
+		IDLERIGHT,
 		ROTATELEFT,
+		ROTATERIGHT
 	}
 
 	public Entity(float x, float y, EntityType type, GameMap map) {
@@ -98,7 +98,11 @@ public abstract class Entity {
 	}
 	
 	protected void applyGravity() {
-		update(Gdx.graphics.getDeltaTime(), gravitationalPull);
+		update(Gdx.graphics.getDeltaTime(), getGravity());
+	}
+	
+	protected float getGravity() {
+		return map.getGravity();
 	}
 
 	public void setState(STATE state) {
@@ -119,7 +123,7 @@ public abstract class Entity {
 	public EntityType getType() {
 		return type;
 	}
-	public float getX() {
+	public float posX() {
 		return pos.x;
 	}
 	public float posY() {

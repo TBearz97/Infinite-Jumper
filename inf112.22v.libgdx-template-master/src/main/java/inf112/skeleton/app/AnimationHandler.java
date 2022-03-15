@@ -21,13 +21,15 @@ public class AnimationHandler {
 		this.timeInterval = timeInterval;
 	}
 	
+	
 	public void updateAnimation() {
-		if (timeToUpdate()) {
-			Queue<Texture> textures = animationStates.get(entity.getState());
+		Queue<Texture> textures = animationStates.get(entity.getState());
+		if (textures.size() > 1 && timeToUpdate()) {
 			textures = rotateQueue(textures);
-			entity.setImage(textures.peek());
 		}
+		entity.setImage(textures.peek());
 	}
+	
 	
 	private boolean timeToUpdate() {
 		animationElapse += Gdx.graphics.getDeltaTime();

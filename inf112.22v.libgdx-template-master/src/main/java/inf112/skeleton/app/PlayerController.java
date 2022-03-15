@@ -9,6 +9,7 @@ public class PlayerController {
 	private int JUMP;
 	private int LEFT;
 	private int RIGHT;
+	private int lastDirectionalKeyPress;
 	
 	
 	public PlayerController(PlayableEntity entity, int JUMP, int LEFT, int RIGHT) {
@@ -20,25 +21,33 @@ public class PlayerController {
 	
 	public void receiveControllerInput() {
 		if (Gdx.input.isKeyJustPressed(JUMP) && jump()) {
-			entity.setState(STATE.JUMPRIGHT);
-		}
-		
-		if (Gdx.input.isKeyPressed(LEFT) && moveLeft()) {
-			if (entity.isGrounded())
-				entity.setState(STATE.RUNLEFT);
-			else
+			if (lastDirectionalKeyPress == LEFT)
 				entity.setState(STATE.JUMPLEFT);
-		}
-		
-		else if (Gdx.input.isKeyPressed(RIGHT) && moveRight()) {
-			if (entity.isGrounded())
-				entity.setState(STATE.RUNRIGHT);
 			else
 				entity.setState(STATE.JUMPRIGHT);
 		}
 		
+		if (Gdx.input.isKeyPressed(LEFT) && moveLeft()) {
+			if (entity.isGrounded())
+				entity.setState(STATE.MOVELEFT);
+			else
+				entity.setState(STATE.JUMPLEFT);
+			lastDirectionalKeyPress = LEFT;
+		}
+		
+		else if (Gdx.input.isKeyPressed(RIGHT) && moveRight()) {
+			if (entity.isGrounded())
+				entity.setState(STATE.MOVERIGHT);
+			else
+				entity.setState(STATE.JUMPRIGHT);
+			lastDirectionalKeyPress = RIGHT;
+		}
+		
 		else if (entity.isGrounded()) {
-			entity.setState(STATE.IDLE);
+			if (lastDirectionalKeyPress == LEFT)
+				entity.setState(STATE.IDLELEFT);
+			else
+				entity.setState(STATE.IDLERIGHT);
 		}
 	}
 	

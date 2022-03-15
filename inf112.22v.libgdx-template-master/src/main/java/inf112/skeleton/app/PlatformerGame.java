@@ -51,6 +51,7 @@ public class PlatformerGame implements Screen{
 		// TODO Auto-generated method stub
 		
 	}
+	
 
 	@Override
 	public void render(float delta) {

@@ -5,16 +5,15 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 public abstract class PlayableEntity extends Entity{
 
 	public final int SPEED;
+	private float jumpVelocity;
 	public static int POSX = 0;
 	public static int POSY = 0;
-	private float jumpVelocity;
 	private PlayerController controller;
 	
 	public PlayableEntity(float x, float y, GameMap map, float jumpVelocity, int SPEED, int JUMP, int LEFT, int RIGHT) {
 		super(x, y, EntityType.Character, map);
 		this.SPEED = SPEED;
 		this.jumpVelocity = jumpVelocity;
-		state = STATE.IDLE;
 		controller = new PlayerController(this, JUMP, LEFT, RIGHT);
 	}
 
@@ -24,16 +23,13 @@ public abstract class PlayableEntity extends Entity{
 		controller.receiveControllerInput();
 		POSX = Math.round(pos.x);
 		POSY = Math.round(pos.y);
-		batch.draw(image, (int) pos.x, (int) pos.y, getWidth(), getHeight());
+		batch.draw(image, (int) posX(), (int) posY(), getWidth(), getHeight());
 	}
 	
 	public float getJumpVelocity() {
 		return jumpVelocity;
 	}
 	
-	public float getGravitationalPull() {
-		return gravitationalPull;
-	}
 	
 	public int getSpeed() {
 		return SPEED;

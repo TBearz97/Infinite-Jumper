@@ -7,11 +7,11 @@ import com.badlogic.gdx.Gdx;
 public class Bug extends Entity{
 	
 	private static final int SPEED = 40;
-	private int state = 0;
 
 	public Bug(float x, float y, GameMap map) {
 		super(x, y, EntityType.BUG, map);
 		image = new Texture("res/greenslime_down_2.png");
+		setState(STATE.MOVERIGHT);
 	}
 
 	@Override
@@ -19,19 +19,19 @@ public class Bug extends Entity{
 		// Move left until colliding with something, then move right until collision (infinite loop)
 		
 		float amount;
-		if (state == 0)  {
+		if (state == STATE.MOVERIGHT)  {
 			amount = 0 - Gdx.graphics.getDeltaTime() * SPEED;
 		     if (!moveX(amount)) {
-		           state = 1;
+		           setState(STATE.MOVELEFT);
 		      }
 		}
-		else if (state == 1) {
+		else if (state == STATE.MOVELEFT) {
 			amount = 0 + Gdx.graphics.getDeltaTime() * SPEED;
 		     if (!moveX(amount)) {
-		           state = 0;
+		           setState(STATE.MOVERIGHT);
 		      }
 		}
-		batch.draw(image, (int) pos.x, (int) pos.y, getWidth(), getHeight());	
+		batch.draw(image, (int) posX(), (int) posY(), getWidth(), getHeight());	
 	}
 
 	@Override

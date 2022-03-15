@@ -17,7 +17,6 @@ public class GoldCoin extends Entity{
 
     @Override
     public void render(SpriteBatch batch) {
-        float amount;
         batch.draw(image, (int) pos.x, (int) pos.y, getWidth(), getHeight());
     }
 
