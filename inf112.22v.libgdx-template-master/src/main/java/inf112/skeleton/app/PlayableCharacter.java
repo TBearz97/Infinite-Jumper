@@ -34,8 +34,15 @@ public class PlayableCharacter extends PlayableEntity {
 			passThrough = true;
 			return true;
 		}
-		passThrough = false;
-		return super.moveY(amount);
+		if (passThrough && map.doesRectCollideWithMap(pos.x, newY, getWidth(), getHeight())) {
+			pos.y = newY;
+			grounded = false;
+			return true;
+		}
+		else {
+			passThrough = false;
+			return super.moveY(amount);
+		}
 	}
 	
 	@Override
