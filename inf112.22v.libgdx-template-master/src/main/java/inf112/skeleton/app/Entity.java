@@ -47,21 +47,12 @@ public abstract class Entity {
 		if (!gameTick.tickConcluded(deltaTime)) return;
 		if (gravity > 0) 
 			gravity = gameTick.adjustForRefreshRate(gravity);
-		float newY=pos.y;
-		this.velocityY+=gravity * gameTick.getPhysicsTimeStep() * getWeight();
-		newY+=this.velocityY *gameTick.getPhysicsTimeStep();
-		if(map.doesRectCollideWithMap(pos.x, newY, getWidth(), getHeight())) {
-			if(velocityY<0) {
-				this.pos.y=(float) Math.floor(pos.y);
-				grounded=true;
-
-			}
-			this.velocityY=0;
-		}else {
-			this.pos.y= newY;
-			grounded= false;
-		}
+		
+		velocityY += gravity * gameTick.getPhysicsTimeStep() * getWeight();
+		float amount = velocityY * gameTick.getPhysicsTimeStep();
+		moveY(amount);
 	}
+	
 	public abstract void render(SpriteBatch batch);
 	
 	public abstract void updateAnimation();
@@ -83,18 +74,26 @@ public abstract class Entity {
 	}
 	
 	/**
-	 * Changes the entity's position on the y axis by @param amount. Returns true if successful 
-	 * (did not collide with something), false otherwise.
+	 * Changes the entity's position on the y axis by @param amount, and assigns the
+	 *  alters the necessary control variables. Returns true if successful (did not 
+	 *  collide with something), false otherwise.
 	 * @param amount
 	 * @return
 	 */
 	protected boolean moveY(float amount) {
-		float newY=pos.y+amount;
-		if(!map.doesRectCollideWithMap(pos.x, newY,getWidth(),getHeight())) {
-			this.pos.y=newY;
-			return true;
+		float newY = pos.y + amount;
+		if(map.doesRectCollideWithMap(pos.x, newY, getWidth(), getHeight())) {
+			if(velocityY < 0) {
+				pos.y = (float) Math.floor(pos.y);
+				grounded = true;
+			}
+			velocityY = 0;
+			return false;
 		}
-		return false;
+		pos.y = newY;
+		grounded = false;
+		return true;
+
 	}
 	
 	protected void applyGravity() {
