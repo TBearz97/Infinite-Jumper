@@ -24,7 +24,7 @@ public class AnimationHandler {
 	
 	public void updateAnimation() {
 		Queue<Texture> textures = animationStates.get(entity.getState());
-		if (textures.size() > 1 && timeToUpdate()) {
+		if (timeToUpdate() && textures.size() > 1) {
 			textures = rotateQueue(textures);
 		}
 		entity.setImage(textures.peek());

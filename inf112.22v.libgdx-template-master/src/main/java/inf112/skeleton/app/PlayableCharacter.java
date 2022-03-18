@@ -28,15 +28,10 @@ public class PlayableCharacter extends PlayableEntity {
 	@Override 
 	protected boolean moveY(float amount) {
 		float newY = pos.y + amount;
-		if (newY > pos.y) {
+		if (allowPassThrough(newY)) {
 			pos.y = newY;
 			grounded = false;
 			passThrough = true;
-			return true;
-		}
-		if (passThrough && map.doesRectCollideWithMap(pos.x, newY, getWidth(), getHeight())) {
-			pos.y = newY;
-			grounded = false;
 			return true;
 		}
 		else {
@@ -47,11 +42,19 @@ public class PlayableCharacter extends PlayableEntity {
 	
 	@Override
 	protected boolean moveX(float amount) {
-		if (passThrough) {
+		if (passThrough) {			
 			pos.x = pos.x + amount;
 			return true;
 		}
 		return super.moveX(amount);
+	}
+	
+	private boolean allowPassThrough(float newY) {
+		if (newY > pos.y)
+			return true;
+		if (passThrough && map.doesRectCollideWithMap(pos.x, newY, getWidth(), getHeight()))
+			return true;
+		return false;
 	}
 	
 	public void updateAnimation() {
