@@ -4,12 +4,8 @@ import java.util.HashMap;
 
 public enum TileType {
 	
-	GRASS(1, true, "Grass"),
-	DIRT(2, true, "Dirt"),
-	SKY(3, false, "Sky"),
-	LAVA(4, true, "Lava"),
-	CLOUD(5, true, "Cloud"),
-	STONE(6, true, "Stone");
+	BACKGROUND(1, false, "Background"),
+	PLATFORM(2, true, "Platform");
 	
 	public static final int TILE_SIZE = 16;
 	
