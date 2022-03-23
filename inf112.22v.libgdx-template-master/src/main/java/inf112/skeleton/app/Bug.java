@@ -4,7 +4,7 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.Gdx;
 
-public class Bug extends Entity{
+public class Bug extends MovableEntity{
 	
 	private static final int SPEED = 40;
 
@@ -12,6 +12,7 @@ public class Bug extends Entity{
 		super(x, y, EntityType.BUG, map);
 		image = new Texture("res/greenslime_down_2.png");
 		setState(STATE.MOVERIGHT);
+		collidable = true;
 	}
 
 	@Override

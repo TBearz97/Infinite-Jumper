@@ -1,6 +1,7 @@
 package inf112.skeleton.app;
 
 import com.badlogic.gdx.Gdx;
+
 import inf112.skeleton.app.Entity.STATE;
 
 
