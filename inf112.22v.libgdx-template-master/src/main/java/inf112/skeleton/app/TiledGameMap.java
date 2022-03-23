@@ -28,6 +28,8 @@ public class TiledGameMap extends GameMap {
 	float scaleX = 64;
 	float scaleY = 16;
 	float spawnPoint = 250;
+	boolean madeList = false;
+	List<Platforms> list = new ArrayList<Platforms>();
 //	Random rand = new Random();
 //	float spawnPoint = rand.nextInt((int)maxSpawn) + minSpawn;
 //	int currList = rand.nextInt(2);
@@ -44,26 +46,16 @@ public class TiledGameMap extends GameMap {
 	}
 	
 	
-//	private void makeLists() {
-//		platformLists.add(platforms1);
-//		platforms1.add(new Platforms(rand.nextInt(500)));
-//		platforms1.add(new Platforms(rand.nextInt(500)));
-//		platforms1.add(new Platforms(rand.nextInt(500)));
-//		platforms1.add(new Platforms(rand.nextInt(500)));
-//		
-//		platformLists.add(platforms2);
-//		platforms2.add(new Platforms(rand.nextInt(500)));
-//		platforms2.add(new Platforms(rand.nextInt(500)));
-//		platforms2.add(new Platforms(rand.nextInt(500)));
-//		platforms2.add(new Platforms(rand.nextInt(500)));
-//		
-//		platformLists.add(platforms3);
-//		platforms3.add(new Platforms(rand.nextInt(500)));
-//		platforms3.add(new Platforms(rand.nextInt(500)));
-//		platforms3.add(new Platforms(rand.nextInt(500)));
-//		platforms3.add(new Platforms(rand.nextInt(500)));
-//		
-//	}
+	private void makeList(SpriteBatch batch) {
+		Platforms one = new Platforms(batch, posX - 16 * 12, -16 * 12);
+		Platforms two = new Platforms(batch, posX - 16 * 6, -16 * 7);
+		Platforms three = new Platforms(batch, posX + 16 * 7, 16 * 5);
+		Platforms four = new Platforms(batch, posX, 1);
+		list.add(one);
+		list.add(two);
+		list.add(three);
+		list.add(four);
+	}
 
 
 	//sets the view point to the camera
@@ -75,14 +67,16 @@ public class TiledGameMap extends GameMap {
 		batch.setProjectionMatrix(camera.combined);
 		
 		batch.begin();
-		maxSpawn = camera.position.y + 48;
-		minSpawn = camera.position.y - 48;
-		
-		new Platforms(batch, posX, posY);
-		
-		if(posY < minSpawn) {
-			posY = maxSpawn;
-			System.out.println(posY);
+		maxSpawn = camera.position.y + 512;
+		minSpawn = camera.position.y - 512;
+		if (!madeList) {
+			makeList(batch);
+			madeList = true;
+		}
+		for (Platforms plat : list) {
+			if (plat.getposY() < minSpawn) {
+				plat.setposY(maxSpawn + plat.mod);
+			}
 		}
 		
 		
