@@ -9,6 +9,7 @@ import com.badlogic.gdx.graphics.Texture;
 import inf112.skeleton.app.Entity.STATE;
 
 
+
 public class AnimationHandler {
 	private float timeInterval;
 	private float animationElapse = 0.0f;
@@ -23,6 +24,7 @@ public class AnimationHandler {
 	
 	
 	public void updateAnimation() {
+		
 		Queue<Texture> textures = animationStates.get(entity.getState());
 		if (timeToUpdate() && textures.size() > 1) {
 			textures = rotateQueue(textures);

@@ -1,12 +1,11 @@
 package inf112.skeleton.app;
 
 import java.util.ArrayList;
-
 import com.badlogic.gdx.ApplicationListener;
 import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.graphics.OrthographicCamera;
-import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+
 public abstract class GameMap implements ApplicationListener {
 	
 	private float gravity = -9.8f;
@@ -27,16 +26,15 @@ public abstract class GameMap implements ApplicationListener {
 	}
 	
 	public void render (OrthographicCamera camera, SpriteBatch batch) {
-		for(Entity entity: entities) {
+		for(Entity entity:entities) 
 			entity.render(batch);
-		}
 	}
+	
 	public void update (float delta) {
 		for(Entity entity:entities) {
-			entity.update(delta, gravity);
+			if (entity instanceof MovableEntity) 
+				((MovableEntity) entity).update(delta, gravity);
 		}
-
-	
 	}
 	
 	public abstract void dispose ();
@@ -58,7 +56,7 @@ public abstract class GameMap implements ApplicationListener {
 					TileType type= getTileTypeByCordinate(layer,col,row);
 					if(type!=null && type.isCollidable())
 						return true;
-			}
+				}
 			}
 		}
 		return false;

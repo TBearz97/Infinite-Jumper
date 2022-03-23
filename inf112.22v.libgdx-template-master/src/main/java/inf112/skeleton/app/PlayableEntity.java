@@ -2,12 +2,10 @@ package inf112.skeleton.app;
 
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
-public abstract class PlayableEntity extends Entity{
+public abstract class PlayableEntity extends MovableEntity{
 
 	public final int SPEED;
 	private float jumpVelocity;
-	public static int POSX = 0;
-	public static int POSY = 0;
 	private PlayerController controller;
 	
 	public PlayableEntity(float x, float y, GameMap map, float jumpVelocity, int SPEED, int JUMP, int LEFT, int RIGHT) {
@@ -15,14 +13,13 @@ public abstract class PlayableEntity extends Entity{
 		this.SPEED = SPEED;
 		this.jumpVelocity = jumpVelocity;
 		controller = new PlayerController(this, JUMP, LEFT, RIGHT);
+		setState(STATE.IDLERIGHT);
 	}
 
 
 	@Override
 	public void render(SpriteBatch batch) {
 		controller.receiveControllerInput();
-		POSX = Math.round(pos.x);
-		POSY = Math.round(pos.y);
 		batch.draw(image, (int) posX(), (int) posY(), getWidth(), getHeight());
 	}
 	

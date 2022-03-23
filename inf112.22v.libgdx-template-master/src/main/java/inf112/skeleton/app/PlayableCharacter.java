@@ -16,6 +16,7 @@ public class PlayableCharacter extends PlayableEntity {
 		super(x, y, map, jumpVelocity, SPEED, JUMP, LEFT, RIGHT);
 		setUpAnimationHandling();
 		animationHandler = new AnimationHandler(this, animationStates, 0.1f);
+		collidable = true;
 	}
 	
 	@Override
