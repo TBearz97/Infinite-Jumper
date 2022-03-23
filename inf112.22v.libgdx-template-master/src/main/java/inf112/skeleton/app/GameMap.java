@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import com.badlogic.gdx.ApplicationListener;
 import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.graphics.OrthographicCamera;
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 public abstract class GameMap implements ApplicationListener {
 	
@@ -29,7 +30,7 @@ public abstract class GameMap implements ApplicationListener {
 		for(Entity entity: entities) {
 			entity.render(batch);
 		}
-}
+	}
 	public void update (float delta) {
 		for(Entity entity:entities) {
 			entity.update(delta, gravity);

@@ -69,14 +69,7 @@ public class PlatformerGame implements Screen{
 		//renders the map
 		cam.update();
 		cam.position.y = cam.position.y + 0.2f;
-		System.out.println("Position: " + cam.position.y);
-		if (cam.position.y > newSpawn) {
-			batch.begin();
-			batch.draw(test, cam.position.x, cam.position.y, 50, 50);
-			batch.end();
-			newSpawn += 100;
-			System.out.println("New Spawn: " + newSpawn);
-		}
+		
 		gameMap.update(Gdx.graphics.getDeltaTime());
 		gameMap.render(cam,batch);
 		

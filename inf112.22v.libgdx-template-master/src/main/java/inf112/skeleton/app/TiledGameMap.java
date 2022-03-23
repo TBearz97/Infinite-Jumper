@@ -1,6 +1,13 @@
 package inf112.skeleton.app;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.graphics.OrthographicCamera;
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.maps.tiled.TiledMap;
 import com.badlogic.gdx.maps.tiled.TiledMapTile;
@@ -13,13 +20,52 @@ public class TiledGameMap extends GameMap {
 	
 	TiledMap tiledMap;
 	OrthogonalTiledMapRenderer tiledMapRenderer;
+	float maxSpawn = 400;
+	float minSpawn = 100;
+	Texture test = new Texture("res/InfiniteMap/platform.png");
+	float posX = 256;
+	float posY = 256;
+	float scaleX = 64;
+	float scaleY = 16;
+	float spawnPoint = 250;
+//	Random rand = new Random();
+//	float spawnPoint = rand.nextInt((int)maxSpawn) + minSpawn;
+//	int currList = rand.nextInt(2);
+//	
+//	List<List<Platforms>> platformLists = new ArrayList<List<Platforms>>();
+//	List<Platforms> platforms1 = new ArrayList<Platforms>();
+//	List<Platforms> platforms2 = new ArrayList<Platforms>();
+//	List<Platforms> platforms3 = new ArrayList<Platforms>();
 	
 	public TiledGameMap () {
 		tiledMap = new TmxMapLoader().load("res/InfiniteMap/TestMap.tmx");
 		tiledMapRenderer = new OrthogonalTiledMapRenderer(tiledMap);
+//		makeLists();
 	}
 	
 	
+//	private void makeLists() {
+//		platformLists.add(platforms1);
+//		platforms1.add(new Platforms(rand.nextInt(500)));
+//		platforms1.add(new Platforms(rand.nextInt(500)));
+//		platforms1.add(new Platforms(rand.nextInt(500)));
+//		platforms1.add(new Platforms(rand.nextInt(500)));
+//		
+//		platformLists.add(platforms2);
+//		platforms2.add(new Platforms(rand.nextInt(500)));
+//		platforms2.add(new Platforms(rand.nextInt(500)));
+//		platforms2.add(new Platforms(rand.nextInt(500)));
+//		platforms2.add(new Platforms(rand.nextInt(500)));
+//		
+//		platformLists.add(platforms3);
+//		platforms3.add(new Platforms(rand.nextInt(500)));
+//		platforms3.add(new Platforms(rand.nextInt(500)));
+//		platforms3.add(new Platforms(rand.nextInt(500)));
+//		platforms3.add(new Platforms(rand.nextInt(500)));
+//		
+//	}
+
+
 	//sets the view point to the camera
 	@Override
 	public void render(OrthographicCamera camera, SpriteBatch batch) {
@@ -29,6 +75,17 @@ public class TiledGameMap extends GameMap {
 		batch.setProjectionMatrix(camera.combined);
 		
 		batch.begin();
+		maxSpawn = camera.position.y + 48;
+		minSpawn = camera.position.y - 48;
+		
+		new Platforms(batch, posX, posY);
+		
+		if(posY < minSpawn) {
+			posY = maxSpawn;
+			System.out.println(posY);
+		}
+		
+		
 		super.render(camera, batch);
 		batch.end();
 	}
