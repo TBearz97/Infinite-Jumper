@@ -12,6 +12,7 @@ public abstract class GameMap implements ApplicationListener {
 	protected ArrayList<Entity>entities;
 	private int playerSpeed = 100;
 	private int playerJumpVelocity = 380;
+	protected Collision collision;
 	
 	public GameMap() {
 		entities = new ArrayList<Entity>();
@@ -38,6 +39,8 @@ public abstract class GameMap implements ApplicationListener {
 	}
 	
 	public abstract void dispose ();
+	
+	public abstract Collision getCollision();
 	
 	public TileType getTileByLocation(int layer, float x, float y) {
 		return this.getTileTypeByCordinate(layer, (int) (x/ TileType.TILE_SIZE), (int) (y / TileType.TILE_SIZE));
@@ -81,5 +84,6 @@ public abstract class GameMap implements ApplicationListener {
 	public float getGravity() {
 		return gravity;
 	}
+	
 	
 }

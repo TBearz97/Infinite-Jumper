@@ -25,23 +25,24 @@ public class TiledGameMap extends GameMap {
 	float scaleY = 16;
 	float spawnPoint = 250;
 	boolean madeList = false;
-	List<Platforms> list = new ArrayList<Platforms>();
+	List<Platform> list = new ArrayList<Platform>();
 	
 	public TiledGameMap () {
 		tiledMap = new TmxMapLoader().load("res/InfiniteMap/TestMap.tmx");
 		tiledMapRenderer = new OrthogonalTiledMapRenderer(tiledMap);
-	}
-	
-	
-	private void makeList(SpriteBatch batch) {
-		Platforms one = new Platforms(batch, posX - 16 * 12, -16 * 12);
-		Platforms two = new Platforms(batch, posX - 16 * 6, -16 * 7);
-		Platforms three = new Platforms(batch, posX + 16 * 7, 16 * 5);
-		Platforms four = new Platforms(batch, posX, 1);
+		Platform one = new Platform(posX - 16 * 12, posY, -16 * 12);
+		Platform two = new Platform(posX - 16 * 6, posY, -16 * 7);
+		Platform three = new Platform(posX + 16 * 7, posY, 16 * 5);
+		Platform four = new Platform(posX, 256, 0);
+		Platform five = new Platform(130, 100, 0); // Platform som spawner rett under spilleren
+		Platform six =new Platform(250, 80, 0); // Random platform til venstre for spilleren
 		list.add(one);
 		list.add(two);
 		list.add(three);
 		list.add(four);
+		list.add(five);
+		list.add(six);
+		collision = new Collision(list);
 	}
 
 
@@ -56,17 +57,14 @@ public class TiledGameMap extends GameMap {
 		batch.begin();
 		maxSpawn = camera.position.y + 300;
 		minSpawn = camera.position.y - 300;
-		if (!madeList) {
-			makeList(batch);
-			madeList = true;
-		}
 		
-		for (Platforms plat : list) {
-			if (plat.getposY() < minSpawn) {
+		for (Platform plat : list) {
+			if (plat.posY() < minSpawn || plat.posY() == 256) { // Midlertidig så Torbjørns spawning fortsatt funker
 				plat.setposY(maxSpawn);
 			}
 			plat.draw(batch);
 		}
+		
 		
 		
 		super.render(camera, batch);
@@ -149,6 +147,12 @@ public class TiledGameMap extends GameMap {
 	public void resume() {
 		// TODO Auto-generated method stub
 		
+	}
+
+
+	@Override
+	public Collision getCollision() {
+		return collision;
 	}
 
 }

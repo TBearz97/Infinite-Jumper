@@ -13,7 +13,6 @@ public abstract class Entity {
 	protected boolean grounded = false;
 	protected Texture image;
 	protected STATE state = STATE.STATIC;
-	protected boolean collidable = false;
 
 	public enum STATE {
 		STATIC,

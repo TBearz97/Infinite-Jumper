@@ -12,7 +12,6 @@ public class Bug extends MovableEntity{
 		super(x, y, EntityType.BUG, map);
 		image = new Texture("res/greenslime_down_2.png");
 		setState(STATE.MOVERIGHT);
-		collidable = true;
 	}
 
 	@Override
