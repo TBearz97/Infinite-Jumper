@@ -13,10 +13,9 @@ public class Platforms {
 	int id;
 	boolean collidable;
 	String name;
-	SpriteBatch batch;
 	
 	public Platforms(SpriteBatch batch, float x, int mod){
-		this.batch = batch;
+		this.posX = x;
 		this.id = 2;
 		this.collidable = true;
 		this.name = "Platform";
@@ -40,10 +39,10 @@ public class Platforms {
 	}
 	
 	public void setposY(float y) {
-		posY = y;
+		posY = y + mod;
 	}
 	
-	public void draw() {
+	public void draw(SpriteBatch batch) {
 		batch.draw(img, posX, posY, scaleX, scaleY);
 	}
 }

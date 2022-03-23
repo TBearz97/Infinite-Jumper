@@ -2,10 +2,6 @@ package inf112.skeleton.app;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Random;
-
-import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
@@ -20,8 +16,8 @@ public class TiledGameMap extends GameMap {
 	
 	TiledMap tiledMap;
 	OrthogonalTiledMapRenderer tiledMapRenderer;
-	float maxSpawn = 400;
-	float minSpawn = 100;
+	float maxSpawn;
+	float minSpawn;
 	Texture test = new Texture("res/InfiniteMap/platform.png");
 	float posX = 256;
 	float posY = 256;
@@ -30,19 +26,10 @@ public class TiledGameMap extends GameMap {
 	float spawnPoint = 250;
 	boolean madeList = false;
 	List<Platforms> list = new ArrayList<Platforms>();
-//	Random rand = new Random();
-//	float spawnPoint = rand.nextInt((int)maxSpawn) + minSpawn;
-//	int currList = rand.nextInt(2);
-//	
-//	List<List<Platforms>> platformLists = new ArrayList<List<Platforms>>();
-//	List<Platforms> platforms1 = new ArrayList<Platforms>();
-//	List<Platforms> platforms2 = new ArrayList<Platforms>();
-//	List<Platforms> platforms3 = new ArrayList<Platforms>();
 	
 	public TiledGameMap () {
 		tiledMap = new TmxMapLoader().load("res/InfiniteMap/TestMap.tmx");
 		tiledMapRenderer = new OrthogonalTiledMapRenderer(tiledMap);
-//		makeLists();
 	}
 	
 	
@@ -67,16 +54,18 @@ public class TiledGameMap extends GameMap {
 		batch.setProjectionMatrix(camera.combined);
 		
 		batch.begin();
-		maxSpawn = camera.position.y + 512;
-		minSpawn = camera.position.y - 512;
+		maxSpawn = camera.position.y + 300;
+		minSpawn = camera.position.y - 300;
 		if (!madeList) {
 			makeList(batch);
 			madeList = true;
 		}
+		
 		for (Platforms plat : list) {
 			if (plat.getposY() < minSpawn) {
-				plat.setposY(maxSpawn + plat.mod);
+				plat.setposY(maxSpawn);
 			}
+			plat.draw(batch);
 		}
 		
 		
