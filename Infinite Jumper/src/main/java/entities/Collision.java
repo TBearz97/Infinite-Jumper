@@ -22,7 +22,7 @@ public class Collision {
 	
 	public boolean collisionCheck(Entity main, float posX, float posY) {
 		for (Entity ent : entities) {
-			
+			if (!ent.isCollidable()) continue;
 			float mainX = posX;
 			float mainY = posY;
 			float entX = ent.posX() + ent.getWidth()/2;
