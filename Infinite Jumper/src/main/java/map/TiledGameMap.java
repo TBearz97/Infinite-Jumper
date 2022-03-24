@@ -23,8 +23,7 @@ public class TiledGameMap extends GameMap {
 	Texture background = new Texture("res/InfiniteMap/Background.png");
 	float maxSpawn;
 	float minSpawn;
-	List<Entity> list = new ArrayList<Entity>();
-	private float spawnPoint;
+	private float spawnPoint = 100;
 	Random rand = new Random();
 	
 	public TiledGameMap () {
@@ -32,7 +31,7 @@ public class TiledGameMap extends GameMap {
 			Entity plat = new Platform(i, 80, this);
 			entities.add(plat);
 		}
-		collision = new Collision(list);
+		collision = new Collision(entities);
 	}
 
 
