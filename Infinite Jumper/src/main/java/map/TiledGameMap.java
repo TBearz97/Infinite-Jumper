@@ -33,7 +33,7 @@ public class TiledGameMap extends GameMap {
 		List<Entity> removing = new ArrayList<Entity>();
 		
 		maxSpawn = camera.position.y + 250;
-		minSpawn = camera.position.y - 250;
+		minSpawn = camera.position.y - 270;
 		
 		if (maxSpawn > spawnPoint) {
 			for (int i = 0; i < rand.nextInt(3) + 1; i++) {
