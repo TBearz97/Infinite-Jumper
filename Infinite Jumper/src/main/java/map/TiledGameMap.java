@@ -20,8 +20,7 @@ import entities.Platform;
 
 public class TiledGameMap extends GameMap {
 	
-	TiledMap tiledMap;
-	OrthogonalTiledMapRenderer tiledMapRenderer;
+	Texture background = new Texture("res/InfiniteMap/Background.png");
 	float maxSpawn;
 	float minSpawn;
 	List<Entity> list = new ArrayList<Entity>();
@@ -29,14 +28,10 @@ public class TiledGameMap extends GameMap {
 	Random rand = new Random();
 	
 	public TiledGameMap () {
-		tiledMap = new TmxMapLoader().load("res/InfiniteMap/TestMap.tmx");
-		tiledMapRenderer = new OrthogonalTiledMapRenderer(tiledMap);
-
 		for (int i = 0; i < 500; i += 64) {
 			Platform plat = new Platform(i, 80, this);
 			list.add(plat);
 		}
-
 		collision = new Collision(list);
 	}
 
@@ -44,12 +39,10 @@ public class TiledGameMap extends GameMap {
 	//sets the view point to the camera
 	@Override
 	public void render(OrthographicCamera camera, SpriteBatch batch) {
-		List<Entity> removing = new ArrayList<Entity>();	
-		tiledMapRenderer.setView(camera);
-		tiledMapRenderer.render();
+		List<Entity> removing = new ArrayList<Entity>();
 		
-		maxSpawn = camera.position.y + 500;
-		minSpawn = camera.position.y - 500;
+		maxSpawn = camera.position.y + 250;
+		minSpawn = camera.position.y - 250;
 		
 		if (maxSpawn > spawnPoint) {
 			for (int i = 0; i < rand.nextInt(3) + 1; i++) {
@@ -61,6 +54,7 @@ public class TiledGameMap extends GameMap {
 		batch.setProjectionMatrix(camera.combined);
 		
 		batch.begin();
+		batch.draw(background, camera.position.x -250, camera.position.y - 250);
 		
 		for (Entity plat : list) {
 			if (plat.posY() < minSpawn) {
@@ -79,55 +73,20 @@ public class TiledGameMap extends GameMap {
 
 	@Override
 	public void dispose() {
-		tiledMap.dispose();
 
 	}
-
-	//gets coordinates as an input and returns the tiletype
-	@Override
-	public TileType getTileTypeByCordinate(int layer, int col, int row) {
-		Cell cell = ((TiledMapTileLayer) tiledMap.getLayers().get(layer)).getCell(col, row);
-		
-		if (cell != null) {
-			TiledMapTile tile = cell.getTile();
-			if(tile != null) {
-				int id = tile.getId();
-				return TileType.getTileTypeById(id);
-			}
-		}
-		return null;
-	}
-
-	@Override
-	public int getWidth() {
-		return ((TiledMapTileLayer) tiledMap.getLayers().get(0)).getWidth();
-	}
-
-	@Override
-	public int getHeight() {
-
-		return ((TiledMapTileLayer) tiledMap.getLayers().get(0)).getHeight();
-	}
-
-	@Override
-	public int getLayers() {
-		return tiledMap.getLayers().getCount();
-	}
-
-
+	
 	@Override
 	public void create() {
 		// TODO Auto-generated method stub
 		
 	}
-
-
+	
 	@Override
 	public void resize(int width, int height) {
 		// TODO Auto-generated method stub
 		
 	}
-
 
 	@Override
 	public void render() {
@@ -135,13 +94,11 @@ public class TiledGameMap extends GameMap {
 		
 	}
 
-
 	@Override
 	public void pause() {
 		// TODO Auto-generated method stub
 		
 	}
-
 
 	@Override
 	public void resume() {
@@ -149,10 +106,33 @@ public class TiledGameMap extends GameMap {
 		
 	}
 
-
 	@Override
 	public Collision getCollision() {
 		return collision;
+	}
+
+	@Override
+	public TileType getTileTypeByCordinate(int layer, int col, int row) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public int getWidth() {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	@Override
+	public int getHeight() {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	@Override
+	public int getLayers() {
+		// TODO Auto-generated method stub
+		return 0;
 	}
 
 }
