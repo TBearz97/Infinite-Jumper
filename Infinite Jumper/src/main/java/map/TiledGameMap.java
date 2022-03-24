@@ -74,11 +74,6 @@ public class TiledGameMap extends GameMap {
 		batch.end();
 	}
 
-	@Override
-	public void update(float delta) {
-		// TODO Auto-generated method stub
-
-	}
 
 	@Override
 	public void dispose() {

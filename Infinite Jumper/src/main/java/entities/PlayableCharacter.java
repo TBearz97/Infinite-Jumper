@@ -22,7 +22,6 @@ public class PlayableCharacter extends PlayableEntity {
 	
 	@Override
 	public void render(SpriteBatch batch) {
-		applyGravity();
 		updateAnimation();
 		super.render(batch);
 	}

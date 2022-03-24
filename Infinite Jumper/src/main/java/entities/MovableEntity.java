@@ -95,12 +95,4 @@ public abstract class MovableEntity extends Entity {
 
 	}
 	
-	protected void applyGravity() {
-		update(Gdx.graphics.getDeltaTime(), getGravity());
-	}
-	
-	protected float getGravity() {
-		return map.getGravity();
-	}
-	
 }

@@ -85,9 +85,5 @@ public abstract class GameMap implements ApplicationListener {
 		
 	}
 	
-	public float getGravity() {
-		return gravity;
-	}
-	
 	
 }
