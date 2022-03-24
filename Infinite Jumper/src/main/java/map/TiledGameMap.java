@@ -24,7 +24,7 @@ public class TiledGameMap extends GameMap {
 	OrthogonalTiledMapRenderer tiledMapRenderer;
 	float maxSpawn;
 	float minSpawn;
-	List<Platform> list = new ArrayList<Platform>();
+	List<Entity> list = new ArrayList<Entity>();
 	private float spawnPoint;
 	Random rand = new Random();
 	
@@ -32,31 +32,20 @@ public class TiledGameMap extends GameMap {
 		super();
 		tiledMap = new TmxMapLoader().load("res/InfiniteMap/TestMap.tmx");
 		tiledMapRenderer = new OrthogonalTiledMapRenderer(tiledMap);
-<<<<<<< HEAD
+
 		for (int i = 0; i < 500; i += 64) {
-			Platform plat = new Platform(i, 80);
+			Platform plat = new Platform(i, 80, this);
 			list.add(plat);
 		}
+
 		collision = new Collision(list);
-=======
-		entities.add(new Platform(posX - 16 * 12, posY, -16 * 12, this));
-		entities.add(new Platform(posX - 16 * 6, posY, -16 * 7, this));
-		entities.add(new Platform(posX + 16 * 7, posY, 16 * 5, this));
-		entities.add(new Platform(posX, 256, 0, this));
-		entities.add(new Platform(130, 100, 0, this)); // Random platform til venstre for spilleren
-		entities.add(new Platform(250, 80, 0, this)); // Platform som spawner rett under spilleren
-		entities.add(new Platform(250, 160, 0, this));  // Random platform rett over spilleren
-		entities.add(new Platform(210, 240, 0, this));  
-		entities.add(new Platform(210, 320, 0, this));  
-		collision = new Collision(entities);
->>>>>>> branch 'master' of git@git.app.uib.no:Torbjorn.Okland/team-5-2.git
 	}
 
 
 	//sets the view point to the camera
 	@Override
 	public void render(OrthographicCamera camera, SpriteBatch batch) {
-		List<Platform> removing = new ArrayList<Platform>();	
+		List<Entity> removing = new ArrayList<Entity>();	
 		tiledMapRenderer.setView(camera);
 		tiledMapRenderer.render();
 		
@@ -65,7 +54,7 @@ public class TiledGameMap extends GameMap {
 		
 		if (maxSpawn > spawnPoint) {
 			for (int i = 0; i < rand.nextInt(3) + 1; i++) {
-				list.add(new Platform(rand.nextInt(448), spawnPoint));
+				list.add(new Platform(rand.nextInt(448), spawnPoint, this));
 			}
 			spawnPoint += 50;
 		}
@@ -74,21 +63,15 @@ public class TiledGameMap extends GameMap {
 		
 		batch.begin();
 		
-<<<<<<< HEAD
-		for (Platform plat : list) {
-			if (plat.posY() < minSpawn) { // Midlertidig så Torbjørns spawning fortsatt funker
+		for (Entity plat : list) {
+			if (plat.posY() < minSpawn) {
 				removing.add(plat);
 				continue;
-=======
-		for (Entity plat : entities) {
-			if (!(plat instanceof Platform)) continue;
-			if (plat.posY() < minSpawn || plat.posY() == 256) { // Midlertidig så Torbjørns spawning fortsatt funker
-				((Platform) plat).setposY(maxSpawn);
->>>>>>> branch 'master' of git@git.app.uib.no:Torbjorn.Okland/team-5-2.git
 			}
+			plat.render(batch);
 		}
-		list.removeAll(removing);
 		
+		list.removeAll(removing);
 		
 		super.render(camera, batch);
 		batch.end();
