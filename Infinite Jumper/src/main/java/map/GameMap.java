@@ -42,49 +42,5 @@ public abstract class GameMap implements ApplicationListener {
 				((MovableEntity) entity).update(delta, gravity);
 		}
 	}
-	
-	public abstract void dispose ();
-	
 	public abstract Collision getCollision();
-	
-	public TileType getTileByLocation(int layer, float x, float y) {
-		return this.getTileTypeByCordinate(layer, (int) (x/ TileType.TILE_SIZE), (int) (y / TileType.TILE_SIZE));
-	}
-	
-	public abstract TileType getTileTypeByCordinate(int layer, int col, int row);
-	
-	
-	// checks each tile in a grid if that tile is collidable or not
-	public boolean doesRectCollideWithMap(float x, float y, int width, int height) {
-		if (x < 0 || y < 0 || x + width > getPixelWidth() || y + height > getPixelHeight())
-			return true;
-		for (int row=(int)(y/TileType.TILE_SIZE);row<Math.ceil((y+height)/TileType.TILE_SIZE); row++){
-			for(int col=(int)(x/TileType.TILE_SIZE); col < Math.ceil((x+width)/TileType.TILE_SIZE); col++){
-				for(int layer =0; layer < getLayers(); layer++) {
-					TileType type= getTileTypeByCordinate(layer,col,row);
-					if(type!=null && type.isCollidable())
-						return true;
-				}
-			}
-		}
-		return false;
-}
-
-
-
-	
-	public abstract int getWidth();
-	public abstract int getHeight();
-	public abstract int getLayers();
-	
-	public int getPixelWidth() {
-		return this.getWidth() * TileType.TILE_SIZE;
-		
-	}
-	public int getPixelHeight() {
-		return this.getHeight() * TileType.TILE_SIZE;
-		
-	}
-	
-	
 }
