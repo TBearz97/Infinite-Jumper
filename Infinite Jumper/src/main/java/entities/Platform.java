@@ -3,20 +3,18 @@ package entities;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
-public class Platform {
-	private Texture img = new Texture("res/InfiniteMap/platform.png");
-	private float posX;
-	private float posY;
-	private float scaleX = 64;
-	private float scaleY = 16;
+import map.GameMap;
+
+public class Platform extends Entity {
 	private int mod;
 	private int id;
-	private boolean collidable;
 	private String name;
 	
-	public Platform(float x, float y, int mod){
-		this.posX = x;
-		this.posY = y;
+	public Platform(float x, float y, int mod, GameMap map){
+		super(x, y, EntityType.Platform, map);
+		setImage(new Texture("res/InfiniteMap/platform.png"));
+		pos.x = x;
+		pos.y = y;
 		this.mod = mod;
 		this.id = 2;
 		this.collidable = true;
@@ -27,35 +25,21 @@ public class Platform {
 		return id;
 	}
 	
-	public boolean isCollidable() {
-		return collidable;
-	}
-	
 	public String getName() {
 		return name;
 	}
 	
-	public float posY() {
-		return posY;
-	}
-	
-	public float posX() {
-		return posX;
-	}
-	
-	public float scaleX() {
-		return scaleX;
-	}
-	
-	public float scaleY() {
-		return scaleY;
-	}
-	
 	public void setposY(float y) {
-		posY = y + mod;
+		pos.y = y + mod;
 	}
-	
-	public void draw(SpriteBatch batch) {
-		batch.draw(img, posX, posY, scaleX, scaleY);
+
+	@Override
+	public void render(SpriteBatch batch) {
+		batch.draw(image, posX(), posY(), getWidth(), getHeight());
+	}
+
+	@Override
+	public void updateAnimation() {
+		// TODO Auto-generated method stub
 	}
 }

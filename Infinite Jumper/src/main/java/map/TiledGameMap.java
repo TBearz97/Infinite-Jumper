@@ -13,6 +13,7 @@ import com.badlogic.gdx.maps.tiled.TmxMapLoader;
 import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
 
 import entities.Collision;
+import entities.Entity;
 import entities.Platform;
 
 public class TiledGameMap extends GameMap {
@@ -31,21 +32,19 @@ public class TiledGameMap extends GameMap {
 	List<Platform> list = new ArrayList<Platform>();
 	
 	public TiledGameMap () {
+		super();
 		tiledMap = new TmxMapLoader().load("res/InfiniteMap/TestMap.tmx");
 		tiledMapRenderer = new OrthogonalTiledMapRenderer(tiledMap);
-		Platform one = new Platform(posX - 16 * 12, posY, -16 * 12);
-		Platform two = new Platform(posX - 16 * 6, posY, -16 * 7);
-		Platform three = new Platform(posX + 16 * 7, posY, 16 * 5);
-		Platform four = new Platform(posX, 256, 0);
-		Platform five = new Platform(130, 100, 0); // Platform som spawner rett under spilleren
-		Platform six =new Platform(250, 80, 0); // Random platform til venstre for spilleren
-		list.add(one);
-		list.add(two);
-		list.add(three);
-		list.add(four);
-		list.add(five);
-		list.add(six);
-		collision = new Collision(list);
+		entities.add(new Platform(posX - 16 * 12, posY, -16 * 12, this));
+		entities.add(new Platform(posX - 16 * 6, posY, -16 * 7, this));
+		entities.add(new Platform(posX + 16 * 7, posY, 16 * 5, this));
+		entities.add(new Platform(posX, 256, 0, this));
+		entities.add(new Platform(130, 100, 0, this)); // Random platform til venstre for spilleren
+		entities.add(new Platform(250, 80, 0, this)); // Platform som spawner rett under spilleren
+		entities.add(new Platform(250, 160, 0, this));  // Random platform rett over spilleren
+		entities.add(new Platform(210, 240, 0, this));  
+		entities.add(new Platform(210, 320, 0, this));  
+		collision = new Collision(entities);
 	}
 
 
@@ -61,11 +60,11 @@ public class TiledGameMap extends GameMap {
 		maxSpawn = camera.position.y + 300;
 		minSpawn = camera.position.y - 300;
 		
-		for (Platform plat : list) {
+		for (Entity plat : entities) {
+			if (!(plat instanceof Platform)) continue;
 			if (plat.posY() < minSpawn || plat.posY() == 256) { // Midlertidig så Torbjørns spawning fortsatt funker
-				plat.setposY(maxSpawn);
+				((Platform) plat).setposY(maxSpawn);
 			}
-			plat.draw(batch);
 		}
 		
 		

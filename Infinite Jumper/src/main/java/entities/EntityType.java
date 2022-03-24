@@ -4,7 +4,8 @@ public enum EntityType {
 	
 	BUG("Bug",14,32,40),
 	Coin("Coin",20,20,40),
-	Character("Character", 14, 32 ,40);
+	Character("Character", 14, 32 ,40),
+	Platform("Platform", 64, 16, 40);
 
 
 	
