@@ -2,12 +2,9 @@ package entities;
 
 import java.util.HashMap;
 import java.util.Queue;
-
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
-
 import entities.Entity.STATE;
-
 
 
 public class AnimationHandler {

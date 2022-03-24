@@ -7,19 +7,22 @@ import map.GameMap;
 import com.badlogic.gdx.Gdx;
 
 public class Bug extends MovableEntity{
-	
-	private static final int SPEED = 40;
 
-	public Bug(float x, float y, GameMap map) {
-		super(x, y, EntityType.BUG, map);
-		image = new Texture("res/greenslime_down_2.png");
+	public Bug(float x, float y, GameMap map, int SPEED) {
+		super(x, y, EntityType.BUG, map, SPEED);
+		setImage(new Texture("res/greenslime_down_2.png"));
 		setState(STATE.MOVERIGHT);
 	}
 
 	@Override
 	public void render(SpriteBatch batch) {
+		timeStep();
+		super.render(batch);	
+	}
+	
+	private void timeStep() {
 		// Move left until colliding with something, then move right until collision (infinite loop)
-		
+
 		float amount;
 		if (state == STATE.MOVERIGHT)  {
 			amount = 0 - Gdx.graphics.getDeltaTime() * SPEED;
@@ -31,15 +34,8 @@ public class Bug extends MovableEntity{
 			amount = 0 + Gdx.graphics.getDeltaTime() * SPEED;
 		     if (!moveX(amount)) {
 		           setState(STATE.MOVERIGHT);
-		      }
+		     }
 		}
-		batch.draw(image, (int) posX(), (int) posY(), getWidth(), getHeight());	
-	}
-
-	@Override
-	public void updateAnimation() {
-		// TODO Auto-generated method stub
-		
 	}
 
 }

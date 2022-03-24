@@ -6,13 +6,11 @@ import map.GameMap;
 
 public abstract class PlayableEntity extends MovableEntity{
 
-	public final int SPEED;
 	private float jumpVelocity;
 	private PlayerController controller;
 	
 	public PlayableEntity(float x, float y, GameMap map, float jumpVelocity, int SPEED, int JUMP, int LEFT, int RIGHT) {
-		super(x, y, EntityType.Character, map);
-		this.SPEED = SPEED;
+		super(x, y, EntityType.Character, map, SPEED);
 		this.jumpVelocity = jumpVelocity;
 		controller = new PlayerController(this, JUMP, LEFT, RIGHT);
 		setState(STATE.IDLERIGHT);
@@ -22,7 +20,7 @@ public abstract class PlayableEntity extends MovableEntity{
 	@Override
 	public void render(SpriteBatch batch) {
 		controller.receiveControllerInput();
-		batch.draw(image, (int) posX(), (int) posY(), getWidth(), getHeight());
+		super.render(batch);
 	}
 	
 	public float getJumpVelocity() {

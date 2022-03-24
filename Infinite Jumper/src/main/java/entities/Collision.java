@@ -8,23 +8,10 @@ public class Collision {
 	public Collision(List<Entity> entities) {
 		this.entities = entities;
 	}
-
-	
-	public void add(Entity ent) {
-		entities.add(ent);
-	}
-	
-	public void addAll(List<Entity> l) {
-		for (Entity entity : l) {
-			entities.add(entity);
-		}
-	}
 	
 	public boolean collisionCheck(Entity main, float posX, float posY) {
-
-		
 		for (Entity ent : entities) {
-			if (ent == main) continue;
+			if (ent == main || !ent.isCollidable()) continue;
 			CollisionRect entHitbox = ent.getHitbox(ent.posX(), ent.posY());
 			CollisionRect mainHitbox = main.getHitbox(posX, posY);
 			
@@ -32,4 +19,5 @@ public class Collision {
 		}
 		return false;
 	}
+	
 }

@@ -6,10 +6,12 @@ import map.GameMap;
 public abstract class MovableEntity extends Entity {
 	private GameTick gameTick = new GameTick();
 	protected float velocityY = 0;
+	public final int SPEED;
 
 	
-	public MovableEntity(float x, float y, EntityType type, GameMap map) {
+	public MovableEntity(float x, float y, EntityType type, GameMap map, int SPEED) {
 		super(x, y, type, map);
+		this.SPEED = SPEED;
 	}
 	
 	

@@ -33,9 +33,9 @@ public abstract class Entity {
 		this.map=map;
 	}
 	
-	public abstract void render(SpriteBatch batch);
-	
-	public abstract void updateAnimation();
+	public void render(SpriteBatch batch) {
+		batch.draw(image, posX(), posY(), getWidth(), getHeight());
+	}
 	
 	protected void setImage(Texture image) {
 		this.image = image;

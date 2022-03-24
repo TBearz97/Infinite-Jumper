@@ -16,11 +16,12 @@ public abstract class GameMap implements ApplicationListener {
 	protected ArrayList<Entity>entities;
 	private int playerSpeed = 100;
 	private int playerJumpVelocity = 380;
+	private int bugSpeed = 40;
 	protected Collision collision;
 	
 	public GameMap() {
 		entities = new ArrayList<Entity>();
-		entities.add(new Bug(300,272, this));
+		entities.add(new Bug(300,272, this, bugSpeed));
 		entities.add(new PlayableCharacter(250, 100, this, playerJumpVelocity, playerSpeed, Keys.UP, Keys.LEFT, Keys.RIGHT));
 		entities.add(new GoldCoin(300,350,this));
 		entities.add(new GoldCoin(700,450,this));
