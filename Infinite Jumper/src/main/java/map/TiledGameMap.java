@@ -44,6 +44,8 @@ public class TiledGameMap extends GameMap {
 		entities.add(new Platform(250, 160, 0, this));  // Random platform rett over spilleren
 		entities.add(new Platform(210, 240, 0, this));  
 		entities.add(new Platform(210, 320, 0, this));  
+		entities.add(new Platform(186, 80, 0, this));
+		entities.add(new Platform(122, 80, 0, this));
 		collision = new Collision(entities);
 	}
 

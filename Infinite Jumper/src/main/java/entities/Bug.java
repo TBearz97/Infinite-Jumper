@@ -1,11 +1,9 @@
 package entities;
 
 import com.badlogic.gdx.graphics.Texture;
+
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-
-import entities.Entity.STATE;
 import map.GameMap;
-
 import com.badlogic.gdx.Gdx;
 
 public class Bug extends MovableEntity{

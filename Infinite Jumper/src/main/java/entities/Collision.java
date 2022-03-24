@@ -22,18 +22,11 @@ public class Collision {
 	
 	public boolean collisionCheck(Entity main, float posX, float posY) {
 		for (Entity ent : entities) {
-			if (!ent.isCollidable()) continue;
-			float mainX = posX;
-			float mainY = posY;
-			float entX = ent.posX() + ent.getWidth()/2;
-			float entY = ent.posY() + ent.getHeight()/2;
-
-			if (mainX < entX) mainX += main.getWidth();
+			if (ent == main) continue;
+			CollisionRect entHitbox = ent.getHitbox(ent.posX(), ent.posY());
+			CollisionRect mainHitbox = main.getHitbox(posX, posY);
 			
-			float deltaX = Math.abs(mainX-entX);
-			float deltaY = Math.abs(mainY-entY);
-			
-			if (deltaX < ent.getWidth()/2 && deltaY < ent.getHeight()/2) return true;
+			if (entHitbox.collidesWith(mainHitbox)) return true;
 		}
 		return false;
 	}
