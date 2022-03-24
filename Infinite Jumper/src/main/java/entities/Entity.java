@@ -15,6 +15,7 @@ public abstract class Entity {
 	protected boolean grounded = false;
 	protected Texture image;
 	protected STATE state = STATE.STATIC;
+	protected boolean collidable = true;
 
 	public enum STATE {
 		STATIC,
@@ -77,6 +78,10 @@ public abstract class Entity {
 	
 	public float getWeight() {
 		return type.getWeight();
+	}
+	
+	public boolean isCollidable() {
+		return collidable;
 	}
 
 }

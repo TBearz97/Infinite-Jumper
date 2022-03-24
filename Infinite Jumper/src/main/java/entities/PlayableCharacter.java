@@ -22,7 +22,6 @@ public class PlayableCharacter extends PlayableEntity {
 	
 	@Override
 	public void render(SpriteBatch batch) {
-		applyGravity();
 		updateAnimation();
 		super.render(batch);
 	}
@@ -54,7 +53,7 @@ public class PlayableCharacter extends PlayableEntity {
 	private boolean allowPassThrough(float newY) {
 		if (newY > pos.y)
 			return true;
-		if (passThrough && map.doesRectCollideWithMap(pos.x, newY, getWidth(), getHeight()))
+		if (passThrough && map.getCollision().collisionCheck(this, pos.x, newY))
 			return true;
 		return false;
 	}

@@ -24,6 +24,7 @@ public abstract class GameMap implements ApplicationListener {
 		entities.add(new PlayableCharacter(250, 100, this, playerJumpVelocity, playerSpeed, Keys.UP, Keys.LEFT, Keys.RIGHT));
 		entities.add(new GoldCoin(300,350,this));
 		entities.add(new GoldCoin(700,450,this));
+		
 
 		if (GUI.MultiPlayer){
 			entities.add(new PlayableCharacter(400, 272, this, playerJumpVelocity, playerSpeed, Keys.W, Keys.A, Keys.D));
@@ -83,10 +84,6 @@ public abstract class GameMap implements ApplicationListener {
 	public int getPixelHeight() {
 		return this.getHeight() * TileType.TILE_SIZE;
 		
-	}
-	
-	public float getGravity() {
-		return gravity;
 	}
 	
 	
