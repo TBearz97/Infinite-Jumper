@@ -5,34 +5,14 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 public class Platform {
 	private Texture img = new Texture("res/InfiniteMap/platform.png");
-	private float posX;
-	private float posY;
-	private float scaleX = 64;
-	private float scaleY = 16;
-	private int mod;
-	private int id;
-	private boolean collidable;
-	private String name;
+	private float posX, posY;
+	private float width = 64;
+	private float height = 16;
+	private boolean collidable = true;
 	
-	public Platform(float x, float y, int mod){
+	public Platform(float x, float y){
 		this.posX = x;
 		this.posY = y;
-		this.mod = mod;
-		this.id = 2;
-		this.collidable = true;
-		this.name = "Platform";
-	}
-
-	public int getId() {
-		return id;
-	}
-	
-	public boolean isCollidable() {
-		return collidable;
-	}
-	
-	public String getName() {
-		return name;
 	}
 	
 	public float posY() {
@@ -43,19 +23,27 @@ public class Platform {
 		return posX;
 	}
 	
-	public float scaleX() {
-		return scaleX;
+	public float getWidth() {
+		return width;
 	}
 	
-	public float scaleY() {
-		return scaleY;
+	public float getHeigth() {
+		return height;
 	}
 	
 	public void setposY(float y) {
-		posY = y + mod;
+		posY = y;
 	}
 	
 	public void draw(SpriteBatch batch) {
-		batch.draw(img, posX, posY, scaleX, scaleY);
+		batch.draw(img, posX, posY, width, height);
+	}
+
+	public boolean isCollidable() {
+		return collidable ;
+	}
+	
+	public void destroy() {
+		
 	}
 }

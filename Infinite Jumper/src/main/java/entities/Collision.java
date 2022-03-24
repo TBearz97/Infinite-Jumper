@@ -26,15 +26,15 @@ public class Collision {
 			
 			float entityX = posX;
 			float entityY = posY;
-			float platformX = platform.posX() + platform.scaleX()/2;
-			float platformY = platform.posY() + platform.scaleY()/2;
+			float platformX = platform.posX() + platform.getWidth()/2;
+			float platformY = platform.posY() + platform.getHeigth()/2;
 
 			if (entityX < platformX) entityX += entity.getWidth();
 			
 			float deltaX = Math.abs(entityX-platformX);
 			float deltaY = Math.abs(entityY-platformY);
 			
-			if (deltaX < platform.scaleX()/2 && deltaY < platform.scaleY()/2) return true;
+			if (deltaX < platform.getWidth()/2 && deltaY < platform.getHeigth()/2) return true;
 		}
 		return false;
 	}
