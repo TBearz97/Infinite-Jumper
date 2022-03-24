@@ -83,5 +83,18 @@ public abstract class Entity {
 	public boolean isCollidable() {
 		return collidable;
 	}
+	
+	
+	/**
+	 * Construct a detectable hitbox for the entity given an entity position
+	 * Does not use the entity's current x/y pos because it is used to check 
+	 * whether a new position would collide with anything
+	 * @param x
+	 * @param y
+	 * @return
+	 */
+	public CollisionRect getHitbox(float x, float y) {
+		return new CollisionRect(x, y, getWidth(), getHeight());
+	}
 
 }

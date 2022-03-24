@@ -29,8 +29,8 @@ public class TiledGameMap extends GameMap {
 	
 	public TiledGameMap () {
 		for (int i = 0; i < 500; i += 64) {
-			Platform plat = new Platform(i, 80, this);
-			list.add(plat);
+			Entity plat = new Platform(i, 80, this);
+			entities.add(plat);
 		}
 		collision = new Collision(list);
 	}
@@ -46,7 +46,7 @@ public class TiledGameMap extends GameMap {
 		
 		if (maxSpawn > spawnPoint) {
 			for (int i = 0; i < rand.nextInt(3) + 1; i++) {
-				list.add(new Platform(rand.nextInt(448), spawnPoint, this));
+				entities.add(new Platform(rand.nextInt(448), spawnPoint, this));
 			}
 			spawnPoint += 50;
 		}
@@ -55,16 +55,17 @@ public class TiledGameMap extends GameMap {
 		
 		batch.begin();
 		batch.draw(background, camera.position.x -250, camera.position.y - 250);
-		
-		for (Entity plat : list) {
+	
+		for (Entity plat : entities) {
+			if (!(plat instanceof Platform)) continue;
 			if (plat.posY() < minSpawn) {
 				removing.add(plat);
 				continue;
 			}
-			plat.render(batch);
 		}
+
+		entities.removeAll(removing);
 		
-		list.removeAll(removing);
 		
 		super.render(camera, batch);
 		batch.end();

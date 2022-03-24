@@ -1,6 +1,5 @@
 package entities;
 
-import com.badlogic.gdx.Gdx;
 
 import map.GameMap;
 
@@ -32,21 +31,13 @@ public abstract class MovableEntity extends Entity {
 		moveY(amount);
 	}
 	
+	
 	/**
 	 * Changes the entity's position on the x axis by @param amount. Returns true if successful 
 	 * (did not collide with something), false otherwise.
 	 * @param amount
 	 * @return
 	 */
-//	protected boolean moveX(float amount) {
-//		float newX=pos.x+amount;
-//		if(!map.doesRectCollideWithMap(newX, pos.y,getWidth(),getHeight())) {
-//			this.pos.x=newX;
-//			return true;
-//		}
-//		return false;
-//	}
-	
 	protected boolean moveX(float amount) {
 		float newX=pos.x+amount;
 		if(!map.getCollision().collisionCheck(this, newX, posY())) {
@@ -63,22 +54,6 @@ public abstract class MovableEntity extends Entity {
 	 * @param amount
 	 * @return
 	 */
-//	protected boolean moveY(float amount) {
-//		float newY = pos.y + amount;
-//		if(map.doesRectCollideWithMap(pos.x, newY, getWidth(), getHeight())) {
-//			if(velocityY < 0) {
-//				pos.y = (float) Math.floor(pos.y);
-//				grounded = true;
-//			}
-//			velocityY = 0;
-//			return false;
-//		}
-//		pos.y = newY;
-//		grounded = false;
-//		return true;
-//
-//	}
-	
 	protected boolean moveY(float amount) {
 		float newY = pos.y + amount;
 		if(map.getCollision().collisionCheck(this, posX(), newY)) {
@@ -92,7 +67,6 @@ public abstract class MovableEntity extends Entity {
 		pos.y = newY;
 		grounded = false;
 		return true;
-
 	}
 	
 }
