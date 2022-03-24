@@ -1,4 +1,4 @@
-package inf112.skeleton.app;
+package entities;
 
 import com.badlogic.gdx.Gdx;
 

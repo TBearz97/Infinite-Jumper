@@ -1,4 +1,4 @@
-package inf112.skeleton.app;
+package entities;
 
 import java.util.HashMap;
 import java.util.Queue;
@@ -6,7 +6,7 @@ import java.util.Queue;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
 
-import inf112.skeleton.app.Entity.STATE;
+import entities.Entity.STATE;
 
 
 

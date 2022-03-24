@@ -1,10 +1,12 @@
-package inf112.skeleton.app;
+package entities;
 
 import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.Queue;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+
+import map.GameMap;
 
 public class PlayableCharacter extends PlayableEntity {
 	private HashMap<STATE, Queue<Texture>> animationStates = new HashMap<STATE, Queue<Texture>>();

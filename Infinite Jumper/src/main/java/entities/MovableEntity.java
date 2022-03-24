@@ -1,6 +1,8 @@
-package inf112.skeleton.app;
+package entities;
 
 import com.badlogic.gdx.Gdx;
+
+import map.GameMap;
 
 public abstract class MovableEntity extends Entity {
 	private GameTick gameTick = new GameTick();

@@ -1,4 +1,4 @@
-package inf112.skeleton.app;
+package entities;
 
 public enum EntityType {
 	

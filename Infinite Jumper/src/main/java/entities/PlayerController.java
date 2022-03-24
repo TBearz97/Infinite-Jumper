@@ -1,8 +1,8 @@
-package inf112.skeleton.app;
+package entities;
 
 import com.badlogic.gdx.Gdx;
 
-import inf112.skeleton.app.Entity.STATE;
+import entities.Entity.STATE;
 
 
 public class PlayerController {

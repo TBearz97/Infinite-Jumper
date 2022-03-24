@@ -1,6 +1,8 @@
-package inf112.skeleton.app;
+package entities;
 
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+
+import map.GameMap;
 
 public abstract class PlayableEntity extends MovableEntity{
 
