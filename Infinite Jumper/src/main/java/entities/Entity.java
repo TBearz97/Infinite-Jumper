@@ -16,6 +16,7 @@ public abstract class Entity {
 	protected Texture image;
 	protected STATE state = STATE.STATIC;
 	protected boolean collidable = true;
+	protected boolean dead = false;
 
 	public enum STATE {
 		STATIC,

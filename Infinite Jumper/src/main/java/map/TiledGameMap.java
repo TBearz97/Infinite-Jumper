@@ -9,6 +9,7 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import entities.Collision;
 import entities.Entity;
 import entities.Platform;
+import entities.PlayableCharacter;
 
 public class TiledGameMap extends GameMap {
 	
@@ -47,11 +48,16 @@ public class TiledGameMap extends GameMap {
 		batch.begin();
 		batch.draw(background, camera.position.x -250, camera.position.y - 250);
 	
-		for (Entity plat : entities) {
-			if (!(plat instanceof Platform)) continue;
-			if (plat.posY() < minSpawn) {
-				removing.add(plat);
-				continue;
+		for (Entity entity : entities) {
+			if (entity instanceof Platform)  {
+				if (entity.posY() < minSpawn) 
+					removing.add(entity);
+			}
+			if (entity instanceof PlayableCharacter) {
+				if (entity.posY() < camera.position.y - 270) {
+					removing.add(entity);
+					// Here we need some code to prompt a restart
+				}
 			}
 		}
 
