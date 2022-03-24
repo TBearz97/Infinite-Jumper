@@ -15,8 +15,8 @@ public class Platform  extends Entity{
 	public Platform(float x, float y, GameMap map){
 		super(x, y, EntityType.Platform, map);
 		setImage(new Texture("res/InfiniteMap/platform.png"));
-		pos.x = x;
-		pos.y = y;
+		this.posX = x;
+		this.posY = y;
 		this.collidable = true;
 	}
 	
@@ -42,7 +42,7 @@ public class Platform  extends Entity{
 
 	@Override
 	public void render(SpriteBatch batch) {
-		batch.draw(image, posX(), posY(), getWidth(), getHeight());
+		batch.draw(img, posX(), posY(), getWidth(), getHeight());
 	}
 
 	@Override

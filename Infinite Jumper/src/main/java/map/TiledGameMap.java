@@ -29,7 +29,6 @@ public class TiledGameMap extends GameMap {
 	Random rand = new Random();
 	
 	public TiledGameMap () {
-		super();
 		tiledMap = new TmxMapLoader().load("res/InfiniteMap/TestMap.tmx");
 		tiledMapRenderer = new OrthogonalTiledMapRenderer(tiledMap);
 
