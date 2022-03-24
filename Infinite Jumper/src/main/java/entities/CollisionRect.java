@@ -1,5 +1,6 @@
 package entities;
 
+
 public class CollisionRect {
 	
 	float x, y;
@@ -21,3 +22,4 @@ public class CollisionRect {
 		return x < rect.x + rect.width && y < rect.y + rect.height && x + width > rect.x && y + height > rect.y;
 	}
 }
+

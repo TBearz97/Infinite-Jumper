@@ -21,6 +21,8 @@ public class Collision {
 	}
 	
 	public boolean collisionCheck(Entity main, float posX, float posY) {
+
+		
 		for (Entity ent : entities) {
 			if (ent == main) continue;
 			CollisionRect entHitbox = ent.getHitbox(ent.posX(), ent.posY());

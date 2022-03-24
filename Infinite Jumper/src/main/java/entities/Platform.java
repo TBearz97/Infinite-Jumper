@@ -10,12 +10,11 @@ public class Platform extends Entity {
 	private int id;
 	private String name;
 	
-	public Platform(float x, float y, int mod, GameMap map){
+	public Platform(float x, float y, GameMap map){
 		super(x, y, EntityType.Platform, map);
 		setImage(new Texture("res/InfiniteMap/platform.png"));
 		pos.x = x;
 		pos.y = y;
-		this.mod = mod;
 		this.id = 2;
 		this.collidable = true;
 		this.name = "Platform";

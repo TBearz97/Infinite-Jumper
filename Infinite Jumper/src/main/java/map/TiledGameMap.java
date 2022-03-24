@@ -2,6 +2,8 @@ package map;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
+
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
@@ -22,30 +24,18 @@ public class TiledGameMap extends GameMap {
 	OrthogonalTiledMapRenderer tiledMapRenderer;
 	float maxSpawn;
 	float minSpawn;
-	Texture test = new Texture("res/InfiniteMap/platform.png");
-	float posX = 256;
-	float posY = 256;
-	float scaleX = 64;
-	float scaleY = 16;
-	float spawnPoint = 250;
-	boolean madeList = false;
 	List<Platform> list = new ArrayList<Platform>();
+	private float spawnPoint;
+	Random rand = new Random();
 	
 	public TiledGameMap () {
 		super();
 		tiledMap = new TmxMapLoader().load("res/InfiniteMap/TestMap.tmx");
 		tiledMapRenderer = new OrthogonalTiledMapRenderer(tiledMap);
-		entities.add(new Platform(posX - 16 * 12, posY, -16 * 12, this));
-		entities.add(new Platform(posX - 16 * 6, posY, -16 * 7, this));
-		entities.add(new Platform(posX + 16 * 7, posY, 16 * 5, this));
-		entities.add(new Platform(posX, 256, 0, this));
-		entities.add(new Platform(130, 100, 0, this)); // Random platform til venstre for spilleren
-		entities.add(new Platform(250, 80, 0, this)); // Platform som spawner rett under spilleren
-		entities.add(new Platform(250, 160, 0, this));  // Random platform rett over spilleren
-		entities.add(new Platform(210, 240, 0, this));  
-		entities.add(new Platform(210, 320, 0, this));  
-		entities.add(new Platform(186, 80, 0, this));
-		entities.add(new Platform(122, 80, 0, this));
+		for (int i = 0; i < 500; i += 64) {
+			Entity plat = new Platform(i, 80, this);
+			entities.add(plat);
+		}
 		collision = new Collision(entities);
 	}
 
@@ -53,22 +43,34 @@ public class TiledGameMap extends GameMap {
 	//sets the view point to the camera
 	@Override
 	public void render(OrthographicCamera camera, SpriteBatch batch) {
+		List<Entity> removing = new ArrayList<Entity>();	
 		tiledMapRenderer.setView(camera);
 		tiledMapRenderer.render();
+		
+		maxSpawn = camera.position.y + 500;
+		minSpawn = camera.position.y - 500;
+		
+		if (maxSpawn > spawnPoint) {
+			for (int i = 0; i < rand.nextInt(3) + 1; i++) {
+				entities.add(new Platform(rand.nextInt(448), spawnPoint, this));
+				collision = new Collision(entities);
+			}
+			spawnPoint += 50;
+		}
 		
 		batch.setProjectionMatrix(camera.combined);
 		
 		batch.begin();
-		maxSpawn = camera.position.y + 300;
-		minSpawn = camera.position.y - 300;
-		
+	
 		for (Entity plat : entities) {
 			if (!(plat instanceof Platform)) continue;
-			if (plat.posY() < minSpawn || plat.posY() == 256) { // Midlertidig så Torbjørns spawning fortsatt funker
-				((Platform) plat).setposY(maxSpawn);
+			if (plat.posY() < minSpawn) {
+				removing.add(plat);
+				continue;
 			}
 		}
-		
+
+		entities.removeAll(removing);
 		
 		
 		super.render(camera, batch);
