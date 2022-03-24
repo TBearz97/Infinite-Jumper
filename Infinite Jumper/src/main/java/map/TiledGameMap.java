@@ -52,7 +52,6 @@ public class TiledGameMap extends GameMap {
 		if (maxSpawn > spawnPoint) {
 			for (int i = 0; i < rand.nextInt(3) + 1; i++) {
 				entities.add(new Platform(rand.nextInt(448), spawnPoint, this));
-				collision = new Collision(entities);
 			}
 			spawnPoint += 50;
 		}
