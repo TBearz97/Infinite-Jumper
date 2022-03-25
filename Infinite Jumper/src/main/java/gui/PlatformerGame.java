@@ -55,7 +55,9 @@ public class PlatformerGame implements Screen{
 
 	}
 
-
+	public void addscore(int score) {
+		this.score+=score;
+	}
 
 	@Override
 	public void show() {
@@ -79,9 +81,9 @@ public class PlatformerGame implements Screen{
 		
 		gameMap.update(Gdx.graphics.getDeltaTime());
 		gameMap.render(cam,batch);
+		//adds to score as game is played
+		addscore(1);
 		
-		score ++;
-		System.out.println(score);
 		yourScoreName = "score: " + score;
 		batch.begin(); 
 		yourBitmapFontName.setColor(1.0f, 1.0f, 1.0f, 1.0f);
