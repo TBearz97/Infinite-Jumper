@@ -10,6 +10,7 @@ import entities.Collision;
 import entities.Entity;
 import entities.Platform;
 import entities.PlayableCharacter;
+import gui.PlatformerGame;
 
 public class TiledGameMap extends GameMap {
 	
@@ -56,6 +57,7 @@ public class TiledGameMap extends GameMap {
 			if (entity instanceof PlayableCharacter) {
 				if (entity.posY() < camera.position.y - 270) {
 					removing.add(entity);
+					
 					// Here we need some code to prompt a restart
 				}
 			}

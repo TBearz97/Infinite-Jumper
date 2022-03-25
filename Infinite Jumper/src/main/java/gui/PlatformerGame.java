@@ -94,7 +94,9 @@ public class PlatformerGame implements Screen{
 		//scoreplacement += 1;
 	
 	
-	
+	public void restart() {
+		game.setScreen(new PlatformerGame(game));
+	}
 
 	@Override
 	public void resize(int width, int height) {
