@@ -1,4 +1,7 @@
 Deloppgave 2
+
+OBS: brukerhistorier, akseptansekriterier, roller osv ligger i "Generell prosjekt info.md"
+
 •  Hvordan fungerer rollene i teamet? Trenger dere å oppdatere hvem som er teamlead eller kundekontakt? 
 -	Rollene fungerer som de skal. Vi føler ikke at vi trenger å gjøre noen endringer. 
 
