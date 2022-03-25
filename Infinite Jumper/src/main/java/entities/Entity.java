@@ -1,6 +1,7 @@
 package entities;
 
 import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Vector2;
 
@@ -13,19 +14,18 @@ public abstract class Entity {
 	protected EntityType type;
 	protected GameMap  map;
 	protected boolean grounded = false;
-	protected Texture image;
+	protected Sprite image;
 	protected STATE state = STATE.STATIC;
 	protected boolean collidable = true;
 	protected boolean dead = false;
-
 	public enum STATE {
 		STATIC,
-		MOVELEFT,
 		MOVERIGHT,
-		JUMPLEFT,
+		MOVELEFT,
 		JUMPRIGHT,
-		IDLELEFT,
-		IDLERIGHT
+		JUMPLEFT,
+		IDLERIGHT,
+		IDLELEFT
 	}
 
 	public Entity(float x, float y, EntityType type, GameMap map) {
@@ -38,7 +38,7 @@ public abstract class Entity {
 		batch.draw(image, posX(), posY(), getWidth(), getHeight());
 	}
 
-	protected void setImage(Texture image) {
+	protected void setImage(Sprite image) {
 		this.image = image;
 	}
 
@@ -47,6 +47,13 @@ public abstract class Entity {
 	}
 
 	public STATE getState() {
+		return state;
+	}
+	
+	public STATE getAbsoluteState() {
+		if (state == STATE.MOVELEFT) return STATE.MOVERIGHT;
+		if (state == STATE.IDLELEFT) return STATE.IDLERIGHT;
+		if (state == STATE.JUMPLEFT) return STATE.JUMPRIGHT;
 		return state;
 	}
 

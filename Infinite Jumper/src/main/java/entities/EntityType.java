@@ -4,7 +4,7 @@ public enum EntityType {
 
 	BUG(14,32,20),
 	Coin(20,20, 0),
-	Character(16, 32 ,40),
+	Character(25, 32 ,40),
 	Platform(64, 16, 0);
 
 	private int width, height;

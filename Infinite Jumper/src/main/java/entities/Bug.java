@@ -2,6 +2,7 @@ package entities;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 import map.GameMap;
@@ -10,7 +11,7 @@ public class Bug extends MovableEntity{
 
 	public Bug(float x, float y, GameMap map, int SPEED) {
 		super(x, y, EntityType.BUG, map, SPEED);
-		setImage(new Texture("res/Bug.png"));
+		setImage(new Sprite(new Texture("res/Bug/Bug.png")));
 		setState(STATE.MOVERIGHT);
 	}
 

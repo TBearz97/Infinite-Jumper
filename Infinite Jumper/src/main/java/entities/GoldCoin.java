@@ -6,6 +6,7 @@ import java.util.LinkedList;
 import java.util.Queue;
 
 import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 import entities.Entity.STATE;
@@ -17,11 +18,10 @@ import map.GameMap;
 
 public class GoldCoin extends Entity{
 	private AnimationHandler animationHandler;
-	private HashMap<STATE, Queue<Texture>> animationStates = new HashMap<>();
+	private HashMap<STATE, Queue<Sprite>> animationStates = new HashMap<>();
 
     public GoldCoin(float x, float y, GameMap map) {
         super(x, y, EntityType.Coin, map);
-        setImage(new Texture("res/Coin0.png"));
 		setUpAnimationHandling();
 		animationHandler = new AnimationHandler(this, animationStates, 0.1f);
     }
@@ -34,13 +34,14 @@ public class GoldCoin extends Entity{
     
     
 	private void setUpAnimationHandling() {
-		Queue<Texture> rotate = new LinkedList<>();
-		rotate.add(new Texture("res/Coin0.png"));
-		rotate.add(new Texture("res/Coin1.png"));
-		rotate.add(new Texture("res/Coin2.png"));
-		rotate.add(new Texture("res/Coin3.png"));
-		rotate.add(new Texture("res/Coin4.png"));
-		rotate.add(new Texture("res/Coin5.png"));
+		Queue<Sprite> rotate = new LinkedList<>();
+		rotate.add(new Sprite(new Texture("res/Coin/Coin0.png")));
+		rotate.add(new Sprite(new Texture("res/Coin/Coin1.png")));
+		rotate.add(new Sprite(new Texture("res/Coin/Coin2.png")));
+		rotate.add(new Sprite(new Texture("res/Coin/Coin3.png")));
+		rotate.add(new Sprite(new Texture("res/Coin/Coin4.png")));
+		rotate.add(new Sprite(new Texture("res/Coin/Coin5.png")));
 		animationStates.put(STATE.STATIC, rotate);
+		setImage(rotate.peek());
 	}
 }
