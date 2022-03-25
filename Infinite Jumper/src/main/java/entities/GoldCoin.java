@@ -13,7 +13,7 @@ public class GoldCoin extends Entity{
 
     public GoldCoin(float x, float y, GameMap map) {
         super(x, y, EntityType.Coin, map);
-        setImage(new Texture("res/Plain-Game-Gold-Coin-PNG-File.png"));
+        setImage(new Texture("res/GoldCoin.png"));
     }
 
 }
