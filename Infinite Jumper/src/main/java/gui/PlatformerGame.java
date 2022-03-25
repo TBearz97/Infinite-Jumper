@@ -2,10 +2,15 @@ package gui;
 
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Graphics.Monitor;
 import com.badlogic.gdx.Screen;
+import com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application;
+import com.badlogic.gdx.backends.lwjgl3.Lwjgl3ApplicationBase;
+import com.badlogic.gdx.backends.lwjgl3.Lwjgl3ApplicationConfiguration;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 import map.GameMap;
@@ -19,8 +24,9 @@ public class PlatformerGame implements Screen{
 	int newSpawn = 100;
 	GameMap gameMap;
 	Texture test = new Texture("res/greenslime_down_2.png");
-	
+	int score = 0;
 	float deltaX, deltaY;
+	int scoreplacement = 475;
 	
 	
 	public  PlatformerGame(Game game) {
@@ -64,6 +70,8 @@ public class PlatformerGame implements Screen{
 		Gdx.gl.glBlendFunc(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA);
 		Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 		
+		String yourScoreName = "score:";
+	    BitmapFont yourBitmapFontName = new BitmapFont();
 		
 		//renders the map
 		cam.update();
@@ -72,7 +80,19 @@ public class PlatformerGame implements Screen{
 		gameMap.update(Gdx.graphics.getDeltaTime());
 		gameMap.render(cam,batch);
 		
-	}
+		score ++;
+		System.out.println(score);
+		yourScoreName = "score: " + score;
+		batch.begin(); 
+		yourBitmapFontName.setColor(1.0f, 1.0f, 1.0f, 1.0f);
+		yourBitmapFontName.draw(batch, yourScoreName, 400, cam.position.y + 225); 
+		batch.end();
+		
+		}
+		//scoreplacement += 1;
+	
+	
+	
 
 	@Override
 	public void resize(int width, int height) {
