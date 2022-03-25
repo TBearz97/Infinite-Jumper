@@ -19,7 +19,7 @@ public abstract class GameMap implements ApplicationListener {
 	private int playerJumpVelocity = 380;
 	private int bugSpeed = 40;
 	protected Collision collision;
-	
+	public static boolean dead = false;
 	public GameMap() {
 		entities = new ArrayList<Entity>();
 		entities.add(new Bug(300,272, this, bugSpeed));
@@ -45,4 +45,8 @@ public abstract class GameMap implements ApplicationListener {
 		}
 	}
 	public abstract Collision getCollision();
+	
+	public ArrayList<Entity> getEntities() {
+		return entities;
+	}
 }

@@ -3,6 +3,8 @@ package map;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+
+import com.badlogic.gdx.Game;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
@@ -12,20 +14,24 @@ import entities.Platform;
 import entities.PlayableCharacter;
 import gui.PlatformerGame;
 
+
 public class TiledGameMap extends GameMap {
 	
 	Texture background = new Texture("res/InfiniteMap/Background.png");
 	float maxSpawn;
 	float minSpawn;
-	private float spawnPoint = 100;
+	private float spawnPoint = 150;
 	Random rand = new Random();
 	
+	
 	public TiledGameMap () {
+		
 		for (int i = 0; i < 500; i += 64) {
 			Entity plat = new Platform(i, 80, this);
 			entities.add(plat);
 		}
 		collision = new Collision(entities);
+		
 	}
 
 
@@ -57,7 +63,7 @@ public class TiledGameMap extends GameMap {
 			if (entity instanceof PlayableCharacter) {
 				if (entity.posY() < camera.position.y - 270) {
 					removing.add(entity);
-					
+					dead = true;
 					// Here we need some code to prompt a restart
 				}
 			}

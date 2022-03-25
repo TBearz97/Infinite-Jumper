@@ -13,6 +13,7 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
+import entities.PlayableCharacter;
 import map.GameMap;
 import map.TiledGameMap;
 
@@ -27,7 +28,7 @@ public class PlatformerGame implements Screen{
 	int score = 0;
 	float deltaX, deltaY;
 	int scoreplacement = 475;
-	
+	float timeState=0f;
 	
 	public  PlatformerGame(Game game) {
 		this.game = game;
@@ -55,7 +56,7 @@ public class PlatformerGame implements Screen{
 
 	}
 
-	public void addscore(int score) {
+	public void addScore(int score) {
 		this.score+=score;
 	}
 
@@ -72,7 +73,7 @@ public class PlatformerGame implements Screen{
 		Gdx.gl.glBlendFunc(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA);
 		Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 		
-		String yourScoreName = "score:";
+		String yourScore = "score:";
 	    BitmapFont yourBitmapFontName = new BitmapFont();
 		
 		//renders the map
@@ -82,16 +83,21 @@ public class PlatformerGame implements Screen{
 		gameMap.update(Gdx.graphics.getDeltaTime());
 		gameMap.render(cam,batch);
 		//adds to score as game is played
-		addscore(1);
 		
-		yourScoreName = "score: " + score;
+		
+		yourScore = "score: " + score;
 		batch.begin(); 
 		yourBitmapFontName.setColor(1.0f, 1.0f, 1.0f, 1.0f);
-		yourBitmapFontName.draw(batch, yourScoreName, 400, cam.position.y + 225); 
+		yourBitmapFontName.draw(batch, yourScore, 400, cam.position.y + 225); 
 		batch.end();
 		
+		addScore(1);
+		if(GameMap.dead) {
+			restart();
+			GameMap.dead = false;
 		}
-		//scoreplacement += 1;
+		
+		}
 	
 	
 	public void restart() {
