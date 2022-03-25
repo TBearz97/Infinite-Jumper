@@ -1,0 +1,595 @@
+<Project>
+  <Name>Infinite Jumper</Name>
+  <ProjectItem type="NClass.DiagramEditor.ClassDiagram.Diagram" assembly="NClass.DiagramEditor, Version=2.4.1823.0, Culture=neutral, PublicKeyToken=null">
+    <Name>Infinite Jumper</Name>
+    <Language>Java</Language>
+    <Entities>
+      <Entity type="Class">
+        <Name>Main</Name>
+        <Access>Public</Access>
+        <Location left="510" top="21" />
+        <Size width="162" height="216" />
+        <Collapsed>False</Collapsed>
+        <Member type="Method">public static void main(String[] args)</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>D2game</Name>
+        <Access>Public</Access>
+        <Location left="732" top="21" />
+        <Size width="162" height="216" />
+        <Collapsed>False</Collapsed>
+        <Member type="Field">public SpriteBatch batch</Member>
+        <Member type="Method">public void create()</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>GUI</Name>
+        <Access>Public</Access>
+        <Location left="964" top="21" />
+        <Size width="250" height="502" />
+        <Collapsed>False</Collapsed>
+        <Member type="Field">public static final int PLAY_BUTTON_WIDTH = 300</Member>
+        <Member type="Field">public static final int PLAY_BUTTON_HEIGHT = 120</Member>
+        <Member type="Field">public static final int EXIT_BUTTON_WIDTH = 300</Member>
+        <Member type="Field">public static final int EXIT_BUTTON_HEIGHT = 120</Member>
+        <Member type="Field">public static final int TWO_PLAYER_BUTTON_WIDTH = 300</Member>
+        <Member type="Field">public static final int TWO_PLAYER_BUTTON_HEIGHT = 300</Member>
+        <Member type="Field">public static boolean Multiplayer = false</Member>
+        <Member type="Field">public static final int PLAY_BUTTON_Y = 230</Member>
+        <Member type="Field">public static final int EXIT_BUTTON_Y = 100</Member>
+        <Member type="Field">public static final int TWO_PLAYER_BUTTON_Y = 360</Member>
+        <Member type="Field">private D2game game</Member>
+        <Member type="Field">Texture exitButtonActive</Member>
+        <Member type="Field">Texture exitButtonInactive</Member>
+        <Member type="Field">Texture playButtonActive</Member>
+        <Member type="Field">Texture playButtonInactive</Member>
+        <Member type="Field">Texture twoPlayerButton</Member>
+        <Member type="Field">Texture twoPlayerButtonInactive</Member>
+        <Member type="Constructor">public GUI(D2game game)</Member>
+        <Member type="Method">public void show()</Member>
+        <Member type="Method">public void render()</Member>
+        <Member type="Method">public void resize(int width, int height)</Member>
+        <Member type="Method">public void pause()</Member>
+        <Member type="Method">public void resume()</Member>
+        <Member type="Method">public void hide()</Member>
+        <Member type="Method">public void dispose()</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>PlatformerGame</Name>
+        <Access>Public</Access>
+        <Location left="1264" top="21" />
+        <Size width="162" height="400" />
+        <Collapsed>False</Collapsed>
+        <Member type="Field">SpriteBatch batch</Member>
+        <Member type="Field">OrthographicCamera cam</Member>
+        <Member type="Field">Game game</Member>
+        <Member type="Field">GameMap gameMap</Member>
+        <Member type="Field">int score = 0</Member>
+        <Member type="Field">float deltaX</Member>
+        <Member type="Field">float deltaY</Member>
+        <Member type="Field">int scoreplacement = 475</Member>
+        <Member type="Field">float timeState = 0f</Member>
+        <Member type="Constructor">public PlatformerGame(Game game)</Member>
+        <Member type="Method">public void dispose()</Member>
+        <Member type="Method">public void addScore()</Member>
+        <Member type="Method">public void show()</Member>
+        <Member type="Method">public void render()</Member>
+        <Member type="Method">public void restart()</Member>
+        <Member type="Method">public void resize(int width, int height)</Member>
+        <Member type="Method">public void pause()</Member>
+        <Member type="Method">public void resume()</Member>
+        <Member type="Method">public void hide()</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>TiledGameMap</Name>
+        <Access>Public</Access>
+        <Location left="1490" top="21" />
+        <Size width="162" height="315" />
+        <Collapsed>False</Collapsed>
+        <Member type="Field">Texture background = new Texture("res/infiniteMap/Background.png")</Member>
+        <Member type="Field">float maxSpawn</Member>
+        <Member type="Field">float minSpawn</Member>
+        <Member type="Field">private float spawnPoint</Member>
+        <Member type="Field">Random rand = new Random()</Member>
+        <Member type="Constructor">public TiledGameMap()</Member>
+        <Member type="Method">public void render(OrthigraphicCamera camera, SpriteBatch batch)</Member>
+        <Member type="Method">public void dispose()</Member>
+        <Member type="Method">public void create()</Member>
+        <Member type="Method">public void resize(int width, int height)</Member>
+        <Member type="Method">public void render()</Member>
+        <Member type="Method">public void pause()</Member>
+        <Member type="Method">public void resume()</Member>
+        <Member type="Method">public Collision getCollision()</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>GameMap</Name>
+        <Access>Public</Access>
+        <Location left="1802" top="295" />
+        <Size width="162" height="281" />
+        <Collapsed>False</Collapsed>
+        <Member type="Field">private float gravity = -9.8f</Member>
+        <Member type="Field">protected ArrayList&lt;Entity&gt; entities</Member>
+        <Member type="Field">private int playerSpeed = 100</Member>
+        <Member type="Field">private int playerJumpVelocity = 380</Member>
+        <Member type="Field">private int bugSpeed = 40</Member>
+        <Member type="Field">protected Collision collision</Member>
+        <Member type="Field">public static boolean dead = false</Member>
+        <Member type="Constructor">public GameMap()</Member>
+        <Member type="Method">public void render(OrthograpichCamera camera, SpriteBatch batch)</Member>
+        <Member type="Method">public void update(float delta)</Member>
+        <Member type="Method">public abstract Collision getCollision()</Member>
+        <Member type="Method">public ArrayList&lt;Entity&gt; getEntities()</Member>
+        <Modifier>Abstract</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>Bug</Name>
+        <Access>Public</Access>
+        <Location left="2025" top="173" />
+        <Size width="162" height="216" />
+        <Collapsed>False</Collapsed>
+        <Member type="Constructor">public Bug(float x, float y, GameMap map, int SPEED)</Member>
+        <Member type="Method">public void render(SpriteBatch batch)</Member>
+        <Member type="Method">public void timeStep()</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>PlayableCharacter</Name>
+        <Access>Public</Access>
+        <Location left="1802" top="631" />
+        <Size width="162" height="247" />
+        <Collapsed>False</Collapsed>
+        <Member type="Field">private HashMap&lt;STATE, Queue&lt;Texture&gt;&gt; animationStates = new HashMap&lt;&gt;()</Member>
+        <Member type="Field">private AnimationHandler animationHandler</Member>
+        <Member type="Field">private boolean passThrough = false</Member>
+        <Member type="Constructor">public PlayableCharacter(float x, float y, GameMap map, float jumpVelocity, int SPEED, int JUMP, int LEFT, int RIGHT)</Member>
+        <Member type="Method">public void render(SpriteBatch batch)</Member>
+        <Member type="Method">protected boolean moveY(float amount)</Member>
+        <Member type="Method">protected boolean moveX(float amount)</Member>
+        <Member type="Method">private boolean allowPassThrough(float newY)</Member>
+        <Member type="Method">public void updateAnimation()</Member>
+        <Member type="Method">public void setUpAnimationHandling()</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>PlayableEntity</Name>
+        <Access>Public</Access>
+        <Location left="1802" top="955" />
+        <Size width="162" height="216" />
+        <Collapsed>False</Collapsed>
+        <Member type="Field">private float jumpVelocity</Member>
+        <Member type="Field">private PlayerController controller</Member>
+        <Member type="Constructor">public PlayableEntity(float x, float y, GameMap map, float jumpVelocity, int SPEED, int JUMP, int LEFT, int RIGHT)</Member>
+        <Member type="Method">public void render(SpriteBatch batch)</Member>
+        <Member type="Method">public float getJumpVelocity()</Member>
+        <Member type="Method">public int getSpeed()</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>MovableEntity</Name>
+        <Access>Public</Access>
+        <Location left="2228" top="427" />
+        <Size width="162" height="216" />
+        <Collapsed>False</Collapsed>
+        <Member type="Field">private GameTick gameTick = new GameTick()</Member>
+        <Member type="Field">protected float velocityY = 0</Member>
+        <Member type="Field">public final int SPEED</Member>
+        <Member type="Constructor">public MovableEntity(float x, float y, EntityType type, GameMap map, int SPEED)</Member>
+        <Member type="Method">public void update(float deltaTime, float gravity)</Member>
+        <Member type="Method">protected boolean moveX(float amount)</Member>
+        <Member type="Method">protected boolean moveY(float amount)</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>Entity</Name>
+        <Access>Public</Access>
+        <Location left="2245" top="853" />
+        <Size width="341" height="451" />
+        <Collapsed>False</Collapsed>
+        <Member type="Field">protected Vector2 pos</Member>
+        <Member type="Field">protected EntityType type</Member>
+        <Member type="Field">protected GameMap map</Member>
+        <Member type="Field">protected boolean grounded = false</Member>
+        <Member type="Field">protected Texture image</Member>
+        <Member type="Field">protected STATE state = STATE.STATIC</Member>
+        <Member type="Field">protected boolean collidable = true</Member>
+        <Member type="Constructor">protected Entity(float x, float y, EnitiyType type, GameMap map)</Member>
+        <Member type="Method">public void render(SpriteBatch batch)</Member>
+        <Member type="Method">public void setImage(Texture image)</Member>
+        <Member type="Method">public void setState(STATE state)</Member>
+        <Member type="Method">public STATE getState()</Member>
+        <Member type="Method">public Vector2 getPos()</Member>
+        <Member type="Method">public EntityType getType()</Member>
+        <Member type="Method">public float posX()</Member>
+        <Member type="Method">public float posY()</Member>
+        <Member type="Method">public boolean isGrounded()</Member>
+        <Member type="Method">public int getWidth()</Member>
+        <Member type="Method">public int getHeight()</Member>
+        <Member type="Method">public float getWeight()</Member>
+        <Member type="Method">public boolean isCollidable()</Member>
+        <Member type="Method">public CollisionRect getHitbox(float x, float y)</Member>
+        <Modifier>Abstract</Modifier>
+      </Entity>
+      <Entity type="Enum">
+        <Name>STATE</Name>
+        <Access>Public</Access>
+        <Location left="2653" top="853" />
+        <Size width="162" height="216" />
+        <Collapsed>False</Collapsed>
+        <Value>STATIC</Value>
+        <Value>MOVELEFT</Value>
+        <Value>MOVERIGHT</Value>
+        <Value>JUMPLEFT</Value>
+        <Value>JUMPRIGHT</Value>
+        <Value>IDLELEFT</Value>
+        <Value>IDLERIGHT</Value>
+      </Entity>
+      <Entity type="Class">
+        <Name>Platform</Name>
+        <Access>Public</Access>
+        <Location left="2608" top="687" />
+        <Size width="162" height="98" />
+        <Collapsed>False</Collapsed>
+        <Member type="Constructor">public Platform(float x, float y, GameMap map)</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>GoldCoin</Name>
+        <Access>Public</Access>
+        <Location left="2414" top="687" />
+        <Size width="162" height="100" />
+        <Collapsed>False</Collapsed>
+        <Member type="Constructor">public GoldCoin(float x, float y, GameMap map)</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>GameTick</Name>
+        <Access>Public</Access>
+        <Location left="2525" top="439" />
+        <Size width="162" height="216" />
+        <Collapsed>False</Collapsed>
+        <Member type="Field">private float physicsTime = 0.0f</Member>
+        <Member type="Field">private int refreshRate = Gdx,graphics.getDisplayMode().refreshRate</Member>
+        <Member type="Field">private float physicsTimeStep = 1.0f / refreshRate</Member>
+        <Member type="Method">public boolean tickConcluded(float deltaTime)</Member>
+        <Member type="Method">public float adjustForRefreshRate(float gravity)</Member>
+        <Member type="Method">public float getPhysicsTimeStep()</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>AnimationHandler</Name>
+        <Access>Public</Access>
+        <Location left="1490" top="650" />
+        <Size width="162" height="216" />
+        <Collapsed>False</Collapsed>
+        <Member type="Field">private float timeInterval</Member>
+        <Member type="Field">private float animationElapse = 0.0f</Member>
+        <Member type="Field">private HashMap&lt;STATE, Queue&lt;Texture&gt;&gt; animationStates</Member>
+        <Member type="Field">private Entity entity</Member>
+        <Member type="Constructor">public AnimationHandler(Entity entity, HashMap&lt;STATE, Queue&lt;Texture&gt;&gt; animationStates, float timeInterval)</Member>
+        <Member type="Method">public void updateAnimation()</Member>
+        <Member type="Method">private boolean timeToUpdate()</Member>
+        <Member type="Method">private Queue&lt;Texture&gt; rotateQueue(Queue&lt;Texture&gt; q)</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>Collision</Name>
+        <Access>Public</Access>
+        <Location left="1771" top="21" />
+        <Size width="344" height="132" />
+        <Collapsed>False</Collapsed>
+        <Member type="Field">List&lt;Entity&gt; entities</Member>
+        <Member type="Constructor">public Collision(List&lt;Entity&gt; entities)</Member>
+        <Member type="Method">public boolean collisionChech(Entity main, float posX, float posY)</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>CollisionRect</Name>
+        <Access>Public</Access>
+        <Location left="2653" top="1094" />
+        <Size width="298" height="216" />
+        <Collapsed>False</Collapsed>
+        <Member type="Field">float x</Member>
+        <Member type="Field">float y</Member>
+        <Member type="Field">int width</Member>
+        <Member type="Field">int height</Member>
+        <Member type="Constructor">public CollisionRect(float x, float y, int width, int height)</Member>
+        <Member type="Method">public void move(float x, float y)</Member>
+        <Member type="Method">public boolean collidesWith(CollisionRect rect)</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Enum">
+        <Name>EntityType</Name>
+        <Access>Public</Access>
+        <Location left="2653" top="1351" />
+        <Size width="162" height="216" />
+        <Collapsed>False</Collapsed>
+        <Value>BUG</Value>
+        <Value>Coin</Value>
+        <Value>Character</Value>
+        <Value>Platform</Value>
+      </Entity>
+      <Entity type="Class">
+        <Name>EntityType</Name>
+        <Access>Public</Access>
+        <Location left="2446" top="1351" />
+        <Size width="162" height="247" />
+        <Collapsed>False</Collapsed>
+        <Member type="Field">private int width</Member>
+        <Member type="Field">private int height</Member>
+        <Member type="Field">private float weight</Member>
+        <Member type="Constructor">public EntityType(int width, int height, float weight)</Member>
+        <Member type="Method">public int getWidth()</Member>
+        <Member type="Method">public void setWidth(int width)</Member>
+        <Member type="Method">public int getHeight()</Member>
+        <Member type="Method">public void setHeight(int height)</Member>
+        <Member type="Method">public float getWeight()</Member>
+        <Member type="Method">public void setWeight()</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>PlayerController</Name>
+        <Access>Public</Access>
+        <Location left="1549" top="955" />
+        <Size width="162" height="247" />
+        <Collapsed>False</Collapsed>
+        <Member type="Field">private PlayableEntity entity</Member>
+        <Member type="Field">private int JUMP</Member>
+        <Member type="Field">private int LEFT</Member>
+        <Member type="Field">private int RIGHT</Member>
+        <Member type="Field">private int lastDirectionalKeyPress</Member>
+        <Member type="Constructor">public PlayerController(PlayableEntity entity, int JUMP, int LEFT, int RIGHT)</Member>
+        <Member type="Method">public void receiveControllerInput()</Member>
+        <Member type="Method">private boolean jump()</Member>
+        <Member type="Method">private boolean moveRight()</Member>
+        <Member type="Method">private boolean moveLeft()</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+    </Entities>
+    <Relationships>
+      <Relationship type="Association" first="0" second="1">
+        <Label>
+        </Label>
+        <StartOrientation>Horizontal</StartOrientation>
+        <EndOrientation>Horizontal</EndOrientation>
+        <BendPoint relativeToStartShape="True">
+          <X>698</X>
+          <Y>120</Y>
+        </BendPoint>
+        <BendPoint relativeToStartShape="False">
+          <X>692</X>
+          <Y>120</Y>
+        </BendPoint>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+      </Relationship>
+      <Relationship type="Association" first="1" second="2">
+        <Label>
+        </Label>
+        <StartOrientation>Horizontal</StartOrientation>
+        <EndOrientation>Horizontal</EndOrientation>
+        <BendPoint relativeToStartShape="True">
+          <X>926</X>
+          <Y>96</Y>
+        </BendPoint>
+        <BendPoint relativeToStartShape="False">
+          <X>911</X>
+          <Y>96</Y>
+        </BendPoint>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+      </Relationship>
+      <Relationship type="Association" first="2" second="3">
+        <Label>
+        </Label>
+        <StartOrientation>Horizontal</StartOrientation>
+        <EndOrientation>Horizontal</EndOrientation>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+      </Relationship>
+      <Relationship type="Association" first="3" second="4">
+        <Label>
+        </Label>
+        <StartOrientation>Horizontal</StartOrientation>
+        <EndOrientation>Horizontal</EndOrientation>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+      </Relationship>
+      <Relationship type="Association" first="5" second="4">
+        <Label>
+        </Label>
+        <StartOrientation>Horizontal</StartOrientation>
+        <EndOrientation>Horizontal</EndOrientation>
+        <BendPoint relativeToStartShape="True">
+          <X>1752</X>
+          <Y>368</Y>
+        </BendPoint>
+        <BendPoint relativeToStartShape="False">
+          <X>1681</X>
+          <Y>94</Y>
+        </BendPoint>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+      </Relationship>
+      <Relationship type="Association" first="6" second="5">
+        <Label>
+        </Label>
+        <StartOrientation>Horizontal</StartOrientation>
+        <EndOrientation>Horizontal</EndOrientation>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+      </Relationship>
+      <Relationship type="Association" first="11" second="10">
+        <Label>
+        </Label>
+        <StartOrientation>Horizontal</StartOrientation>
+        <EndOrientation>Horizontal</EndOrientation>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+      </Relationship>
+      <Relationship type="Association" first="13" second="10">
+        <Label>
+        </Label>
+        <StartOrientation>Vertical</StartOrientation>
+        <EndOrientation>Vertical</EndOrientation>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+      </Relationship>
+      <Relationship type="Association" first="12" second="10">
+        <Label>
+        </Label>
+        <StartOrientation>Vertical</StartOrientation>
+        <EndOrientation>Vertical</EndOrientation>
+        <BendPoint relativeToStartShape="False">
+          <X>2570</X>
+          <Y>822</Y>
+        </BendPoint>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+      </Relationship>
+      <Relationship type="Association" first="9" second="10">
+        <Label>
+        </Label>
+        <StartOrientation>Vertical</StartOrientation>
+        <EndOrientation>Vertical</EndOrientation>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+      </Relationship>
+      <Relationship type="Association" first="9" second="6">
+        <Label>
+        </Label>
+        <StartOrientation>Vertical</StartOrientation>
+        <EndOrientation>Horizontal</EndOrientation>
+        <BendPoint relativeToStartShape="True">
+          <X>2250</X>
+          <Y>389</Y>
+        </BendPoint>
+        <BendPoint relativeToStartShape="False">
+          <X>2227</X>
+          <Y>231</Y>
+        </BendPoint>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+      </Relationship>
+      <Relationship type="Association" first="9" second="8">
+        <Label>
+        </Label>
+        <StartOrientation>Horizontal</StartOrientation>
+        <EndOrientation>Horizontal</EndOrientation>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+      </Relationship>
+      <Relationship type="Association" first="8" second="7">
+        <Label>
+        </Label>
+        <StartOrientation>Vertical</StartOrientation>
+        <EndOrientation>Vertical</EndOrientation>
+        <BendPoint relativeToStartShape="True">
+          <X>1891</X>
+          <Y>925</Y>
+        </BendPoint>
+        <BendPoint relativeToStartShape="False">
+          <X>1891</X>
+          <Y>925</Y>
+        </BendPoint>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+      </Relationship>
+      <Relationship type="Association" first="7" second="5">
+        <Label>
+        </Label>
+        <StartOrientation>Vertical</StartOrientation>
+        <EndOrientation>Vertical</EndOrientation>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+      </Relationship>
+      <Relationship type="Association" first="14" second="9">
+        <Label>
+        </Label>
+        <StartOrientation>Horizontal</StartOrientation>
+        <EndOrientation>Horizontal</EndOrientation>
+        <BendPoint relativeToStartShape="True">
+          <X>2437</X>
+          <Y>522</Y>
+        </BendPoint>
+        <BendPoint relativeToStartShape="False">
+          <X>2430</X>
+          <Y>522</Y>
+        </BendPoint>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+      </Relationship>
+      <Relationship type="Association" first="15" second="7">
+        <Label>
+        </Label>
+        <StartOrientation>Horizontal</StartOrientation>
+        <EndOrientation>Horizontal</EndOrientation>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+      </Relationship>
+      <Relationship type="Association" first="16" second="5">
+        <Label>
+        </Label>
+        <StartOrientation>Vertical</StartOrientation>
+        <EndOrientation>Vertical</EndOrientation>
+        <BendPoint relativeToStartShape="False">
+          <X>1868</X>
+          <Y>232</Y>
+        </BendPoint>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+      </Relationship>
+      <Relationship type="Association" first="17" second="10">
+        <Label>
+        </Label>
+        <StartOrientation>Horizontal</StartOrientation>
+        <EndOrientation>Horizontal</EndOrientation>
+        <BendPoint relativeToStartShape="True">
+          <X>2628</X>
+          <Y>1203</Y>
+        </BendPoint>
+        <BendPoint relativeToStartShape="False">
+          <X>2611</X>
+          <Y>1203</Y>
+        </BendPoint>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+      </Relationship>
+      <Relationship type="Association" first="18" second="19">
+        <Label>
+        </Label>
+        <StartOrientation>Horizontal</StartOrientation>
+        <EndOrientation>Horizontal</EndOrientation>
+        <BendPoint relativeToStartShape="True">
+          <X>2628</X>
+          <Y>1463</Y>
+        </BendPoint>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+      </Relationship>
+      <Relationship type="Association" first="19" second="10">
+        <Label>
+        </Label>
+        <StartOrientation>Vertical</StartOrientation>
+        <EndOrientation>Vertical</EndOrientation>
+        <BendPoint relativeToStartShape="True">
+          <X>2515</X>
+          <Y>1326</Y>
+        </BendPoint>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+      </Relationship>
+      <Relationship type="Association" first="20" second="8">
+        <Label>
+        </Label>
+        <StartOrientation>Horizontal</StartOrientation>
+        <EndOrientation>Horizontal</EndOrientation>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+      </Relationship>
+    </Relationships>
+  </ProjectItem>
+</Project>

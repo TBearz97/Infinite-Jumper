@@ -18,9 +18,7 @@ public class PlatformerGame implements Screen{
 	SpriteBatch batch;
 	OrthographicCamera cam;
 	Game game;
-	int newSpawn = 100;
 	GameMap gameMap;
-	Texture test = new Texture("res/greenslime_down_2.png");
 	int score = 0;
 	float deltaX, deltaY;
 	int scoreplacement = 475;
