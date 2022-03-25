@@ -53,6 +53,5 @@ MVP og annet
 
 •	Har dere gjort justeringer på kravene som er med i MVP? Forklar i så fall hvorfor. Hvis det er gjort endringer i rekkefølge utfra hva som er gitt fra kunde, hvorfor er dette gjort?
 -	Vi har funnet ut mer presist hvordan spillet skal fungere, og derav har vi justert kravene til MVP ettersom visjonen vår har endret seg. Neste gang leverer vi .exe fil for å sørge for at kunden kan kjøre spillet. 
-•	Husk å skrive hvilke bugs som finnes i de kravene dere har utført (dersom det finnes bugs).
--	Platformene som spawner har ikke collision. 
+
 
