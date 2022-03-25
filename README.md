@@ -35,3 +35,4 @@ Første iterasjon:
 -	Minimum to plattformer, movement på plass
 
 
+All grafikk er laget av oss.

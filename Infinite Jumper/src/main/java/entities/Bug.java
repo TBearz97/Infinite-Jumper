@@ -10,7 +10,7 @@ public class Bug extends MovableEntity{
 
 	public Bug(float x, float y, GameMap map, int SPEED) {
 		super(x, y, EntityType.BUG, map, SPEED);
-		setImage(new Texture("res/greenslime_down_2.png"));
+		setImage(new Texture("res/Bug.png"));
 		setState(STATE.MOVERIGHT);
 	}
 
