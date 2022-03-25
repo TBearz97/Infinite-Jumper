@@ -33,19 +33,19 @@ public abstract class Entity {
 		this.type=type;
 		this.map=map;
 	}
-	
+
 	public void render(SpriteBatch batch) {
 		batch.draw(image, posX(), posY(), getWidth(), getHeight());
 	}
-	
+
 	protected void setImage(Texture image) {
 		this.image = image;
 	}
-	
+
 	public void setState(STATE state) {
 		this.state = state;
 	}
-	
+
 	public STATE getState() {
 		return state;
 	}
@@ -53,42 +53,42 @@ public abstract class Entity {
 	public Vector2 getPos() {
 		return pos;
 	}
-	
+
 	public EntityType getType() {
 		return type;
 	}
-	
+
 	public float posX() {
 		return pos.x;
 	}
-	
+
 	public float posY() {
 		return pos.y;
 	}
-	
+
 	public boolean isGrounded() {
 		return grounded;
 	}
 	public int getWidth() {
 		return type.getWidth();
 	}
-	
+
 	public int getHeight() {
 		return type.getHeight();
 	}
-	
+
 	public float getWeight() {
 		return type.getWeight();
 	}
-	
+
 	public boolean isCollidable() {
 		return collidable;
 	}
-	
-	
+
+
 	/**
 	 * Construct a detectable hitbox for the entity given an entity position
-	 * Does not use the entity's current x/y pos because it is used to check 
+	 * Does not use the entity's current x/y pos because it is used to check
 	 * whether a new position would collide with anything
 	 * @param x
 	 * @param y

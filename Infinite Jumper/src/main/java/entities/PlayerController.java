@@ -11,15 +11,15 @@ public class PlayerController {
 	private int LEFT;
 	private int RIGHT;
 	private int lastDirectionalKeyPress;
-	
-	
+
+
 	public PlayerController(PlayableEntity entity, int JUMP, int LEFT, int RIGHT) {
 		this.entity = entity;
 		this.JUMP = JUMP;
 		this.LEFT = LEFT;
 		this.RIGHT = RIGHT;
 	}
-	
+
 	public void receiveControllerInput() {
 		if (Gdx.input.isKeyJustPressed(JUMP) && jump()) {
 			if (lastDirectionalKeyPress == LEFT)
@@ -27,7 +27,7 @@ public class PlayerController {
 			else
 				entity.setState(STATE.JUMPRIGHT);
 		}
-		
+
 		if (Gdx.input.isKeyPressed(LEFT) && moveLeft()) {
 			if (entity.isGrounded())
 				entity.setState(STATE.MOVELEFT);
@@ -35,7 +35,7 @@ public class PlayerController {
 				entity.setState(STATE.JUMPLEFT);
 			lastDirectionalKeyPress = LEFT;
 		}
-		
+
 		else if (Gdx.input.isKeyPressed(RIGHT) && moveRight()) {
 			if (entity.isGrounded())
 				entity.setState(STATE.MOVERIGHT);
@@ -43,7 +43,7 @@ public class PlayerController {
 				entity.setState(STATE.JUMPRIGHT);
 			lastDirectionalKeyPress = RIGHT;
 		}
-		
+
 		else if (entity.isGrounded()) {
 			if (lastDirectionalKeyPress == LEFT)
 				entity.setState(STATE.IDLELEFT);
@@ -51,7 +51,7 @@ public class PlayerController {
 				entity.setState(STATE.IDLERIGHT);
 		}
 	}
-	
+
 	private boolean jump() {
 		if (entity.isGrounded()) {
 			entity.update(Gdx.graphics.getDeltaTime(), entity.getJumpVelocity());
@@ -59,14 +59,14 @@ public class PlayerController {
 		}
 		return false;
 	}
-	
-	
+
+
 	private boolean moveRight() {
 		float amount = Gdx.graphics.getDeltaTime() * entity.getSpeed();
 		if (entity.moveX(amount)) return true;
 		return false;
 	}
-	
+
 	private boolean moveLeft() {
 		float amount = 0 - Gdx.graphics.getDeltaTime() * entity.getSpeed();
 		if (entity.moveX(amount)) return true;

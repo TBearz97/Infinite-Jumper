@@ -8,34 +8,34 @@ public abstract class MovableEntity extends Entity {
 	protected float velocityY = 0;
 	public final int SPEED;
 
-	
+
 	public MovableEntity(float x, float y, EntityType type, GameMap map, int SPEED) {
 		super(x, y, type, map);
 		this.SPEED = SPEED;
 	}
-	
-	
+
+
 	/**
 	 * Updates the velocity of the entity in the Y direction over time interval deltaTime and given a gravity value.
 	 * Higher gravity value gives higher Y velocity and vice versa
-	 * 
+	 *
 	 * Does only increase velocity if allowed to do so (e.g. does not collide with anything)
 	 * @param deltaTime
 	 * @param gravity
 	 */
 	public void update(float deltaTime, float gravity) {
 		if (!gameTick.tickConcluded(deltaTime)) return;
-		if (gravity > 0) 
+		if (gravity > 0)
 			gravity = gameTick.adjustForRefreshRate(gravity);
-		
+
 		velocityY += gravity * gameTick.getPhysicsTimeStep() * getWeight();
 		float amount = velocityY * gameTick.getPhysicsTimeStep();
 		moveY(amount);
 	}
-	
-	
+
+
 	/**
-	 * Changes the entity's position on the x axis by @param amount. Returns true if successful 
+	 * Changes the entity's position on the x axis by @param amount. Returns true if successful
 	 * (did not collide with something), false otherwise.
 	 * @param amount
 	 * @return
@@ -48,10 +48,10 @@ public abstract class MovableEntity extends Entity {
 		}
 		return false;
 	}
-	
+
 	/**
 	 * Changes the entity's position on the y axis by @param amount, and assigns the
-	 *  alters the necessary control variables. Returns true if successful (did not 
+	 *  alters the necessary control variables. Returns true if successful (did not
 	 *  collide with something), false otherwise.
 	 * @param amount
 	 * @return
@@ -70,5 +70,5 @@ public abstract class MovableEntity extends Entity {
 		grounded = false;
 		return true;
 	}
-	
+
 }

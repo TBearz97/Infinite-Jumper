@@ -1,10 +1,10 @@
 package entities;
 
-import com.badlogic.gdx.graphics.Texture;
-
-import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import map.GameMap;
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+
+import map.GameMap;
 
 public class Bug extends MovableEntity{
 
@@ -17,9 +17,9 @@ public class Bug extends MovableEntity{
 	@Override
 	public void render(SpriteBatch batch) {
 		timeStep();
-		super.render(batch);	
+		super.render(batch);
 	}
-	
+
 	private void timeStep() {
 		// Move left until colliding with something, then move right until collision (infinite loop)
 

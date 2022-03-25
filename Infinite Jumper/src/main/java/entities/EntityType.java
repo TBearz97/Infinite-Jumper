@@ -1,7 +1,7 @@
 package entities;
 
 public enum EntityType {
-	
+
 	BUG(14,32,20),
 	Coin(20,20, 0),
 	Character(16, 32 ,40),
@@ -9,7 +9,7 @@ public enum EntityType {
 
 	private int width, height;
 	private float weight;
-	
+
 	private EntityType(int width, int height, float weight) {
 		this.width = width;
 		this.height = height;
