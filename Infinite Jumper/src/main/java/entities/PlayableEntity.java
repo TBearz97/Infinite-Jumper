@@ -8,7 +8,7 @@ public abstract class PlayableEntity extends MovableEntity{
 
 	private float jumpVelocity;
 	private PlayerController controller;
-	
+
 	public PlayableEntity(float x, float y, GameMap map, float jumpVelocity, int SPEED, int JUMP, int LEFT, int RIGHT) {
 		super(x, y, EntityType.Character, map, SPEED);
 		this.jumpVelocity = jumpVelocity;
@@ -22,12 +22,12 @@ public abstract class PlayableEntity extends MovableEntity{
 		controller.receiveControllerInput();
 		super.render(batch);
 	}
-	
+
 	public float getJumpVelocity() {
 		return jumpVelocity;
 	}
-	
-	
+
+
 	public int getSpeed() {
 		return SPEED;
 	}
