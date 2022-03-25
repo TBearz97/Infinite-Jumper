@@ -3,33 +3,40 @@ package inf112.skeleton.app;
 
 import org.junit.jupiter.api.*;
 
-import java.awt.event.KeyEvent;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class PlayerTest {
 
 
     @BeforeAll
     static void setUp(){
+        //TODO
 
     }
 
 
     @BeforeEach
     void resetPosition(){
+        //TODO
+
 
     }
 
     @Test
     void testMoveLeft(){
+        //TODO
+
 
     }
     @Test
     void testMoveRight(){
+        //TODO
+
     }
     @Test
     void testMoveJump(){
+        //TODO
+
 
     }
 
