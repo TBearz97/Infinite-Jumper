@@ -1,4 +1,4 @@
-package entities;
+package utility;
 
 import com.badlogic.gdx.Gdx;
 

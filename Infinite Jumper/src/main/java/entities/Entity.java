@@ -1,11 +1,11 @@
 package entities;
 
-import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Vector2;
 
 import map.GameMap;
+import utility.CollisionRect;
 
 
 public abstract class Entity {
@@ -14,10 +14,14 @@ public abstract class Entity {
 	protected EntityType type;
 	protected GameMap  map;
 	protected boolean grounded = false;
-	protected Sprite image;
+	protected Sprite sprite;
 	protected STATE state = STATE.STATIC;
 	protected boolean collidable = true;
 	protected boolean dead = false;
+	private int height;
+	private float weight;
+	private int width;
+	
 	public enum STATE {
 		STATIC,
 		MOVERIGHT,
@@ -32,14 +36,17 @@ public abstract class Entity {
 		this.pos= new Vector2(x,y);
 		this.type=type;
 		this.map=map;
+		this.width = type.getWidth();
+		this.height = type.getHeight();
+		this.weight = type.getWeight();
 	}
 
 	public void render(SpriteBatch batch) {
-		batch.draw(image, posX(), posY(), getWidth(), getHeight());
+		batch.draw(sprite, posX(), posY(), getWidth(), getHeight());
 	}
 
-	protected void setImage(Sprite image) {
-		this.image = image;
+	public void setSprite(Sprite sprite) {
+		this.sprite = sprite;
 	}
 
 	public void setState(STATE state) {
@@ -77,15 +84,23 @@ public abstract class Entity {
 		return grounded;
 	}
 	public int getWidth() {
-		return type.getWidth();
+		return width;
+	}
+	
+	protected void setWidth(int width) {
+		this.width = width;
+	}
+	
+	protected void setHeight(int height) {
+		this.height = height;
 	}
 
 	public int getHeight() {
-		return type.getHeight();
+		return height;
 	}
 
 	public float getWeight() {
-		return type.getWeight();
+		return weight;
 	}
 
 	public boolean isCollidable() {

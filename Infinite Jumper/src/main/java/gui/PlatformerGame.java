@@ -19,7 +19,7 @@ public class PlatformerGame implements Screen{
 	OrthographicCamera cam;
 	Game game;
 	GameMap gameMap;
-	int score = 0;
+	public static int score = 0;
 	float deltaX, deltaY;
 	int scoreplacement = 475;
 

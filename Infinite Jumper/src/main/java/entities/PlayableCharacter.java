@@ -9,6 +9,7 @@ import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 import map.GameMap;
+import utility.AnimationHandler;
 
 public class PlayableCharacter extends PlayableEntity {
 	private HashMap<STATE, Queue<Sprite>> animationStates = new HashMap<>();
@@ -78,6 +79,6 @@ public class PlayableCharacter extends PlayableEntity {
 		animationStates.put(STATE.MOVERIGHT, run);
 		animationStates.put(STATE.IDLERIGHT, idle);
 		animationStates.put(STATE.JUMPRIGHT, jump);
-		setImage(idle.peek());
+		setSprite(idle.peek());
 	}
 }

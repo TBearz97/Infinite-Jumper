@@ -1,6 +1,8 @@
-package entities;
+package utility;
 
 import java.util.List;
+
+import entities.Entity;
 
 public class Collision {
 	List<Entity> entities;

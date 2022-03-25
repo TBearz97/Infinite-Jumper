@@ -2,6 +2,7 @@ package entities;
 
 
 import map.GameMap;
+import utility.GameTick;
 
 public abstract class MovableEntity extends Entity {
 	private GameTick gameTick = new GameTick();

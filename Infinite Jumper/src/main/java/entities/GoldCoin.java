@@ -4,13 +4,11 @@ package entities;
 import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.Queue;
-
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-
-import entities.Entity.STATE;
 import map.GameMap;
+import utility.AnimationHandler;
 
 /*
     Gold Coin
@@ -42,6 +40,6 @@ public class GoldCoin extends Entity{
 		rotate.add(new Sprite(new Texture("res/Coin/Coin4.png")));
 		rotate.add(new Sprite(new Texture("res/Coin/Coin5.png")));
 		animationStates.put(STATE.STATIC, rotate);
-		setImage(rotate.peek());
+		setSprite(rotate.peek());
 	}
 }

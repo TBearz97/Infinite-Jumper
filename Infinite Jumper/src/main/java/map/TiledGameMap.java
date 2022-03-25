@@ -3,19 +3,13 @@ package map;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
-
-
-import com.badlogic.gdx.Game;
-
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-
-import entities.Collision;
 import entities.Entity;
 import entities.Platform;
 import entities.PlayableCharacter;
-import gui.PlatformerGame;
+import utility.Collision;
 
 
 public class TiledGameMap extends GameMap {
@@ -27,11 +21,7 @@ public class TiledGameMap extends GameMap {
 	Random rand = new Random();
 
 	public TiledGameMap () {
-		
-		for (int i = 0; i < 500; i += 64) {
-			Entity plat = new Platform(i, 80, this);
-			entities.add(plat);
-		}
+		entities.add(new Platform(0, 80, this, 32));
 		collision = new Collision(entities);
 		
 	}

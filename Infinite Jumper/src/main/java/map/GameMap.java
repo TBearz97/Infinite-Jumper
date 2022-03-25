@@ -9,12 +9,12 @@ import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 import entities.Bug;
-import entities.Collision;
 import entities.Entity;
 import entities.GoldCoin;
 import entities.MovableEntity;
 import entities.PlayableCharacter;
 import gui.GUI;
+import utility.Collision;
 
 
 public abstract class GameMap implements ApplicationListener {

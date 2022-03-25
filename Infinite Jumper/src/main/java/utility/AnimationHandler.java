@@ -1,12 +1,12 @@
-package entities;
+package utility;
 
 import java.util.HashMap;
 import java.util.Queue;
 
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 
+import entities.Entity;
 import entities.Entity.STATE;
 
 
@@ -33,7 +33,7 @@ public class AnimationHandler {
 		Sprite s = textures.peek();
 		if (entity.getState() == STATE.MOVELEFT || entity.getState() == STATE.IDLELEFT || entity.getState() == STATE.JUMPLEFT) 
 			s = flipSprite(s);
-		entity.setImage(s);
+		entity.setSprite(s);
 	}
 
 
