@@ -1,4 +1,7 @@
 Deloppgave 2
+
+OBS: brukerhistorier, akseptansekriterier, roller osv ligger i "Generell prosjekt info.md"
+
 •  Hvordan fungerer rollene i teamet? Trenger dere å oppdatere hvem som er teamlead eller kundekontakt? 
 -	Rollene fungerer som de skal. Vi føler ikke at vi trenger å gjøre noen endringer. 
 
@@ -26,15 +29,20 @@ Design: Ansvar for pixelart og animasjon.
 
 
 •  Referat fra møter siden forrige leveranse skal legges ved (mange av punktene over er typisk ting som havner i referat).. 
-Møte 23/3 Alle – mikkel:
+Møte 23/3 Alle bortsett fra Mikkel tilstede fysisk (Mikkel på discord):
 -	Endre collisions-handling
 -	Snakket om punktene i oblig2
 -	Snakket om hvordan vi skal håndtere oblig3, sette stretch goals.
 -	Gikk over oppgaven vi har nå og hvor vi er. 
 -	Oppdatere projectboard. 
--	
 
-
+Møte 25/3 Alle bortsett fra Mikkel tilstede fysisk (Mikkel på discord):
+ -  Finishing touches på prosjektet før innlevering av oblig2
+ -  Gått over prosjektet og tilbakemeldingen fra oblig1 og sørget for at vi har med alt
+ -  Lagt til score og restart på spillet
+ -  Oppdatert project board
+ 
+ 
 •  Bli enige om maks tre forbedringspunkter fra retrospektivet, som skal følges opp under neste sprint. 
 -	Vi skal ha flere møter.
 
@@ -53,6 +61,10 @@ MVP og annet
 
 •	Har dere gjort justeringer på kravene som er med i MVP? Forklar i så fall hvorfor. Hvis det er gjort endringer i rekkefølge utfra hva som er gitt fra kunde, hvorfor er dette gjort?
 -	Vi har funnet ut mer presist hvordan spillet skal fungere, og derav har vi justert kravene til MVP ettersom visjonen vår har endret seg. Neste gang leverer vi .exe fil for å sørge for at kunden kan kjøre spillet. 
-•	Husk å skrive hvilke bugs som finnes i de kravene dere har utført (dersom det finnes bugs).
--	Platformene som spawner har ikke collision. 
+
+
+Dette har vi fikset siden sist:
+Definert tydelig at vår valgte prosjektmetodikk er Kanban.
+Flytter brukerhistoriene til riktig sted, og omformatert dem. 
+
 
