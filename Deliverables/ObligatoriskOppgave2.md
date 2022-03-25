@@ -66,5 +66,8 @@ MVP og annet
 Dette har vi fikset siden sist:
 Definert tydelig at vår valgte prosjektmetodikk er Kanban.
 Flytter brukerhistoriene til riktig sted, og omformatert dem. 
+Lagt til akseptansekriterier
+Lagt til bilde av projectboard dersom man ikke har access til githubben
+
 
 
