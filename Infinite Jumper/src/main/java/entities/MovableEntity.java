@@ -1,6 +1,8 @@
 package entities;
 
 
+import com.badlogic.gdx.Gdx;
+
 import map.GameMap;
 import utility.GameTick;
 
@@ -8,11 +10,13 @@ public abstract class MovableEntity extends Entity {
 	private GameTick gameTick = new GameTick();
 	protected float velocityY = 0;
 	public final int SPEED;
+	private float jumpVelocity;
 
 
-	public MovableEntity(float x, float y, EntityType type, GameMap map, int SPEED) {
+	public MovableEntity(float x, float y, EntityType type, GameMap map, float jumpVelocity, int SPEED) {
 		super(x, y, type, map);
 		this.SPEED = SPEED;
+		this.jumpVelocity = jumpVelocity;
 	}
 
 
@@ -70,6 +74,27 @@ public abstract class MovableEntity extends Entity {
 		pos.y = newY;
 		grounded = false;
 		return true;
+	}
+	
+	protected boolean jump() {
+		if (isGrounded()) {
+			update(Gdx.graphics.getDeltaTime(), jumpVelocity);
+			return true;
+		}
+		return false;
+	}
+
+
+	protected boolean moveRight() {
+		float amount = Gdx.graphics.getDeltaTime() * SPEED;
+		if (moveX(amount)) return true;
+		return false;
+	}
+
+	protected boolean moveLeft() {
+		float amount = 0 - Gdx.graphics.getDeltaTime() * SPEED;
+		if (moveX(amount)) return true;
+		return false;
 	}
 
 }

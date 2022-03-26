@@ -10,7 +10,7 @@ import map.GameMap;
 public class Bug extends MovableEntity{
 
 	public Bug(float x, float y, GameMap map, int SPEED) {
-		super(x, y, EntityType.BUG, map, SPEED);
+		super(x, y, EntityType.BUG, map, 0, SPEED);
 		setSprite(new Sprite(new Texture("res/Bug/Bug.png")));
 		setState(STATE.MOVERIGHT);
 	}
@@ -23,17 +23,13 @@ public class Bug extends MovableEntity{
 
 	private void timeStep() {
 		// Move left until colliding with something, then move right until collision (infinite loop)
-
-		float amount;
 		if (state == STATE.MOVERIGHT)  {
-			amount = 0 - Gdx.graphics.getDeltaTime() * SPEED;
-		     if (!moveX(amount)) {
+		     if (!moveRight()) {
 		           setState(STATE.MOVELEFT);
 		      }
 		}
 		else if (state == STATE.MOVELEFT) {
-			amount = 0 + Gdx.graphics.getDeltaTime() * SPEED;
-		     if (!moveX(amount)) {
+		     if (!moveLeft()) {
 		           setState(STATE.MOVERIGHT);
 		     }
 		}

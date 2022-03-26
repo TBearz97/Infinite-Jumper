@@ -8,13 +8,11 @@ import utility.AnimationHandler;
 public class Character extends MovableEntity {
 	private AnimationHandler animationHandler;
 	private boolean passThrough = false;
-	private float jumpVelocity;
 	private PlayerController controller;
 
 
 	public Character(float x, float y, GameMap map, float jumpVelocity, int SPEED, int JUMP, int LEFT, int RIGHT) {
-		super(x, y, EntityType.Character, map, SPEED);
-		this.jumpVelocity = jumpVelocity;
+		super(x, y, EntityType.Character, map, jumpVelocity, SPEED);
 		controller = new PlayerController(this, JUMP, LEFT, RIGHT);
 		setState(STATE.IDLERIGHT);
 		animationHandler = new AnimationHandler(this, 0.15f);
@@ -55,13 +53,5 @@ public class Character extends MovableEntity {
 		if ((newY > pos.y) || (passThrough && map.getCollision().collisionCheck(this, pos.x, newY)))
 			return true;
 		return false;
-	}
-
-	public float getJumpVelocity() {
-		return jumpVelocity;
-	}
-
-	public int getSpeed() {
-		return SPEED;
 	}
 }

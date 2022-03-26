@@ -6,70 +6,49 @@ import entities.Entity.STATE;
 
 
 public class PlayerController {
-	private Character character;
+	private MovableEntity entity;
 	private int JUMP;
 	private int LEFT;
 	private int RIGHT;
 	private int lastDirectionalKeyPress;
 
 
-	public PlayerController(Character character, int JUMP, int LEFT, int RIGHT) {
-		this.character = character;
+	public PlayerController(MovableEntity entity, int JUMP, int LEFT, int RIGHT) {
+		this.entity = entity;
 		this.JUMP = JUMP;
 		this.LEFT = LEFT;
 		this.RIGHT = RIGHT;
 	}
 
 	public void receiveControllerInput() {
-		if (Gdx.input.isKeyJustPressed(JUMP) && jump()) {
+		if (Gdx.input.isKeyJustPressed(JUMP) && entity.jump()) {
 			if (lastDirectionalKeyPress == LEFT)
-				character.setState(STATE.JUMPLEFT);
+				entity.setState(STATE.JUMPLEFT);
 			else
-				character.setState(STATE.JUMPRIGHT);
+				entity.setState(STATE.JUMPRIGHT);
 		}
 
-		if (Gdx.input.isKeyPressed(LEFT) && moveLeft()) {
-			if (character.isGrounded())
-				character.setState(STATE.MOVELEFT);
+		if (Gdx.input.isKeyPressed(LEFT) && entity.moveLeft()) {
+			if (entity.isGrounded())
+				entity.setState(STATE.MOVELEFT);
 			else
-				character.setState(STATE.JUMPLEFT);
+				entity.setState(STATE.JUMPLEFT);
 			lastDirectionalKeyPress = LEFT;
 		}
 
-		else if (Gdx.input.isKeyPressed(RIGHT) && moveRight()) {
-			if (character.isGrounded())
-				character.setState(STATE.MOVERIGHT);
+		else if (Gdx.input.isKeyPressed(RIGHT) && entity.moveRight()) {
+			if (entity.isGrounded())
+				entity.setState(STATE.MOVERIGHT);
 			else
-				character.setState(STATE.JUMPRIGHT);
+				entity.setState(STATE.JUMPRIGHT);
 			lastDirectionalKeyPress = RIGHT;
 		}
 
-		else if (character.isGrounded()) {
+		else if (entity.isGrounded()) {
 			if (lastDirectionalKeyPress == LEFT)
-				character.setState(STATE.IDLELEFT);
+				entity.setState(STATE.IDLELEFT);
 			else
-				character.setState(STATE.IDLERIGHT);
+				entity.setState(STATE.IDLERIGHT);
 		}
-	}
-
-	private boolean jump() {
-		if (character.isGrounded()) {
-			character.update(Gdx.graphics.getDeltaTime(), character.getJumpVelocity());
-			return true;
-		}
-		return false;
-	}
-
-
-	private boolean moveRight() {
-		float amount = Gdx.graphics.getDeltaTime() * character.getSpeed();
-		if (character.moveX(amount)) return true;
-		return false;
-	}
-
-	private boolean moveLeft() {
-		float amount = 0 - Gdx.graphics.getDeltaTime() * character.getSpeed();
-		if (character.moveX(amount)) return true;
-		return false;
 	}
 }
