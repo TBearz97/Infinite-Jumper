@@ -8,7 +8,7 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import entities.Entity;
 import entities.Platform;
-import entities.PlayableCharacter;
+import entities.Character;
 import utility.Collision;
 
 
@@ -52,7 +52,7 @@ public class TiledGameMap extends GameMap {
 				if (entity.posY() < minSpawn)
 					removing.add(entity);
 			}
-			if (entity instanceof PlayableCharacter) {
+			if (entity instanceof Character) {
 				if (entity.posY() < camera.position.y - 270) {
 					removing.add(entity);
 					dead = true;

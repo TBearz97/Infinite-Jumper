@@ -18,9 +18,8 @@ public abstract class Entity {
 	protected STATE state = STATE.STATIC;
 	protected boolean collidable = true;
 	protected boolean dead = false;
-	private int height;
+	private int width, height;
 	private float weight;
-	private int width;
 	
 	public enum STATE {
 		STATIC,
@@ -83,6 +82,7 @@ public abstract class Entity {
 	public boolean isGrounded() {
 		return grounded;
 	}
+	
 	public int getWidth() {
 		return width;
 	}
