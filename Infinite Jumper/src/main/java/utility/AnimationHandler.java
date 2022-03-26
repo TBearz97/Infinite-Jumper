@@ -24,7 +24,9 @@ public class AnimationHandler {
 		this.entity = entity;
 		this.timeInterval = timeInterval;
 		if (entity instanceof Character) setupCharacter();
-		if (entity instanceof GoldCoin) setupGoldCoin();
+		else if (entity instanceof GoldCoin) setupGoldCoin();
+		else throw new IllegalArgumentException("AnimationHandler does not support this entity");
+		
 	}
 
 
