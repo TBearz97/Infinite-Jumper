@@ -23,12 +23,10 @@ public abstract class Entity {
 	
 	public enum STATE {
 		STATIC,
-		MOVERIGHT,
-		MOVELEFT,
-		JUMPRIGHT,
-		JUMPLEFT,
-		IDLERIGHT,
-		IDLELEFT
+		RUN,
+		ASCEND,
+		IDLE,
+		DESCEND,
 	}
 
 	public Entity(float x, float y, EntityType type, GameMap map) {
@@ -56,12 +54,6 @@ public abstract class Entity {
 		return state;
 	}
 	
-	public STATE getAbsoluteState() {
-		if (state == STATE.MOVELEFT) return STATE.MOVERIGHT;
-		if (state == STATE.IDLELEFT) return STATE.IDLERIGHT;
-		if (state == STATE.JUMPLEFT) return STATE.JUMPRIGHT;
-		return state;
-	}
 
 	public Vector2 getPos() {
 		return pos;

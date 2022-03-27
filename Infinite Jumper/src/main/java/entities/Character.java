@@ -14,12 +14,13 @@ public class Character extends MovableEntity {
 	public Character(float x, float y, GameMap map, float jumpVelocity, int SPEED, int JUMP, int LEFT, int RIGHT) {
 		super(x, y, EntityType.Character, map, jumpVelocity, SPEED);
 		controller = new PlayerController(this, JUMP, LEFT, RIGHT);
-		setState(STATE.IDLERIGHT);
+		setState(STATE.IDLE);
 		animationHandler = new AnimationHandler(this, 0.15f);
 	}
 
 	@Override
 	public void render(SpriteBatch batch) {
+		updateState();
 		controller.receiveControllerInput();
 		animationHandler.updateAnimation();
 		super.render(batch);
@@ -53,5 +54,19 @@ public class Character extends MovableEntity {
 		if ((newY > pos.y) || (passThrough && map.getCollision().collisionCheck(this, pos.x, newY)))
 			return true;
 		return false;
+	}
+	
+
+	private void updateState() {
+		if (isGrounded()) {
+			if (controller.directionalInput())
+				setState(STATE.RUN);
+			else
+				setState(STATE.IDLE);
+		}
+		else if (velocityY > 60)
+			setState(STATE.ASCEND);
+		else
+			setState(STATE.DESCEND);
 	}
 }

@@ -2,16 +2,12 @@ package entities;
 
 import com.badlogic.gdx.Gdx;
 
-import entities.Entity.STATE;
-
 
 public class PlayerController {
 	private MovableEntity entity;
 	private int JUMP;
 	private int LEFT;
 	private int RIGHT;
-	private int lastDirectionalKeyPress;
-
 
 	public PlayerController(MovableEntity entity, int JUMP, int LEFT, int RIGHT) {
 		this.entity = entity;
@@ -21,34 +17,23 @@ public class PlayerController {
 	}
 
 	public void receiveControllerInput() {
-		if (Gdx.input.isKeyJustPressed(JUMP) && entity.jump()) {
-			if (lastDirectionalKeyPress == LEFT)
-				entity.setState(STATE.JUMPLEFT);
-			else
-				entity.setState(STATE.JUMPRIGHT);
+		if (Gdx.input.isKeyJustPressed(JUMP))
+			entity.jump();
+		
+		else if (Gdx.input.isKeyPressed(LEFT)) {
+			float amount = 0 - Gdx.graphics.getDeltaTime() * entity.getSpeed();
+			if (entity.moveX(amount))
+				entity.moveRight = false;
 		}
 
-		if (Gdx.input.isKeyPressed(LEFT) && entity.moveLeft()) {
-			if (entity.isGrounded())
-				entity.setState(STATE.MOVELEFT);
-			else
-				entity.setState(STATE.JUMPLEFT);
-			lastDirectionalKeyPress = LEFT;
+		else if (Gdx.input.isKeyPressed(RIGHT)) {
+			float amount = Gdx.graphics.getDeltaTime() * entity.getSpeed();
+			if (entity.moveX(amount))
+				entity.moveRight = true;
 		}
-
-		else if (Gdx.input.isKeyPressed(RIGHT) && entity.moveRight()) {
-			if (entity.isGrounded())
-				entity.setState(STATE.MOVERIGHT);
-			else
-				entity.setState(STATE.JUMPRIGHT);
-			lastDirectionalKeyPress = RIGHT;
-		}
-
-		else if (entity.isGrounded()) {
-			if (lastDirectionalKeyPress == LEFT)
-				entity.setState(STATE.IDLELEFT);
-			else
-				entity.setState(STATE.IDLERIGHT);
-		}
+	}
+	
+	public boolean directionalInput() {
+		return Gdx.input.isKeyPressed(LEFT) || Gdx.input.isKeyPressed(RIGHT);
 	}
 }

@@ -9,8 +9,9 @@ import utility.GameTick;
 public abstract class MovableEntity extends Entity {
 	private GameTick gameTick = new GameTick();
 	protected float velocityY = 0;
-	public final int SPEED;
+	private final int SPEED;
 	private float jumpVelocity;
+	protected boolean moveRight = true;
 
 
 	public MovableEntity(float x, float y, EntityType type, GameMap map, float jumpVelocity, int SPEED) {
@@ -76,25 +77,17 @@ public abstract class MovableEntity extends Entity {
 		return true;
 	}
 	
-	protected boolean jump() {
-		if (isGrounded()) {
+	
+	protected void jump() {
+		if (isGrounded())
 			update(Gdx.graphics.getDeltaTime(), jumpVelocity);
-			return true;
-		}
-		return false;
 	}
-
-
-	protected boolean moveRight() {
-		float amount = Gdx.graphics.getDeltaTime() * SPEED;
-		if (moveX(amount)) return true;
-		return false;
+	
+	public boolean movingRight() {
+		return moveRight;
 	}
-
-	protected boolean moveLeft() {
-		float amount = 0 - Gdx.graphics.getDeltaTime() * SPEED;
-		if (moveX(amount)) return true;
-		return false;
+	
+	public int getSpeed() {
+		return SPEED;
 	}
-
 }

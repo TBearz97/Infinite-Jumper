@@ -11,6 +11,7 @@ import com.badlogic.gdx.graphics.g2d.Sprite;
 import entities.Entity;
 import entities.Entity.STATE;
 import entities.GoldCoin;
+import entities.MovableEntity;
 import entities.Character;
 
 
@@ -31,13 +32,13 @@ public class AnimationHandler {
 
 
 	public void updateAnimation() {
-		Queue<Sprite> sprites = animationStates.get(entity.getAbsoluteState());
+		Queue<Sprite> sprites = animationStates.get(entity.getState());
 		if (timeToUpdate() && sprites.size() > 1)
 			sprites = rotateQueue(sprites);
 		
 		Sprite s = sprites.peek();
-		if (entity.getState() != entity.getAbsoluteState()) 
-			s = flipSprite(s);
+		if (entity instanceof MovableEntity && ((MovableEntity)entity).movingRight() == false)
+				s = flipSprite(s);
 		
 		entity.setSprite(s);
 	}
@@ -70,7 +71,8 @@ public class AnimationHandler {
 	private void setupCharacter() {
 		Queue<Sprite> run = new LinkedList<>();
 		Queue<Sprite> idle = new LinkedList<>();
-		Queue<Sprite> jump = new LinkedList<>();
+		Queue<Sprite> ascend = new LinkedList<>();
+		Queue<Sprite> descend = new LinkedList<>();
 		run.add(new Sprite(new Texture("res/character/characterRun0.png")));
 		run.add(new Sprite(new Texture("res/character/characterRun1.png")));
 		run.add(new Sprite(new Texture("res/character/characterRun2.png")));
@@ -78,10 +80,12 @@ public class AnimationHandler {
 		idle.add(new Sprite(new Texture("res/character/characterIdle1.png")));
 		idle.add(new Sprite(new Texture("res/character/characterIdle0.png")));
 		idle.add(new Sprite(new Texture("res/character/characterIdle2.png")));
-		jump.add(new Sprite(new Texture("res/character/characterJump.png")));
-		animationStates.put(STATE.MOVERIGHT, run);
-		animationStates.put(STATE.IDLERIGHT, idle);
-		animationStates.put(STATE.JUMPRIGHT, jump);
+		ascend.add(new Sprite(new Texture("res/character/characterJump.png")));
+		descend.add(new Sprite(new Texture("res/character/characterFall.png")));
+		animationStates.put(STATE.RUN, run);
+		animationStates.put(STATE.IDLE, idle);
+		animationStates.put(STATE.ASCEND, ascend);
+		animationStates.put(STATE.DESCEND, descend);
 		entity.setSprite(idle.peek());
 	}
 	
