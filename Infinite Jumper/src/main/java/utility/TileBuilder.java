@@ -17,10 +17,12 @@ public class TileBuilder {
 	    Pixmap t3 = right.getTextureData().consumePixmap();
 
 	    pixmap.drawPixmap(t1, 0, 0);
-	    for (int i = 1; i < numTiles-1; i++) {
-	    	pixmap.drawPixmap(t2, middle.getWidth()*i, 0);
+	    if (numTiles > 0) {
+		    for (int i = 1; i < numTiles-1; i++) {
+		    	pixmap.drawPixmap(t2, middle.getWidth()*i, 0);
+		    }
+		    pixmap.drawPixmap(t3, right.getWidth()*(numTiles-1), 0);
 	    }
-	    pixmap.drawPixmap(t3, right.getWidth()*(numTiles-1), 0);
 	    t1.dispose();
 	    t2.dispose();
 	    t3.dispose();

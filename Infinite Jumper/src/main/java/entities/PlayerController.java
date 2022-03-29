@@ -20,7 +20,7 @@ public class PlayerController {
 		if (Gdx.input.isKeyJustPressed(JUMP))
 			entity.jump();
 		
-		else if (Gdx.input.isKeyPressed(LEFT)) {
+		if (Gdx.input.isKeyPressed(LEFT)) {
 			float amount = 0 - Gdx.graphics.getDeltaTime() * entity.getSpeed();
 			if (entity.moveX(amount))
 				entity.moveRight = false;

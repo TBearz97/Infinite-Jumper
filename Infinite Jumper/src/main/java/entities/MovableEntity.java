@@ -2,16 +2,14 @@ package entities;
 
 
 import com.badlogic.gdx.Gdx;
-
 import map.GameMap;
-import utility.GameTick;
 
 public abstract class MovableEntity extends Entity {
-	private GameTick gameTick = new GameTick();
 	protected float velocityY = 0;
 	private final int SPEED;
 	private float jumpVelocity;
 	protected boolean moveRight = true;
+	private float physicsTimeStep = 1.0f / 60;
 
 
 	public MovableEntity(float x, float y, EntityType type, GameMap map, float jumpVelocity, int SPEED) {
@@ -30,12 +28,8 @@ public abstract class MovableEntity extends Entity {
 	 * @param gravity
 	 */
 	public void update(float deltaTime, float gravity) {
-		if (!gameTick.tickConcluded(deltaTime)) return;
-		if (gravity > 0)
-			gravity = gameTick.adjustForRefreshRate(gravity);
-
-		velocityY += gravity * gameTick.getPhysicsTimeStep() * getWeight();
-		float amount = velocityY * gameTick.getPhysicsTimeStep();
+		velocityY += gravity *  getWeight() * physicsTimeStep;
+		float amount = velocityY * physicsTimeStep;
 		moveY(amount);
 	}
 
