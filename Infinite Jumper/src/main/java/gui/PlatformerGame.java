@@ -116,6 +116,8 @@ public class PlatformerGame implements Screen{
 	
 	public void restart() {
 		game.setScreen(new PlatformerGame(game));
+		score = 0;
+
 	}
 
 
