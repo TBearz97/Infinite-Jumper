@@ -9,8 +9,6 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import entities.Entity;
 import entities.Platform;
 import entities.Character;
-import utility.Collision;
-
 
 public class TiledGameMap extends GameMap {
 
@@ -22,7 +20,6 @@ public class TiledGameMap extends GameMap {
 
 	public TiledGameMap () {
 		entities.add(new Platform(0, 80, this, 32));
-		collision = new Collision(entities);
 		
 	}
 
@@ -102,11 +99,6 @@ public class TiledGameMap extends GameMap {
 	public void resume() {
 		// TODO Auto-generated method stub
 
-	}
-
-	@Override
-	public Collision getCollision() {
-		return collision;
 	}
 
 }

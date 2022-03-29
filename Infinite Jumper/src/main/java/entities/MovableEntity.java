@@ -48,7 +48,7 @@ public abstract class MovableEntity extends Entity {
 	 */
 	protected boolean moveX(float amount) {
 		float newX=pos.x+amount;
-		if(!map.getCollision().collisionCheck(this, newX, posY())) {
+		if(!collisionCheck(newX, posY())) {
 			this.pos.x=newX;
 			return true;
 		}
@@ -64,7 +64,7 @@ public abstract class MovableEntity extends Entity {
 	 */
 	protected boolean moveY(float amount) {
 		float newY = pos.y + amount;
-		if(map.getCollision().collisionCheck(this, posX(), newY)) {
+		if(collisionCheck(posX(), newY)) {
 			if(velocityY < 0) {
 				pos.y = (float) Math.floor(pos.y);
 				grounded = true;
@@ -89,5 +89,18 @@ public abstract class MovableEntity extends Entity {
 	
 	public int getSpeed() {
 		return SPEED;
+	}
+	
+	/**
+	 * Loops across all entities on map and sees if this entity's new position would collide with anything
+	 * True if does collide, false otherwise
+	 */
+	protected boolean collisionCheck(float posX, float posY) {
+		Entity main = new Entity(posX, posY, type, null) {};
+		for (Entity ent : map.getEntities()) {
+			if (ent != this && ent.isCollidable() && main.collidesWith(ent)) 
+				return true;
+		}
+		return false;
 	}
 }

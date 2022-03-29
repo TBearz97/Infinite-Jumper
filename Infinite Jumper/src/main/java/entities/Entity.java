@@ -17,7 +17,6 @@ public abstract class Entity {
 	protected Sprite sprite;
 	protected STATE state = STATE.STATIC;
 	protected boolean collidable = true;
-	protected boolean dead = false;
 	private int width, height;
 	private float weight;
 	
@@ -53,15 +52,6 @@ public abstract class Entity {
 	public STATE getState() {
 		return state;
 	}
-	
-
-	public Vector2 getPos() {
-		return pos;
-	}
-
-	public EntityType getType() {
-		return type;
-	}
 
 	public float posX() {
 		return pos.x;
@@ -82,13 +72,13 @@ public abstract class Entity {
 	protected void setWidth(int width) {
 		this.width = width;
 	}
-	
-	protected void setHeight(int height) {
-		this.height = height;
-	}
 
 	public int getHeight() {
 		return height;
+	}
+	
+	protected void setHeight(int height) {
+		this.height = height;
 	}
 
 	public float getWeight() {
@@ -99,17 +89,13 @@ public abstract class Entity {
 		return collidable;
 	}
 
-
-	/**
-	 * Construct a detectable hitbox for the entity given an entity position
-	 * Does not use the entity's current x/y pos because it is used to check
-	 * whether a new position would collide with anything
-	 * @param x
-	 * @param y
-	 * @return
-	 */
-	public CollisionRect getHitbox(float x, float y) {
-		return new CollisionRect(x, y, getWidth(), getHeight());
+	public CollisionRect getHitbox() {
+		return new CollisionRect(this);
+	}
+	
+	public boolean collidesWith(Entity entity) {
+		if (getHitbox().collidesWith(entity.getHitbox())) return true;
+		return false;
 	}
 
 }

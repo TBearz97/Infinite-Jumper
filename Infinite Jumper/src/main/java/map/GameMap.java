@@ -1,30 +1,27 @@
 package map;
 
 import java.util.ArrayList;
+import java.util.List;
 
 import com.badlogic.gdx.ApplicationListener;
 import com.badlogic.gdx.Input.Keys;
-import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-
 import entities.Bug;
 import entities.Entity;
 import entities.GoldCoin;
 import entities.MovableEntity;
 import entities.Character;
 import gui.GUI;
-import utility.Collision;
 
 
 public abstract class GameMap implements ApplicationListener {
 
 	private float gravity = -9.8f;
-	protected ArrayList<Entity>entities;
+	protected List<Entity>entities;
 	private int playerSpeed = 100;
 	private int playerJumpVelocity = 380;
 	private int bugSpeed = 40;
-	protected Collision collision;
 
 	public static boolean dead = false;
 
@@ -52,9 +49,8 @@ public abstract class GameMap implements ApplicationListener {
 				((MovableEntity) entity).update(delta, gravity);
 		}
 	}
-	public abstract Collision getCollision();
 	
-	public ArrayList<Entity> getEntities() {
+	public List<Entity> getEntities() {
 		return entities;
 	}
 }

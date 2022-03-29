@@ -51,7 +51,7 @@ public class Character extends MovableEntity {
 	}
 
 	private boolean allowPassThrough(float newY) {
-		if ((newY > pos.y) || (passThrough && map.getCollision().collisionCheck(this, pos.x, newY)))
+		if ((newY > pos.y) || (passThrough && collisionCheck(pos.x, newY)))
 			return true;
 		return false;
 	}
