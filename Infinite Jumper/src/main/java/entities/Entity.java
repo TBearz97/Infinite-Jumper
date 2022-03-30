@@ -36,9 +36,17 @@ public abstract class Entity {
 		this.height = type.getHeight();
 		this.weight = type.getWeight();
 	}
+	
+	public Entity(float x, float y, int width, int height) {
+		this.pos= new Vector2(x,y);
+		this.width = width;
+		this.height = height;
+	}
 
 	public void render(SpriteBatch batch) {
-		batch.draw(sprite, posX(), posY(), getWidth(), getHeight());
+		float widthOffset = (sprite.getWidth() - getWidth()) / 2;
+		float heightOffset = (sprite.getHeight() - getHeight()) / 2;
+		batch.draw(sprite, posX()-widthOffset, posY()-heightOffset, sprite.getWidth(), sprite.getHeight());
 	}
 
 	public void setSprite(Sprite sprite) {
@@ -88,14 +96,18 @@ public abstract class Entity {
 	public boolean isCollidable() {
 		return collidable;
 	}
-
+	
 	public CollisionRect getHitbox() {
 		return new CollisionRect(this);
 	}
 	
-	public boolean collidesWith(Entity entity) {
-		if (getHitbox().collidesWith(entity.getHitbox())) return true;
+	public boolean collidesWith(CollisionRect hitbox) {
+		if (getHitbox().collidesWith(hitbox)) return true;
 		return false;
+	}
+	
+	public boolean collidesWith(Entity entity) {
+		return collidesWith(entity.getHitbox());
 	}
 
 }

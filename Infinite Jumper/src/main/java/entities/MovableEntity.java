@@ -3,6 +3,7 @@ package entities;
 
 import com.badlogic.gdx.Gdx;
 import map.GameMap;
+import utility.CollisionRect;
 
 public abstract class MovableEntity extends Entity {
 	protected float velocityY = 0;
@@ -41,7 +42,7 @@ public abstract class MovableEntity extends Entity {
 	 * @return
 	 */
 	protected boolean moveX(float amount) {
-		float newX=pos.x+amount;
+		float newX=posX()+amount;
 		if(!collisionCheck(newX, posY())) {
 			this.pos.x=newX;
 			return true;
@@ -57,7 +58,7 @@ public abstract class MovableEntity extends Entity {
 	 * @return
 	 */
 	protected boolean moveY(float amount) {
-		float newY = pos.y + amount;
+		float newY = posY() + amount;
 		if(collisionCheck(posX(), newY)) {
 			if(velocityY < 0) {
 				pos.y = (float) Math.floor(pos.y);
@@ -90,9 +91,9 @@ public abstract class MovableEntity extends Entity {
 	 * True if does collide, false otherwise
 	 */
 	protected boolean collisionCheck(float posX, float posY) {
-		Entity main = new Entity(posX, posY, type, null) {};
+		CollisionRect futureHitbox = new CollisionRect(posX, posY, getWidth(), getHeight());
 		for (Entity ent : map.getEntities()) {
-			if (ent != this && ent.isCollidable() && main.collidesWith(ent)) 
+			if (ent != this && ent.isCollidable() && ent.collidesWith(futureHitbox)) 
 				return true;
 		}
 		return false;
