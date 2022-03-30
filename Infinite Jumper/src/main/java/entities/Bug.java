@@ -19,7 +19,7 @@ public class Bug extends MovableEntity{
 	public void render(SpriteBatch batch) {
 		timeStep();
 		super.render(batch);
-	}
+	}		
 
 	private void timeStep() {
 		// Move left until colliding with something, then move right until collision (infinite loop)

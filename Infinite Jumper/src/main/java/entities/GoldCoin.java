@@ -8,11 +8,12 @@ import utility.AnimationHandler;
     Gold Coin
  */
 
-public class GoldCoin extends Entity{
+public class GoldCoin extends Entity {
 	private AnimationHandler animationHandler;
 
     public GoldCoin(float x, float y, GameMap map) {
         super(x, y, EntityType.Coin, map);
+        collidable = false;
 		animationHandler = new AnimationHandler(this, 0.1f);
     }
     
@@ -21,6 +22,5 @@ public class GoldCoin extends Entity{
     	animationHandler.updateAnimation();
     	super.render(batch);
 	}
-    
     
 }

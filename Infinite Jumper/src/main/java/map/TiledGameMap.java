@@ -29,13 +29,8 @@ public class TiledGameMap extends GameMap {
 	//sets the view point to the camera
 	@Override
 	public void render(OrthographicCamera camera, SpriteBatch batch) {
-		List<Entity> removing = new ArrayList<>();
-		
-		
 		spawnPlatform(camera);
 		
-		
-
 		batch.setProjectionMatrix(camera.combined);
 
 		batch.begin();
@@ -44,19 +39,16 @@ public class TiledGameMap extends GameMap {
 		for (Entity entity : entities) {
 			if (entity instanceof Platform)  {
 				if (entity.posY() < minSpawn)
-					removing.add(entity);
+					removeEntity(entity);
 			}
 			if (entity instanceof Character) {
 				if (entity.posY() < camera.position.y - 270) {
-					removing.add(entity);
+					removeEntity(entity);
 					dead = true;
 					// Here we need some code to prompt a restart
 				}
 			}
 		}
-
-		entities.removeAll(removing);
-
 
 		super.render(camera, batch);
 		batch.end();

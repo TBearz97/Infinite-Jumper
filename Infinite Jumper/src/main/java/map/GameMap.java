@@ -1,8 +1,6 @@
 package map;
 
-import java.util.ArrayList;
-import java.util.List;
-
+import java.util.HashSet;
 import com.badlogic.gdx.ApplicationListener;
 import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.graphics.OrthographicCamera;
@@ -18,15 +16,16 @@ import gui.GUI;
 public abstract class GameMap implements ApplicationListener {
 
 	private float gravity = -9.8f;
-	protected List<Entity>entities;
+	protected HashSet<Entity>entities;
 	private int playerSpeed = 100;
 	private int playerJumpVelocity = 380;
 	private int bugSpeed = 40;
+	private HashSet<Entity> removing = new HashSet<>();
 
 	public static boolean dead = false;
 
 	public GameMap() {
-		entities = new ArrayList<>();
+		entities = new HashSet<>();
 		entities.add(new Bug(300,272, this, bugSpeed));
 		entities.add(new Character(250, 100, this, playerJumpVelocity, playerSpeed, Keys.UP, Keys.LEFT, Keys.RIGHT));
 		entities.add(new GoldCoin(300,350,this));
@@ -39,6 +38,8 @@ public abstract class GameMap implements ApplicationListener {
 	}
 
 	public void render (OrthographicCamera camera, SpriteBatch batch) {
+		entities.removeAll(removing);
+		removing.clear();
 		for(Entity entity:entities)
 			entity.render(batch);
 	}
@@ -50,7 +51,11 @@ public abstract class GameMap implements ApplicationListener {
 		}
 	}
 	
-	public List<Entity> getEntities() {
+	public void removeEntity(Entity e) {
+		removing.add(e);
+	}
+	
+	public HashSet<Entity> getEntities() {
 		return entities;
 	}
 }

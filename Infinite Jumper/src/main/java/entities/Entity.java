@@ -49,6 +49,8 @@ public abstract class Entity {
 		batch.draw(sprite, posX()-widthOffset, posY()-heightOffset, sprite.getWidth(), sprite.getHeight());
 	}
 
+		
+
 	public void setSprite(Sprite sprite) {
 		this.sprite = sprite;
 	}

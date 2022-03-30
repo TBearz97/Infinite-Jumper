@@ -1,14 +1,17 @@
 package entities;
 
+import java.util.HashSet;
 
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import map.GameMap;
 import utility.AnimationHandler;
+import utility.CollisionRect;
 
 public class Character extends MovableEntity {
 	private AnimationHandler animationHandler;
-	private boolean passThrough = false;
 	private PlayerController controller;
+	private boolean passThrough = false;
+	private HashSet<GoldCoin> collectedCoins = new HashSet<>();
 
 
 	public Character(float x, float y, GameMap map, float jumpVelocity, int SPEED, int JUMP, int LEFT, int RIGHT) {
@@ -29,31 +32,56 @@ public class Character extends MovableEntity {
 	@Override
 	protected boolean moveY(float amount) {
 		float newY = pos.y + amount;
-		if (allowPassThrough(newY)) {
+		updateCollidingEntities(posX(), newY);
+		if (passThrough) {
 			pos.y = newY;
 			grounded = false;
-			passThrough = true;
 			return true;
 		}
 		else {
-			passThrough = false;
 			return super.moveY(amount);
 		}
 	}
 
 	@Override
 	protected boolean moveX(float amount) {
+		float newX = pos.x + amount;
+		updateCollidingEntities(newX, posY());
 		if (passThrough) {
 			pos.x = pos.x + amount;
 			return true;
 		}
-		return super.moveX(amount);
+		else
+			return super.moveX(amount);
 	}
 
-	private boolean allowPassThrough(float newY) {
-		if ((newY > pos.y) || (passThrough && collisionCheck(pos.x, newY)))
-			return true;
-		return false;
+	private void updateCollidingEntities(float newX, float newY) {
+		CollisionRect futureHitbox = new CollisionRect(newX, newY, getWidth(), getHeight());
+		for (Entity e : map.getEntities()) {
+			if (e != this && e.collidesWith(futureHitbox)) {
+				interactWithEntity(e);
+			}
+		}
+	}
+	
+	private void interactWithEntity(Entity e) {
+	if (e instanceof Platform) {
+		if (posY() >= e.posY() + e.getHeight()) 
+			passThrough = false;
+		else
+			passThrough = true;
+		}
+	
+	if (e instanceof GoldCoin) { //placeholder
+		collectedCoins.add((GoldCoin) e);
+		System.out.println("Player has " + collectedCoins.size() + " coins");
+		map.removeEntity(e);
+		}
+	
+	if (e instanceof Bug) { //placeholder
+		map.removeEntity(this); 
+		map.dead = true;
+		}
 	}
 	
 
