@@ -79,7 +79,7 @@ public class PlatformerGame implements Screen{
 
 		//renders the map
 		cam.update();
-		cam.position.y = cam.position.y + 0.2f;
+		cam.position.y = cam.position.y + 0.4f;
 
 		gameMap.update(Gdx.graphics.getDeltaTime());
 		gameMap.render(cam,batch);

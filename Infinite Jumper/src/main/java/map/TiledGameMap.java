@@ -17,10 +17,12 @@ public class TiledGameMap extends GameMap {
 	float minSpawn;
 	private float spawnPoint = 150;
 	Random rand = new Random();
+	Platform best;
+	List<Platform> temp;
+	boolean bestUsed = false;
 
 	public TiledGameMap () {
 		entities.add(new Platform(0, 80, this, 32));
-		
 	}
 
 
@@ -28,16 +30,11 @@ public class TiledGameMap extends GameMap {
 	@Override
 	public void render(OrthographicCamera camera, SpriteBatch batch) {
 		List<Entity> removing = new ArrayList<>();
-
-		maxSpawn = camera.position.y + 250;
-		minSpawn = camera.position.y - 270;
-
-		if (maxSpawn > spawnPoint) {
-			for (int i = 0; i < rand.nextInt(3) + 1; i++) {
-				entities.add(new Platform(rand.nextInt(448), spawnPoint, this));
-			}
-			spawnPoint += 50;
-		}
+		
+		
+		spawnPlatform(camera);
+		
+		
 
 		batch.setProjectionMatrix(camera.combined);
 
@@ -63,6 +60,49 @@ public class TiledGameMap extends GameMap {
 
 		super.render(camera, batch);
 		batch.end();
+	}
+
+
+	private void spawnPlatform(OrthographicCamera camera) {
+		maxSpawn = camera.position.y + 250;
+		minSpawn = camera.position.y - 270;
+
+		if (maxSpawn > spawnPoint) {
+			Platform x;
+			temp = new ArrayList<Platform>();
+			int posX;
+			for (int i = 0; i < rand.nextInt(5) + 1; i++) {
+				if (!bestUsed && best != null) {
+					posX = rand.nextInt(250) + (int)best.posX() - 125;
+					if (posX < 0 ) {
+						posX = rand.nextInt(200);
+					} else if (posX > 448){
+						posX = rand.nextInt(200) + 248;  
+					}
+					System.out.println("Best: " + best.posX() + " New: " + posX);
+					x = new Platform(posX, spawnPoint, this);
+					bestUsed = true;
+					best = x;
+				} else {
+					x = new Platform(rand.nextInt(448), spawnPoint, this);
+					if (best == null) {
+						best = x;
+					}
+				}
+				for (Platform plat : temp) {
+					if (plat.collidesWith(x)) {
+						if (plat.posX() + plat.getWidth() > 448) {
+							x = new Platform(plat.posX() - plat.getWidth(), spawnPoint, this);
+						}
+						x = new Platform(plat.posX() + plat.getWidth(), spawnPoint, this);
+					}
+				}
+				entities.add(x);
+				temp.add(x);
+			}
+			bestUsed = false;
+			spawnPoint += 75;
+		}
 	}
 
 
