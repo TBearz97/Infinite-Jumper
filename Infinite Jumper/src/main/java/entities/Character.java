@@ -30,7 +30,7 @@ public class Character extends MovableEntity {
 	}
 
 	@Override
-	protected boolean moveY(float amount) {
+	public boolean moveY(float amount) {
 		float newY = pos.y + amount;
 		updateCollidingEntities(posX(), newY);
 		if (passThrough) {
@@ -44,7 +44,7 @@ public class Character extends MovableEntity {
 	}
 
 	@Override
-	protected boolean moveX(float amount) {
+	public boolean moveX(float amount) {
 		float newX = pos.x + amount;
 		updateCollidingEntities(newX, posY());
 		if (passThrough) {
@@ -66,21 +66,21 @@ public class Character extends MovableEntity {
 	
 	private void interactWithEntity(Entity e) {
 	if (e instanceof Platform) {
-		if (posY() >= e.posY() + e.getHeight()) 
+		if (getState() != STATE.ASCEND && posY() >= e.posY() + e.getHeight()) 
 			passThrough = false;
 		else
 			passThrough = true;
 		}
 	
-	if (e instanceof GoldCoin) { //placeholder
+	else if (e instanceof GoldCoin) { //placeholder
 		collectedCoins.add((GoldCoin) e);
 		System.out.println("Player has " + collectedCoins.size() + " coins");
 		map.removeEntity(e);
 		}
 	
-	if (e instanceof Bug) { //placeholder
+	else if (e instanceof Bug) { //placeholder
 		map.removeEntity(this); 
-		map.dead = true;
+		map.restart();
 		}
 	}
 	

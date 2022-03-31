@@ -41,7 +41,7 @@ public abstract class MovableEntity extends Entity {
 	 * @param amount
 	 * @return
 	 */
-	protected boolean moveX(float amount) {
+	public boolean moveX(float amount) {
 		float newX=posX()+amount;
 		if(!collisionCheck(newX, posY())) {
 			this.pos.x=newX;
@@ -57,7 +57,7 @@ public abstract class MovableEntity extends Entity {
 	 * @param amount
 	 * @return
 	 */
-	protected boolean moveY(float amount) {
+	public boolean moveY(float amount) {
 		float newY = posY() + amount;
 		if(collisionCheck(posX(), newY)) {
 			if(velocityY < 0) {

@@ -44,7 +44,7 @@ public class TiledGameMap extends GameMap {
 			if (entity instanceof Character) {
 				if (entity.posY() < camera.position.y - 270) {
 					removeEntity(entity);
-					dead = true;
+					restart = true;
 					// Here we need some code to prompt a restart
 				}
 			}

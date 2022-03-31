@@ -22,7 +22,7 @@ public abstract class GameMap implements ApplicationListener {
 	private int bugSpeed = 40;
 	private HashSet<Entity> removing = new HashSet<>();
 
-	public static boolean dead = false;
+	public static boolean restart = false;
 
 	public GameMap() {
 		entities = new HashSet<>();
@@ -53,6 +53,10 @@ public abstract class GameMap implements ApplicationListener {
 	
 	public void removeEntity(Entity e) {
 		removing.add(e);
+	}
+	
+	public void restart() {
+		restart = true; // PlatformerGame restarts the game if this variable is set to true
 	}
 	
 	public HashSet<Entity> getEntities() {

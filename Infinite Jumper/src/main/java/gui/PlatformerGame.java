@@ -103,9 +103,9 @@ public class PlatformerGame implements Screen{
 		batch.end();
 		
 		addScore(1);
-		if(GameMap.dead) {
+		if(GameMap.restart) {
 			restart();
-			GameMap.dead = false;
+			GameMap.restart = false;
 		}
 		
 		}

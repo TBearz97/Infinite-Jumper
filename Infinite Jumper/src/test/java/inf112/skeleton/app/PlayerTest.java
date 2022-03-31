@@ -4,9 +4,7 @@ package inf112.skeleton.app;
 import org.junit.jupiter.api.*;
 
 
-
 public class PlayerTest {
-
 
     @BeforeAll
     static void setUp(){
@@ -19,13 +17,11 @@ public class PlayerTest {
     void resetPosition(){
         //TODO
 
-
     }
 
     @Test
     void testMoveLeft(){
         //TODO
-
 
     }
     @Test
