@@ -32,4 +32,5 @@ public class Platform extends Entity {
 		Texture plat = tileBuilder.makeTextureFromTiles(left, middle, right, numTiles);
 		setSprite(new Sprite(plat));
 	}
+
 }

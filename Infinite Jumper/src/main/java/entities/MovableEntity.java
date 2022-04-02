@@ -18,7 +18,8 @@ public abstract class MovableEntity extends Entity {
 		this.SPEED = SPEED;
 		this.jumpVelocity = jumpVelocity;
 	}
-
+	
+	public abstract void interact(Entity e);
 
 	/**
 	 * Updates the velocity of the entity in the Y direction over time interval deltaTime and given a gravity value.
@@ -41,8 +42,9 @@ public abstract class MovableEntity extends Entity {
 	 * @param amount
 	 * @return
 	 */
-	public boolean moveX(float amount) {
-		float newX=posX()+amount;
+	protected boolean moveX(float amount) {
+		float newX=pos.x + amount;
+		interactAtNewPos(newX, posY());
 		if(!collisionCheck(newX, posY())) {
 			this.pos.x=newX;
 			return true;
@@ -57,8 +59,9 @@ public abstract class MovableEntity extends Entity {
 	 * @param amount
 	 * @return
 	 */
-	public boolean moveY(float amount) {
-		float newY = posY() + amount;
+	protected boolean moveY(float amount) {
+		float newY = pos.y + amount;
+		interactAtNewPos(posX(), newY);
 		if(collisionCheck(posX(), newY)) {
 			if(velocityY < 0) {
 				pos.y = (float) Math.floor(pos.y);
@@ -97,5 +100,13 @@ public abstract class MovableEntity extends Entity {
 				return true;
 		}
 		return false;
+	}
+	
+	protected void interactAtNewPos(float posX, float posY) {
+		CollisionRect futureHitbox = new CollisionRect(posX, posY, getWidth(), getHeight());
+		for (Entity ent : map.getEntities()) {
+			if (ent != this && ent.collidesWith(futureHitbox)) 
+				interact(ent);
+		}
 	}
 }

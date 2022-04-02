@@ -20,8 +20,15 @@ public class Bug extends MovableEntity{
 		timeStep();
 		super.render(batch);
 	}		
+	
+	public void interact(Entity e) {
+		if (e instanceof Character) {
+			map.restart();
+		}
+	}
 
 	private void timeStep() {
+
 		// Move left until colliding with something, then move right until collision (infinite loop)
 		if (movingRight() == true)  {
 			float amount = Gdx.graphics.getDeltaTime() * getSpeed();
@@ -35,6 +42,8 @@ public class Bug extends MovableEntity{
 		           moveRight = true;
 		     }
 		}
+
+		
 	}
 
 }

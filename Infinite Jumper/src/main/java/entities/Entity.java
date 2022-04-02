@@ -48,7 +48,6 @@ public abstract class Entity {
 		float heightOffset = (sprite.getHeight() - getHeight()) / 2;
 		batch.draw(sprite, posX()-widthOffset, posY()-heightOffset, sprite.getWidth(), sprite.getHeight());
 	}
-
 		
 
 	public void setSprite(Sprite sprite) {

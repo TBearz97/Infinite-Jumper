@@ -21,6 +21,6 @@ public class GoldCoin extends Entity {
 	public void render(SpriteBatch batch) {
     	animationHandler.updateAnimation();
     	super.render(batch);
-	}
+    }
     
 }

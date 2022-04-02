@@ -1,11 +1,9 @@
 package entities;
 
 import java.util.HashSet;
-
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import map.GameMap;
 import utility.AnimationHandler;
-import utility.CollisionRect;
 
 public class Character extends MovableEntity {
 	private AnimationHandler animationHandler;
@@ -21,6 +19,7 @@ public class Character extends MovableEntity {
 		animationHandler = new AnimationHandler(this, 0.15f);
 	}
 
+	
 	@Override
 	public void render(SpriteBatch batch) {
 		updateState();
@@ -28,60 +27,52 @@ public class Character extends MovableEntity {
 		animationHandler.updateAnimation();
 		super.render(batch);
 	}
+	
+	
+	public void interact(Entity e) {
+		if (e instanceof Platform) {
+			if (getState() != STATE.ASCEND && posY() >= e.posY() + e.getHeight()) 
+				passThrough = false;
+			else
+				passThrough = true;
+			}
+		
+		else if (e instanceof GoldCoin) { //placeholder
+			collectedCoins.add((GoldCoin) e);
+			System.out.println("Player has " + collectedCoins.size() + " coins");
+			map.removeEntity(e);
+			}
+		
+		else if (e instanceof Bug) { //placeholder
+			map.restart();
+			}
+	}
 
+	
 	@Override
-	public boolean moveY(float amount) {
+	protected boolean moveY(float amount) {
 		float newY = pos.y + amount;
-		updateCollidingEntities(posX(), newY);
+		interactAtNewPos(posX(), newY);
 		if (passThrough) {
 			pos.y = newY;
 			grounded = false;
 			return true;
 		}
-		else {
+		else 
 			return super.moveY(amount);
-		}
 	}
 
+	
 	@Override
-	public boolean moveX(float amount) {
+	protected boolean moveX(float amount) {
 		float newX = pos.x + amount;
-		updateCollidingEntities(newX, posY());
 		if (passThrough) {
-			pos.x = pos.x + amount;
+			pos.x = newX;
 			return true;
 		}
-		else
+		else 
 			return super.moveX(amount);
-	}
-
-	private void updateCollidingEntities(float newX, float newY) {
-		CollisionRect futureHitbox = new CollisionRect(newX, newY, getWidth(), getHeight());
-		for (Entity e : map.getEntities()) {
-			if (e != this && e.collidesWith(futureHitbox)) {
-				interactWithEntity(e);
-			}
-		}
-	}
-	
-	private void interactWithEntity(Entity e) {
-	if (e instanceof Platform) {
-		if (getState() != STATE.ASCEND && posY() >= e.posY() + e.getHeight()) 
-			passThrough = false;
-		else
-			passThrough = true;
-		}
-	
-	else if (e instanceof GoldCoin) { //placeholder
-		collectedCoins.add((GoldCoin) e);
-		System.out.println("Player has " + collectedCoins.size() + " coins");
-		map.removeEntity(e);
-		}
-	
-	else if (e instanceof Bug) { //placeholder
-		map.removeEntity(this); 
-		map.restart();
-		}
+		
 	}
 	
 
