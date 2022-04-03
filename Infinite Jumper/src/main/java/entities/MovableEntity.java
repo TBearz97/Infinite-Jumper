@@ -19,7 +19,11 @@ public abstract class MovableEntity extends Entity {
 		this.jumpVelocity = jumpVelocity;
 	}
 	
-	public abstract void interact(Entity e);
+	/**
+	 * Dictates how this MovableEntity should behave when its position overlaps another entity
+	 * @param e
+	 */
+	protected abstract void interact(Entity e);
 
 	/**
 	 * Updates the velocity of the entity in the Y direction over time interval deltaTime and given a gravity value.
@@ -43,10 +47,9 @@ public abstract class MovableEntity extends Entity {
 	 * @return
 	 */
 	protected boolean moveX(float amount) {
-		float newX=pos.x + amount;
-		interactAtNewPos(newX, posY());
-		if(!collisionCheck(newX, posY())) {
-			this.pos.x=newX;
+		float newX = pos.x + amount;
+		if(!collisionAtNewPos(newX, posY())) {
+			pos.x = newX;
 			return true;
 		}
 		return false;
@@ -61,8 +64,7 @@ public abstract class MovableEntity extends Entity {
 	 */
 	protected boolean moveY(float amount) {
 		float newY = pos.y + amount;
-		interactAtNewPos(posX(), newY);
-		if(collisionCheck(posX(), newY)) {
+		if(collisionAtNewPos(posX(), newY)) {
 			if(velocityY < 0) {
 				pos.y = (float) Math.floor(pos.y);
 				grounded = true;
@@ -90,23 +92,20 @@ public abstract class MovableEntity extends Entity {
 	}
 	
 	/**
-	 * Loops across all entities on map and sees if this entity's new position would collide with anything
-	 * True if does collide, false otherwise
+	 * Loops across all entities on map and sees if this entity's new position would collide with anything.
+	 * If it does collide, the method "interacts" with the entity at the new position, and returns true if said entity was collidable
 	 */
-	protected boolean collisionCheck(float posX, float posY) {
+	protected boolean collisionAtNewPos(float posX, float posY) {
 		CollisionRect futureHitbox = new CollisionRect(posX, posY, getWidth(), getHeight());
+		boolean collides = false;
 		for (Entity ent : map.getEntities()) {
-			if (ent != this && ent.isCollidable() && ent.collidesWith(futureHitbox)) 
-				return true;
-		}
-		return false;
-	}
-	
-	protected void interactAtNewPos(float posX, float posY) {
-		CollisionRect futureHitbox = new CollisionRect(posX, posY, getWidth(), getHeight());
-		for (Entity ent : map.getEntities()) {
-			if (ent != this && ent.collidesWith(futureHitbox)) 
+			if (ent != this && ent.collidesWith(futureHitbox)) {
 				interact(ent);
+				if (ent.isCollidable()) 
+					collides = true;
+			}
 		}
+		return collides;
 	}
+
 }

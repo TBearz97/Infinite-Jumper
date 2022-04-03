@@ -21,7 +21,7 @@ public class Bug extends MovableEntity{
 		super.render(batch);
 	}		
 	
-	public void interact(Entity e) {
+	protected void interact(Entity e) {
 		if (e instanceof Character) {
 			map.restart();
 		}

@@ -29,7 +29,7 @@ public class Character extends MovableEntity {
 	}
 	
 	
-	public void interact(Entity e) {
+	protected void interact(Entity e) {
 		if (e instanceof Platform) {
 			if (getState() != STATE.ASCEND && posY() >= e.posY() + e.getHeight()) 
 				passThrough = false;
@@ -52,7 +52,7 @@ public class Character extends MovableEntity {
 	@Override
 	protected boolean moveY(float amount) {
 		float newY = pos.y + amount;
-		interactAtNewPos(posX(), newY);
+		collisionAtNewPos(posX(), newY);
 		if (passThrough) {
 			pos.y = newY;
 			grounded = false;

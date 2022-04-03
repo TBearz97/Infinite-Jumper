@@ -108,6 +108,7 @@ public abstract class Entity {
 	}
 	
 	public boolean collidesWith(Entity entity) {
+		if (entity == this) return false;
 		return collidesWith(entity.getHitbox());
 	}
 
