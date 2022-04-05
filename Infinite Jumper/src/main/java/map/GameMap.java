@@ -39,7 +39,7 @@ public abstract class GameMap implements ApplicationListener {
 
 	public void render (OrthographicCamera camera, SpriteBatch batch) {
 		entities.removeAll(removing);
-		removing.clear();
+		removing = new HashSet<>();
 		for(Entity entity:entities)
 			entity.render(batch);
 	}

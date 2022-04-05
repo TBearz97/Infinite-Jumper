@@ -101,8 +101,13 @@ public class PlatformerGame implements Screen{
 
 		
 		batch.end();
+		timeState+=Gdx.graphics.getDeltaTime();
+		if(timeState>=1f){
+		// 1 second just passed
+		   timeState=0f; // reset our timer
+		    addScore(1); // call the function that you want
+		}
 		
-		addScore(1);
 		if(GameMap.restart) {
 			restart();
 			GameMap.restart = false;

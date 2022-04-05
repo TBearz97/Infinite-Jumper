@@ -39,8 +39,6 @@ public class Character extends MovableEntity {
 			}
 		
 		else if (e instanceof GoldCoin) { //placeholder
-			collectedCoins.add((GoldCoin) e);
-			System.out.println("Player has " + collectedCoins.size() + " coins");
 			map.removeEntity(e);
 			gui.PlatformerGame.addScore(500);
 			}
