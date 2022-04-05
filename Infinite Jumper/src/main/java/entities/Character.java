@@ -4,6 +4,7 @@ import java.util.HashSet;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import map.GameMap;
 import utility.AnimationHandler;
+import gui.PlatformerGame;
 
 public class Character extends MovableEntity {
 	private AnimationHandler animationHandler;
@@ -41,6 +42,7 @@ public class Character extends MovableEntity {
 			collectedCoins.add((GoldCoin) e);
 			System.out.println("Player has " + collectedCoins.size() + " coins");
 			map.removeEntity(e);
+			gui.PlatformerGame.addScore(500);
 			}
 		
 		else if (e instanceof Bug) { //placeholder

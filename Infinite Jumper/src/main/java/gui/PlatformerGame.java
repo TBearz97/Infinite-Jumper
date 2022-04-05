@@ -52,8 +52,8 @@ public class PlatformerGame implements Screen{
 
 	}
 
-	public void addScore(int score) {
-		this.score+=score;
+	public static void addScore(int scor) {
+		score+=scor;
 	}
 
 	@Override
