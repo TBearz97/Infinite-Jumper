@@ -1,6 +1,8 @@
 package entities;
 
 import java.util.HashSet;
+
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import map.GameMap;
 import utility.AnimationHandler;
@@ -11,7 +13,7 @@ public class Character extends MovableEntity {
 	private PlayerController controller;
 	private boolean passThrough = false;
 	private HashSet<GoldCoin> collectedCoins = new HashSet<>();
-
+	float timeState=0f;
 
 	public Character(float x, float y, GameMap map, float jumpVelocity, int SPEED, int JUMP, int LEFT, int RIGHT) {
 		super(x, y, EntityType.Character, map, jumpVelocity, SPEED);
@@ -26,6 +28,7 @@ public class Character extends MovableEntity {
 		updateState();
 		controller.receiveControllerInput();
 		animationHandler.updateAnimation();
+		timeState+=Gdx.graphics.getDeltaTime();
 		super.render(batch);
 	}
 	
@@ -40,7 +43,12 @@ public class Character extends MovableEntity {
 		
 		else if (e instanceof GoldCoin) { //placeholder
 			map.removeEntity(e);
-			gui.PlatformerGame.addScore(500);
+			if(timeState>=1f){
+				gui.PlatformerGame.addScore(500);
+			   timeState=0f; 
+			   
+			}
+			
 			}
 		
 		else if (e instanceof Bug) { //placeholder
