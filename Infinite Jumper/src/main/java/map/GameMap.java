@@ -7,10 +7,10 @@ import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import entities.Bug;
 import entities.Entity;
-import entities.GoldCoin;
 import entities.MovableEntity;
 import entities.Character;
 import gui.GUI;
+import powerups.GoldCoin;
 
 
 public abstract class GameMap implements ApplicationListener {

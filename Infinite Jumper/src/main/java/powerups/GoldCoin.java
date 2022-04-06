@@ -1,6 +1,10 @@
-package entities;
+package powerups;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+
+import entities.Entity;
+import entities.EntityType;
 import map.GameMap;
 import utility.AnimationHandler;
 
@@ -8,8 +12,9 @@ import utility.AnimationHandler;
     Gold Coin
  */
 
-public class GoldCoin extends Entity {
+public class GoldCoin extends Entity implements PowerUp{
 	private AnimationHandler animationHandler;
+	float timeState=0f;
 
     public GoldCoin(float x, float y, GameMap map) {
         super(x, y, EntityType.Coin, map);
@@ -21,6 +26,17 @@ public class GoldCoin extends Entity {
 	public void render(SpriteBatch batch) {
     	animationHandler.updateAnimation();
     	super.render(batch);
+    	timeState+=Gdx.graphics.getDeltaTime();
     }
+
+	@Override
+	public void Activate() {
+		map.removeEntity(this);
+		if(timeState>=1f){
+			gui.PlatformerGame.addScore(500);
+		   timeState=0f; 
+		}
+		
+	}
     
 }

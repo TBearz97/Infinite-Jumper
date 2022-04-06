@@ -10,7 +10,7 @@ import com.badlogic.gdx.graphics.g2d.Sprite;
 
 import entities.Entity;
 import entities.Entity.STATE;
-import entities.GoldCoin;
+import powerups.GoldCoin;
 import entities.MovableEntity;
 import entities.Character;
 

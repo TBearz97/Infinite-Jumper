@@ -5,6 +5,8 @@ import java.util.HashSet;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import map.GameMap;
+import powerups.GoldCoin;
+import powerups.PowerUp;
 import utility.AnimationHandler;
 import gui.PlatformerGame;
 
@@ -41,14 +43,8 @@ public class Character extends MovableEntity {
 				passThrough = true;
 			}
 		
-		else if (e instanceof GoldCoin) { //placeholder
-			map.removeEntity(e);
-			if(timeState>=1f){
-				gui.PlatformerGame.addScore(500);
-			   timeState=0f; 
-			   
-			}
-			
+		else if (e instanceof PowerUp) { //placeholder
+				((PowerUp) e).Activate();
 			}
 		
 		else if (e instanceof Bug) { //placeholder
