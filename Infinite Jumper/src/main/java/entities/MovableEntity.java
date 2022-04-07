@@ -7,7 +7,7 @@ import utility.CollisionRect;
 
 public abstract class MovableEntity extends Entity {
 	protected float velocityY = 0;
-	private final int SPEED;
+	private int SPEED;
 	private float jumpVelocity;
 	protected boolean moveRight = true;
 	private float physicsTimeStep = 1.0f / 60;
@@ -89,6 +89,10 @@ public abstract class MovableEntity extends Entity {
 	
 	public int getSpeed() {
 		return SPEED;
+	}
+	
+	public void setSpeed(int speed) {
+		this.SPEED = speed;
 	}
 	
 	/**

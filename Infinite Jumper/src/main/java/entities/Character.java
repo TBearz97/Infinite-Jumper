@@ -3,6 +3,9 @@ package entities;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+
+import enemy.Bug;
+import enemy.Enemy;
 import map.GameMap;
 import powerups.PowerUp;
 import utility.AnimationHandler;
@@ -45,8 +48,8 @@ public class Character extends MovableEntity {
 				((PowerUp) e).Activate(this);
 			}
 		
-		else if (e instanceof Bug) { //placeholder
-			map.restart();
+		else if (e instanceof Enemy) { //placeholder
+			((Enemy) e).Attack();
 			}
 		else if (e instanceof Character) {
 		}

@@ -37,5 +37,24 @@ public class GoldCoin extends Entity implements PowerUp{
 		   timeState=0f; 
 		}
 	}
+
+	@Override
+	public void setSpawnRate(int rate) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public int getSpawnRate() {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	@Override
+	public Entity create(float x, float y) {
+		return new GoldCoin(x, y, map);
+	}
+
+	
     
 }

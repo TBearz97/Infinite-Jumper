@@ -1,16 +1,24 @@
-package entities;
+package enemy;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
+import entities.Character;
+import entities.Entity;
+import entities.EntityType;
+import entities.MovableEntity;
+import entities.Entity.STATE;
 import map.GameMap;
 
-public class Bug extends MovableEntity{
+public class Bug extends MovableEntity implements Enemy{
+	private int bugSpeed;
+	private int spawnRate = 30;
 
 	public Bug(float x, float y, GameMap map, int SPEED) {
 		super(x, y, EntityType.BUG, map, 0, SPEED);
+		bugSpeed = SPEED;
 		setSprite(new Sprite(new Texture("res/Bug/Bug.png")));
 		setState(STATE.RUN);
 	}
@@ -44,6 +52,26 @@ public class Bug extends MovableEntity{
 		}
 
 		
+	}
+
+	@Override
+	public void Attack() {
+		map.restart();
+	}
+
+	@Override
+	public void setSpawnRate(int rate) {
+		spawnRate = rate;
+	}
+
+	@Override
+	public int getSpawnRate() {
+		return spawnRate;
+	}
+
+	@Override
+	public Entity create(float x, float y) {
+		return new Bug(x, y, map, bugSpeed);
 	}
 
 }

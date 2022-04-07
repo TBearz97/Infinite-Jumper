@@ -5,13 +5,12 @@ import com.badlogic.gdx.ApplicationListener;
 import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import entities.Bug;
+
+import enemy.Bug;
 import entities.Entity;
 import entities.MovableEntity;
 import entities.Character;
 import gui.GUI;
-import powerups.GoldCoin;
-import powerups.MultiPlayerRespawn;
 
 
 public abstract class GameMap implements ApplicationListener {
@@ -29,11 +28,7 @@ public abstract class GameMap implements ApplicationListener {
 
 	public GameMap() {
 		entities = new HashSet<>();
-		entities.add(new Bug(300,272, this, bugSpeed));
 		entities.add(player1);
-		entities.add(new GoldCoin(300,350,this));
-		entities.add(new GoldCoin(700,450,this));
-		entities.add(new MultiPlayerRespawn(250, 700, this));
 
 
 		if (GUI.MultiPlayer){
