@@ -1,38 +1,14 @@
-# Team-5-2
+Infinite Jumper
+Infinite Jumper er et platformer spill hvor man skal hoppe oppover på plaformene som kommer for å få høyest mulig score. 
+Man får score basert på tid og kan få bonus poeng dersom man samler mynter. 
+Du må passe deg for varierte fiender som kommer på platformene.
+Du kan spille med en venn. 
+Det finnes også flere power ups du kan få tak i som vil hjelpe deg få en høyere score.
 
-Epic Game Dev
-
-Oppgave 1:
-https://git.app.uib.no/inf112/22v/lectures/-/blob/master/prosjekt/obligatoriskOppgave1.md
-
-Project Board:
-https://github.com/TBearz97/Team-5/projects/1
-
-
-
-•	Torbjørn og Ole har gått spillprogrammering på FHS, Torbjørn har gjort mer i ettertid også (Unity og Unreal)
-•	Jonas og Mikkel er OK i det meste. 
-
-Roller
-•	Torbjørn – Teamlead
-•	Jonas – Kundekontakt
-•	Mikkel – Testing
-•	Ole – Design 
-•	Andrej – Testing 
-
-
-Vi har møte hver tirsdag, hvor vi vil diskutere mulige oppgaver og fordeling, og vurdere hvorvidt vi eventuelt trenger et møte til i løpet av uka. 
-
-Kort beskrivelse av prosjektet:
--	Lage et platformspill som i første omgang fungerer med det helt fundamentale aspektene ved platform spill. 
-Brukerhistorier:
--	Spilleren må være tydelig definert
--	Fiender må være tydelig definert, og presenteres som fiendtlige 
--	Skille mellom plattform og bakgrunn
--	Tydelig UI
--	Animasjon som tydeliggjør bevegelse
-Første iterasjon:
--	Minimum to plattformer, movement på plass
-
-
-All grafikk er laget av oss.
+Hvordan sette opp spillet:
+Installere Eclipse på din PC.
+Laste ned release.zip til din PC.
+Pakke ut mappen i zip filen.
+Inne på Eclipse må du trykke Import Projects -> Maven -> Existing Maven Projects -> Root Directory : Browse -> Velg mappen du tok ut fra zip filen -> Finish
+Så må du navigere deg til å åpne Main.java via Eclipse
+Deretter tykker du run.
