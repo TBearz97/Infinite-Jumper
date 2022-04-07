@@ -24,30 +24,21 @@ public class TiledGameMap extends GameMap {
 	float maxSpawn;
 	float minSpawn;
 	private float spawnPoint = 150;
-	private int bugSpeed = 40;
 	Random rand = new Random();
 	Platform best;
 	List<Platform> temp;
 	boolean bestUsed = false;
-	private HashMap<Character, Boolean> playerStatus = new HashMap<Character, Boolean>();
-	private ArrayList<PowerUp> spawnables = new ArrayList<PowerUp>();
-	private ArrayList<Enemy> enemies = new ArrayList<Enemy>();
 	
 
 	public TiledGameMap () {
 		entities.add(new Platform(0, 80, this, 32));
-		playerStatus.put(player1, true);
-		if (GUI.MultiPlayer)
-			playerStatus.put(player2, true);
-		spawnables.add(new GoldCoin(0, 0, this));
-//		spawnables.add(new MultiplayerRespawn(0, 0, this));
-		enemies.add(new Bug(0, 0, this, bugSpeed));
 	}
 
 
 	//sets the view point to the camera
 	@Override
 	public void render(OrthographicCamera camera, SpriteBatch batch) {
+		System.out.println("Players Alive: " + playerAlive() + " Spawnables :" + spawnables.toString());
 		spawnPlatform(camera);
 		
 		batch.setProjectionMatrix(camera.combined);
@@ -65,20 +56,24 @@ public class TiledGameMap extends GameMap {
 					removeEntity(entity);
 			}
 		}
-		if (!playerAlive())
+		if (playerAlive() == 0)
 			this.restart();
+		if (playerAlive() == 1 && GUI.MultiPlayer && !spawnables.contains(multRes))
+			spawnables.add(multRes);
 		
 		super.render(camera, batch);
 		batch.end();
 	}
 
-	private boolean playerAlive() {
-		if (playerStatus.get(player1).equals(false) && !GUI.MultiPlayer)
-			return false;
-		if (playerStatus.get(player1).equals(false) && playerStatus.get(player2).equals(false))
-			return false;
-		else
-			return true;
+	private int playerAlive() {
+		int playerAlive = 0;
+		if (playerStatus.get(player1).equals(true)) {
+			playerAlive += 1;
+		}
+		if (GUI.MultiPlayer && playerStatus.get(player2).equals(true)) {
+			playerAlive += 1;
+		}
+		return playerAlive;
 	}
 
 	private void spawnPlatform(OrthographicCamera camera) {

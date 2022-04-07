@@ -26,7 +26,8 @@ public class AnimationHandler {
 		this.entity = entity;
 		this.timeInterval = timeInterval;
 		if (entity instanceof Character) setupCharacter();
-		else if (entity instanceof GoldCoin  || entity instanceof MultiplayerRespawn) setupGoldCoin();
+		else if (entity instanceof GoldCoin) setupGoldCoin();
+		else if (entity instanceof MultiplayerRespawn) setupRespawn();
 		else throw new IllegalArgumentException("AnimationHandler does not support this entity");
 		
 	}
@@ -99,6 +100,20 @@ public class AnimationHandler {
 		rotate.add(new Sprite(new Texture("Coin/Coin3.png")));
 		rotate.add(new Sprite(new Texture("Coin/Coin4.png")));
 		rotate.add(new Sprite(new Texture("Coin/Coin5.png")));
+		animationStates.put(STATE.STATIC, rotate);
+		entity.setSprite(rotate.peek());
+	}
+	
+
+
+
+	private void setupRespawn() {
+		Queue<Sprite> rotate = new LinkedList<>();
+		rotate.add(new Sprite(new Texture("MultiplayerRespawn/Green Plus1.png")));
+		rotate.add(new Sprite(new Texture("MultiplayerRespawn/Green Plus2.png")));
+		rotate.add(new Sprite(new Texture("MultiplayerRespawn/Green Plus3.png")));
+		rotate.add(new Sprite(new Texture("MultiplayerRespawn/Green Plus4.png")));
+		rotate.add(new Sprite(new Texture("MultiplayerRespawn/Green Plus5.png")));
 		animationStates.put(STATE.STATIC, rotate);
 		entity.setSprite(rotate.peek());
 	}

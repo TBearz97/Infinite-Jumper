@@ -1,5 +1,7 @@
 package map;
 
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import com.badlogic.gdx.ApplicationListener;
 import com.badlogic.gdx.Input.Keys;
@@ -7,10 +9,14 @@ import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 import enemy.Bug;
+import enemy.Enemy;
 import entities.Entity;
 import entities.MovableEntity;
 import entities.Character;
 import gui.GUI;
+import powerups.GoldCoin;
+import powerups.MultiplayerRespawn;
+import powerups.PowerUp;
 
 
 public abstract class GameMap implements ApplicationListener {
@@ -23,17 +29,23 @@ public abstract class GameMap implements ApplicationListener {
 	private HashSet<Entity> removing = new HashSet<>();
 	protected Character player1 = new Character(250, 100, this, playerJumpVelocity, playerSpeed, Keys.UP, Keys.LEFT, Keys.RIGHT, 1);
 	protected Character player2 = new Character(400, 272, this, playerJumpVelocity, playerSpeed, Keys.W, Keys.A, Keys.D, 2);
+	public PowerUp multRes = new MultiplayerRespawn(0, 0, this);
+	public ArrayList<PowerUp> spawnables = new ArrayList<PowerUp>();
+	public ArrayList<Enemy> enemies = new ArrayList<Enemy>();
+	public HashMap<Character, Boolean> playerStatus = new HashMap<Character, Boolean>();
 
 	public static boolean restart = false;
 
 	public GameMap() {
 		entities = new HashSet<>();
+		playerStatus.put(player1, true);
 		entities.add(player1);
-
-
 		if (GUI.MultiPlayer){
 			entities.add(player2);
+			playerStatus.put(player2, true);
 		}
+		spawnables.add(new GoldCoin(0, 0, this));
+		enemies.add(new Bug(0, 0, this, bugSpeed));
 	}
 
 	public void render (OrthographicCamera camera, SpriteBatch batch) {
