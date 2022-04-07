@@ -7,9 +7,9 @@ import map.GameMap;
 import utility.TileBuilder;
 
 public class Platform extends Entity {
-	private Texture left = new Texture("res/InfiniteMap/tileLeft.png");
-	private Texture middle = new Texture("res/InfiniteMap/tileMiddle.png");
-	private Texture right = new Texture("res/InfiniteMap/tileRight.png");
+	private Texture left = new Texture("InfiniteMap/tileLeft.png");
+	private Texture middle = new Texture("InfiniteMap/tileMiddle.png");
+	private Texture right = new Texture("InfiniteMap/tileRight.png");
 	TileBuilder tileBuilder = new TileBuilder();
 	private final static int tileSize = 16;
 	

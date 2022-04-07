@@ -20,7 +20,7 @@ import entities.Character;
 
 public class TiledGameMap extends GameMap {
 
-	Texture background = new Texture("res/InfiniteMap/Background.png");
+	Texture background = new Texture("InfiniteMap/Background.png");
 	float maxSpawn;
 	float minSpawn;
 	private float spawnPoint = 150;
