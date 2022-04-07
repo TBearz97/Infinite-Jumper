@@ -9,12 +9,12 @@ import utility.AnimationHandler;
 public class Player extends MovableEntity {
 	private AnimationHandler animationHandler;
 	private PlayerController controller;
-	private boolean passThrough = false;
 	public int PlayerID;
+	private boolean passThrough = false;
 
-	public Player(float x, float y, GameMap map, float jumpVelocity, int SPEED, int JUMP, int LEFT, int RIGHT, int id) {
+	public Player(float x, float y, GameMap map, float jumpVelocity, int SPEED, int JUMP, int LEFT, int RIGHT, int DOWN, int id) {
 		super(x, y, EntityType.Character, map, jumpVelocity, SPEED);
-		controller = new PlayerController(this, JUMP, LEFT, RIGHT);
+		controller = new PlayerController(this, JUMP, LEFT, RIGHT, DOWN);
 		setState(STATE.IDLE);
 		animationHandler = new AnimationHandler(this, 0.15f);
 		PlayerID = id;
@@ -35,10 +35,10 @@ public class Player extends MovableEntity {
 	
 	protected void interact(Entity e) {
 		if (e instanceof Platform) {
-			if (getState() != STATE.ASCEND && posY() >= e.posY() + e.getHeight()) 
-				passThrough = false;
-			else
+			if (getController().allowPassThrough() || posY() < e.posY() + e.getHeight()) 
 				passThrough = true;
+			else
+				passThrough = false;
 			}
 		
 		else if (e instanceof PowerUp) { //placeholder
