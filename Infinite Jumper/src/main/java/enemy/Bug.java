@@ -71,7 +71,7 @@ public class Bug extends MovableEntity implements Enemy{
 
 	@Override
 	public Entity create(float x, float y) {
-		return new Bug(x, y, map, bugSpeed);
+		return new Bug(x - this.getWidth()/2, y, map, bugSpeed);
 	}
 
 }

@@ -45,7 +45,7 @@ public class MultiplayerRespawn extends Entity implements PowerUp{
 
 	@Override
 	public Entity create(float x, float y) {
-		return new MultiplayerRespawn(x, y, map);
+		return new MultiplayerRespawn(x - this.getWidth()/2, y, map);
 	}
 
 	

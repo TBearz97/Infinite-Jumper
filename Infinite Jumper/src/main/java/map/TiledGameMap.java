@@ -56,14 +56,13 @@ public class TiledGameMap extends GameMap {
 		batch.draw(background, camera.position.x -250, camera.position.y - 250);
 
 		for (Entity entity : entities) {
-			if (entity instanceof Platform)  {
-				if (entity.posY() < minSpawn)
-					removeEntity(entity);
-			}
 			if (entity instanceof Character) {
 				if (entity.posY() < camera.position.y - 270) {
 					playerStatus.replace((Character) entity, true, false);
 				}
+			}
+			else if (entity.posY() < minSpawn) {
+					removeEntity(entity);
 			}
 		}
 		if (!playerAlive())
