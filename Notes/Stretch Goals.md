@@ -1,6 +1,8 @@
 HUD
-Score
+Platformer
 Collision
-PowerUps og Enemies
+Coin og Enemy
+Score
 Viewport
-Tests
+Tester
+Power ups
