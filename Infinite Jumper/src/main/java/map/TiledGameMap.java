@@ -1,6 +1,8 @@
 package map;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Random;
 import com.badlogic.gdx.graphics.OrthographicCamera;
@@ -20,9 +22,13 @@ public class TiledGameMap extends GameMap {
 	Platform best;
 	List<Platform> temp;
 	boolean bestUsed = false;
+	private HashMap<Character, Boolean> playerStatus = new HashMap<Character, Boolean>();
+	
 
 	public TiledGameMap () {
 		entities.add(new Platform(0, 80, this, 32));
+		playerStatus.put(player1, true);
+		playerStatus.put(player2, true);
 	}
 
 
@@ -43,17 +49,23 @@ public class TiledGameMap extends GameMap {
 			}
 			if (entity instanceof Character) {
 				if (entity.posY() < camera.position.y - 270) {
-					removeEntity(entity);
-					restart = true;
-					// Here we need some code to prompt a restart
+					playerStatus.replace((Character) entity, true, false);
 				}
 			}
 		}
-
+		if (!playerAlive())
+			this.restart();
+		
 		super.render(camera, batch);
 		batch.end();
 	}
 
+	private boolean playerAlive() {
+		if (playerStatus.get(player1).equals(false) && playerStatus.get(player2).equals(false))
+			return false;
+		else
+			return true;
+	}
 
 	private void spawnPlatform(OrthographicCamera camera) {
 		maxSpawn = camera.position.y + 250;
@@ -71,7 +83,6 @@ public class TiledGameMap extends GameMap {
 					} else if (posX > 448){
 						posX = rand.nextInt(200) + 248;  
 					}
-					System.out.println("Best: " + best.posX() + " New: " + posX);
 					x = new Platform(posX, spawnPoint, this);
 					bestUsed = true;
 					best = x;

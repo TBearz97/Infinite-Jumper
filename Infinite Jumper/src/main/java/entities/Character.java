@@ -1,27 +1,25 @@
 package entities;
 
-import java.util.HashSet;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import map.GameMap;
-import powerups.GoldCoin;
 import powerups.PowerUp;
 import utility.AnimationHandler;
-import gui.PlatformerGame;
 
 public class Character extends MovableEntity {
 	private AnimationHandler animationHandler;
 	private PlayerController controller;
 	private boolean passThrough = false;
-	private HashSet<GoldCoin> collectedCoins = new HashSet<>();
 	float timeState=0f;
+	public int PlayerID;
 
-	public Character(float x, float y, GameMap map, float jumpVelocity, int SPEED, int JUMP, int LEFT, int RIGHT) {
+	public Character(float x, float y, GameMap map, float jumpVelocity, int SPEED, int JUMP, int LEFT, int RIGHT, int id) {
 		super(x, y, EntityType.Character, map, jumpVelocity, SPEED);
 		controller = new PlayerController(this, JUMP, LEFT, RIGHT);
 		setState(STATE.IDLE);
 		animationHandler = new AnimationHandler(this, 0.15f);
+		PlayerID = id;
 	}
 
 	
@@ -44,12 +42,14 @@ public class Character extends MovableEntity {
 			}
 		
 		else if (e instanceof PowerUp) { //placeholder
-				((PowerUp) e).Activate();
+				((PowerUp) e).Activate(this);
 			}
 		
 		else if (e instanceof Bug) { //placeholder
 			map.restart();
 			}
+		else if (e instanceof Character) {
+		}
 	}
 
 	
@@ -77,6 +77,11 @@ public class Character extends MovableEntity {
 		else 
 			return super.moveX(amount);
 		
+	}
+	
+	public void setPos(float x, float y) {
+		pos.x = x;
+		pos.y = y;
 	}
 	
 

@@ -11,6 +11,7 @@ import com.badlogic.gdx.graphics.g2d.Sprite;
 import entities.Entity;
 import entities.Entity.STATE;
 import powerups.GoldCoin;
+import powerups.MultiPlayerRespawn;
 import entities.MovableEntity;
 import entities.Character;
 
@@ -25,7 +26,7 @@ public class AnimationHandler {
 		this.entity = entity;
 		this.timeInterval = timeInterval;
 		if (entity instanceof Character) setupCharacter();
-		else if (entity instanceof GoldCoin) setupGoldCoin();
+		else if (entity instanceof GoldCoin  || entity instanceof MultiPlayerRespawn) setupGoldCoin();
 		else throw new IllegalArgumentException("AnimationHandler does not support this entity");
 		
 	}

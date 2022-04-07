@@ -107,5 +107,8 @@ public abstract class MovableEntity extends Entity {
 		}
 		return collides;
 	}
-
+	
+	public float getJumpVelocity () {
+		return jumpVelocity;
+	}
 }

@@ -1,5 +1,7 @@
 package powerups;
 
+import entities.Character;
+
 public interface PowerUp {
-	void Activate();
+	void Activate(Character character);
 }

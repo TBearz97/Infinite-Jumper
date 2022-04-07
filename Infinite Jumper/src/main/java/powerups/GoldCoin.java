@@ -30,13 +30,12 @@ public class GoldCoin extends Entity implements PowerUp{
     }
 
 	@Override
-	public void Activate() {
+	public void Activate(entities.Character character) {
 		map.removeEntity(this);
 		if(timeState>=1f){
 			gui.PlatformerGame.addScore(500);
 		   timeState=0f; 
 		}
-		
 	}
     
 }
