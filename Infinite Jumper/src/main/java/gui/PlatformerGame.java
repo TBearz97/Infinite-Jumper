@@ -83,7 +83,6 @@ public class PlatformerGame implements Screen{
 		if (cameraSpeed < maxSpeed) {
 			cameraSpeed = 0.4f + score/1000f;
 			cam.position.y += cameraSpeed;
-			System.out.println(cameraSpeed);
 		} else
 			cam.position.y += maxSpeed;
 		
