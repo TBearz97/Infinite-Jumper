@@ -1,4 +1,6 @@
 Infinite Jumper
+
+
 Infinite Jumper er et platformer spill hvor man skal hoppe oppover på plaformene som kommer for å få høyest mulig score. 
 Man får score basert på tid og kan få bonus poeng dersom man samler mynter. 
 Du må passe deg for varierte fiender som kommer på platformene.
