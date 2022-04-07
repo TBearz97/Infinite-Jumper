@@ -20,6 +20,7 @@ public class PlatformerGame implements Screen{
 	float deltaX, deltaY;
 	int scoreplacement = 475;
 	float cameraSpeed = 0.4f;
+	float maxSpeed = 1.2f;
 	float timeState=0f;
 	
 
@@ -79,9 +80,15 @@ public class PlatformerGame implements Screen{
 
 		//renders the map
 		cam.update();
-		cameraSpeed += score/1000;
-		cam.position.y += cameraSpeed;
-
+		if (cameraSpeed < maxSpeed) {
+			cameraSpeed = 0.4f + score/1000f;
+			cam.position.y += cameraSpeed;
+			System.out.println(cameraSpeed);
+		} else
+			cam.position.y += maxSpeed;
+		
+		
+	
 		gameMap.update(Gdx.graphics.getDeltaTime());
 		gameMap.render(cam,batch);
 		//adds to score as game is played
