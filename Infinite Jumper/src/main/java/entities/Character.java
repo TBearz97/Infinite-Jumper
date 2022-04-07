@@ -1,10 +1,6 @@
 package entities;
 
-
-import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-
-import enemy.Bug;
 import enemy.Enemy;
 import map.GameMap;
 import powerups.PowerUp;
@@ -14,7 +10,6 @@ public class Character extends MovableEntity {
 	private AnimationHandler animationHandler;
 	private PlayerController controller;
 	private boolean passThrough = false;
-	float timeState=0f;
 	public int PlayerID;
 
 	public Character(float x, float y, GameMap map, float jumpVelocity, int SPEED, int JUMP, int LEFT, int RIGHT, int id) {
@@ -31,7 +26,6 @@ public class Character extends MovableEntity {
 		updateState();
 		controller.receiveControllerInput();
 		animationHandler.updateAnimation();
-		timeState+=Gdx.graphics.getDeltaTime();
 		super.render(batch);
 	}
 	
@@ -52,7 +46,7 @@ public class Character extends MovableEntity {
 			((Enemy) e).Attack();
 			}
 		else if (e instanceof Character) {
-		}
+			}
 	}
 
 	
@@ -81,6 +75,13 @@ public class Character extends MovableEntity {
 			return super.moveX(amount);
 		
 	}
+	
+	@Override
+	protected boolean canCollide(Entity ent) {
+		if (ent.isCollidable() && isCollidable() && !(ent instanceof Character)) return true;
+		return false;
+	}
+	
 	
 	public void setPos(float x, float y) {
 		pos.x = x;

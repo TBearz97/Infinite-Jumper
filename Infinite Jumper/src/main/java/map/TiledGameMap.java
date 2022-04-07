@@ -40,7 +40,7 @@ public class TiledGameMap extends GameMap {
 		if (GUI.MultiPlayer)
 			playerStatus.put(player2, true);
 		spawnables.add(new GoldCoin(0, 0, this));
-		spawnables.add(new MultiplayerRespawn(0, 0, this));
+//		spawnables.add(new MultiplayerRespawn(0, 0, this));
 		enemies.add(new Bug(0, 0, this, bugSpeed));
 	}
 

@@ -105,11 +105,16 @@ public abstract class MovableEntity extends Entity {
 		for (Entity ent : map.getEntities()) {
 			if (ent != this && ent.collidesWith(futureHitbox)) {
 				interact(ent);
-				if (ent.isCollidable()) 
+				if (canCollide(ent))
 					collides = true;
 			}
 		}
 		return collides;
+	}
+	
+	protected boolean canCollide(Entity ent) {
+		if (ent.isCollidable() && isCollidable()) return true;
+		return false;
 	}
 	
 	public float getJumpVelocity () {
