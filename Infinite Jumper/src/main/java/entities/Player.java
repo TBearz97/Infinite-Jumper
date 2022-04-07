@@ -6,13 +6,13 @@ import map.GameMap;
 import powerups.PowerUp;
 import utility.AnimationHandler;
 
-public class Character extends MovableEntity {
+public class Player extends MovableEntity {
 	private AnimationHandler animationHandler;
 	private PlayerController controller;
 	private boolean passThrough = false;
 	public int PlayerID;
 
-	public Character(float x, float y, GameMap map, float jumpVelocity, int SPEED, int JUMP, int LEFT, int RIGHT, int id) {
+	public Player(float x, float y, GameMap map, float jumpVelocity, int SPEED, int JUMP, int LEFT, int RIGHT, int id) {
 		super(x, y, EntityType.Character, map, jumpVelocity, SPEED);
 		controller = new PlayerController(this, JUMP, LEFT, RIGHT);
 		setState(STATE.IDLE);
@@ -27,6 +27,9 @@ public class Character extends MovableEntity {
 		controller.receiveControllerInput();
 		animationHandler.updateAnimation();
 		super.render(batch);
+		if (!map.playerStatus.get(this)) {
+			setPos(-100, map.cam.position.y);
+		}
 	}
 	
 	
@@ -43,9 +46,7 @@ public class Character extends MovableEntity {
 			}
 		
 		else if (e instanceof Enemy) { //placeholder
-			((Enemy) e).Attack();
-			}
-		else if (e instanceof Character) {
+			((Enemy) e).Attack(this);
 			}
 	}
 
@@ -78,7 +79,7 @@ public class Character extends MovableEntity {
 	
 	@Override
 	protected boolean canCollide(Entity ent) {
-		if (ent.isCollidable() && isCollidable() && !(ent instanceof Character)) return true;
+		if (ent.isCollidable() && isCollidable() && !(ent instanceof Player)) return true;
 		return false;
 	}
 	
@@ -100,5 +101,21 @@ public class Character extends MovableEntity {
 			setState(STATE.ASCEND);
 		else
 			setState(STATE.DESCEND);
+	}
+	
+	public void Die() {
+		setWeight(0);
+		setPos(-100, 250);
+		getController().setActive(false);
+		map.playerStatus.replace(this, true, false);
+	}
+	
+	public void Live() {
+		setWeight(EntityType.Character.getWeight());
+		getController().setActive(true);
+	}
+	
+	public PlayerController getController() {
+		return controller;
 	}
 }

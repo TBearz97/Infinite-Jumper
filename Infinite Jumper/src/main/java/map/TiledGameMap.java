@@ -1,22 +1,15 @@
 package map;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Random;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-
-import enemy.Bug;
-import enemy.Enemy;
 import entities.Entity;
 import entities.Platform;
+import entities.Player;
 import gui.GUI;
-import powerups.GoldCoin;
-import powerups.MultiplayerRespawn;
-import powerups.PowerUp;
-import entities.Character;
 
 public class TiledGameMap extends GameMap {
 
@@ -38,7 +31,6 @@ public class TiledGameMap extends GameMap {
 	//sets the view point to the camera
 	@Override
 	public void render(OrthographicCamera camera, SpriteBatch batch) {
-		System.out.println("Players Alive: " + playerAlive() + " Spawnables :" + spawnables.toString());
 		spawnPlatform(camera);
 		
 		batch.setProjectionMatrix(camera.combined);
@@ -47,9 +39,9 @@ public class TiledGameMap extends GameMap {
 		batch.draw(background, camera.position.x -250, camera.position.y - 250);
 
 		for (Entity entity : entities) {
-			if (entity instanceof Character) {
+			if (entity instanceof Player) {
 				if (entity.posY() < camera.position.y - 270) {
-					playerStatus.replace((Character) entity, true, false);
+					((Player) entity).Die();
 				}
 			}
 			else if (entity.posY() < minSpawn) {

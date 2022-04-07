@@ -13,7 +13,7 @@ import entities.Entity.STATE;
 import powerups.GoldCoin;
 import powerups.MultiplayerRespawn;
 import entities.MovableEntity;
-import entities.Character;
+import entities.Player;
 
 
 public class AnimationHandler {
@@ -25,7 +25,7 @@ public class AnimationHandler {
 	public AnimationHandler(Entity entity, float timeInterval) {
 		this.entity = entity;
 		this.timeInterval = timeInterval;
-		if (entity instanceof Character) setupCharacter();
+		if (entity instanceof Player) setupCharacter();
 		else if (entity instanceof GoldCoin) setupGoldCoin();
 		else if (entity instanceof MultiplayerRespawn) setupRespawn();
 		else throw new IllegalArgumentException("AnimationHandler does not support this entity");

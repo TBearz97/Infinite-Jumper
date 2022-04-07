@@ -1,10 +1,10 @@
 package powerups;
 
-import entities.Character;
 import entities.Entity;
+import entities.Player;
 
 public interface PowerUp {
-	void Activate(Character character);
+	void Activate(Player character);
 	
 	void setSpawnRate(int rate);
 	

@@ -5,6 +5,7 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 import entities.Entity;
 import entities.EntityType;
+import entities.Player;
 import map.GameMap;
 import utility.AnimationHandler;
 
@@ -30,7 +31,7 @@ public class GoldCoin extends Entity implements PowerUp{
     }
 
 	@Override
-	public void Activate(entities.Character character) {
+	public void Activate(Player character) {
 		map.removeEntity(this);
 		if(timeState>=1f){
 			gui.PlatformerGame.addScore(10);

@@ -5,11 +5,10 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
-import entities.Character;
 import entities.Entity;
 import entities.EntityType;
 import entities.MovableEntity;
-import entities.Entity.STATE;
+import entities.Player;
 import map.GameMap;
 
 public class Bug extends MovableEntity implements Enemy{
@@ -30,8 +29,8 @@ public class Bug extends MovableEntity implements Enemy{
 	}		
 	
 	protected void interact(Entity e) {
-		if (e instanceof Character) {
-			map.restart();
+		if (e instanceof Player) {
+			Attack((Player) e);
 		}
 	}
 
@@ -54,10 +53,6 @@ public class Bug extends MovableEntity implements Enemy{
 		
 	}
 
-	@Override
-	public void Attack() {
-		map.restart();
-	}
 
 	@Override
 	public void setSpawnRate(int rate) {
@@ -72,6 +67,12 @@ public class Bug extends MovableEntity implements Enemy{
 	@Override
 	public Entity create(float x, float y) {
 		return new Bug(x - this.getWidth()/2, y, map, bugSpeed);
+	}
+
+	@Override
+	public void Attack(Player e) {
+		e.Die();
+		
 	}
 
 }

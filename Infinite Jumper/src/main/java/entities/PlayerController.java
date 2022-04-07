@@ -9,6 +9,7 @@ public class PlayerController {
 	private int LEFT;
 	private int RIGHT;
 	private int jumpBufferFrames = 0;
+	private boolean active = true;
 
 	public PlayerController(MovableEntity entity, int JUMP, int LEFT, int RIGHT) {
 		this.entity = entity;
@@ -18,19 +19,18 @@ public class PlayerController {
 	}
 
 	public void receiveControllerInput() {
-		if (Gdx.input.isKeyPressed(LEFT))
-			moveLeft();
+		if (active) {
+			if (Gdx.input.isKeyPressed(LEFT))
+				moveLeft();
 
-		else if (Gdx.input.isKeyPressed(RIGHT))
-			moveRight();
-		
-		if (Gdx.input.isKeyJustPressed(JUMP))
-			jumpBufferFrames = 10;
-		
-		if (jumpBufferFrames >= 0)
-			entity.jump();
-		
-		jumpBufferFrames--;
+			else if (Gdx.input.isKeyPressed(RIGHT))
+				moveRight();
+			if (Gdx.input.isKeyJustPressed(JUMP))
+				jumpBufferFrames = 10;
+			if (jumpBufferFrames >= 0)
+				entity.jump();
+			jumpBufferFrames--;
+		}
 	}
 	
 	public boolean directionalInput() {
@@ -48,5 +48,9 @@ public class PlayerController {
 		float amount = 0 - Gdx.graphics.getDeltaTime() * entity.getSpeed();
 		if (entity.moveX(amount))
 			entity.moveRight = false;
+	}
+	
+	public void setActive (boolean active) {
+		this.active = active;
 	}
 }

@@ -2,9 +2,9 @@ package powerups;
 
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
-import entities.Character;
 import entities.Entity;
 import entities.EntityType;
+import entities.Player;
 import map.GameMap;
 import utility.AnimationHandler;
 
@@ -25,9 +25,10 @@ public class MultiplayerRespawn extends Entity implements PowerUp{
 
 
 	@Override
-	public void Activate(Character character) {
+	public void Activate(Player character) {
 			map.getOtherPlayer(character.PlayerID).setPos(character.posX(), character.posY() + 50);
 			map.playerStatus.replace(map.getOtherPlayer(character.PlayerID), false, true);
+			map.getOtherPlayer(character.PlayerID).Live();
 			map.spawnables.remove(map.multRes);
 			for (Entity ent : map.entities) {
 				if (ent instanceof MultiplayerRespawn) {

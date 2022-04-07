@@ -1,9 +1,10 @@
 package enemy;
 
 import entities.Entity;
+import entities.Player;
 
 public interface Enemy {
-	void Attack();
+	void Attack(Player e);
 	
 	void setSpawnRate(int rate);
 	

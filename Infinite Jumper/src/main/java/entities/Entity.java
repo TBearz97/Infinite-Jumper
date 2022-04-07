@@ -89,6 +89,10 @@ public abstract class Entity {
 	protected void setHeight(int height) {
 		this.height = height;
 	}
+	
+	public void setWeight(float weight) {
+		this.weight = weight;
+	}
 
 	public float getWeight() {
 		return weight;

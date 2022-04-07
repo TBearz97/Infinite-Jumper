@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import com.badlogic.gdx.ApplicationListener;
 import com.badlogic.gdx.Input.Keys;
+import com.badlogic.gdx.graphics.Camera;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
@@ -12,7 +13,7 @@ import enemy.Bug;
 import enemy.Enemy;
 import entities.Entity;
 import entities.MovableEntity;
-import entities.Character;
+import entities.Player;
 import gui.GUI;
 import powerups.GoldCoin;
 import powerups.MultiplayerRespawn;
@@ -27,13 +28,14 @@ public abstract class GameMap implements ApplicationListener {
 	private int playerJumpVelocity = 380;
 	private int bugSpeed = 40;
 	private HashSet<Entity> removing = new HashSet<>();
-	protected Character player1 = new Character(250, 100, this, playerJumpVelocity, playerSpeed, Keys.UP, Keys.LEFT, Keys.RIGHT, 1);
-	protected Character player2 = new Character(400, 272, this, playerJumpVelocity, playerSpeed, Keys.W, Keys.A, Keys.D, 2);
+	protected Player player1 = new Player(250, 100, this, playerJumpVelocity, playerSpeed, Keys.UP, Keys.LEFT, Keys.RIGHT, 1);
+	protected Player player2 = new Player(400, 272, this, playerJumpVelocity, playerSpeed, Keys.W, Keys.A, Keys.D, 2);
 	public PowerUp multRes = new MultiplayerRespawn(0, 0, this);
 	public ArrayList<PowerUp> spawnables = new ArrayList<PowerUp>();
 	public ArrayList<Enemy> enemies = new ArrayList<Enemy>();
-	public HashMap<Character, Boolean> playerStatus = new HashMap<Character, Boolean>();
-
+	public HashMap<Player, Boolean> playerStatus = new HashMap<Player, Boolean>();
+	public Camera cam;
+	
 	public static boolean restart = false;
 
 	public GameMap() {
@@ -49,6 +51,7 @@ public abstract class GameMap implements ApplicationListener {
 	}
 
 	public void render (OrthographicCamera camera, SpriteBatch batch) {
+		cam = camera;
 		entities.removeAll(removing);
 		removing = new HashSet<>();
 		for(Entity entity:entities)
@@ -74,7 +77,7 @@ public abstract class GameMap implements ApplicationListener {
 		return entities;
 	}
 	
-	public Character getOtherPlayer(int id) {
+	public Player getOtherPlayer(int id) {
 		if (id == 2)
 			return player1;
 		else 
