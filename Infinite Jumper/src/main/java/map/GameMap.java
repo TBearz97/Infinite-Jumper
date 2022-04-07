@@ -16,7 +16,7 @@ import gui.GUI;
 public abstract class GameMap implements ApplicationListener {
 
 	private float gravity = -9.8f;
-	protected HashSet<Entity>entities;
+	public HashSet<Entity>entities;
 	private int playerSpeed = 100;
 	private int playerJumpVelocity = 380;
 	private int bugSpeed = 40;

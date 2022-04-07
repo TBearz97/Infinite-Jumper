@@ -1,24 +1,56 @@
 package inf112.skeleton.app;
 
+import com.badlogic.gdx.Game;
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Graphics;
+import entities.Character;
+import entities.Entity;
+import entities.Platform;
+import map.GameMap;
+import map.TiledGameMap;
 import org.junit.jupiter.api.*;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 
 public class collisionTest {
+    Entity entity;
+    GameMap gameMap;
+    Character testPlayer;
 
-    @BeforeAll
-    static void setUpBeforeAll() {
-        //TODO
 
+
+    void newGame() {
+        gameMap = new TiledGameMap();
+
+    }
+
+    @BeforeEach
+    void beforeEach(){
+        newGame();
     }
 
     @Test
     void testCollision(){
-        //TODO
+        gameMap.entities.clear();
+        gameMap.entities.add(new Platform(100, 100, gameMap, 32));
+        gameMap.entities.add(new Platform(100, 100, gameMap, 32));
+        for (Entity plat: gameMap.entities ){
+            Assertions.assertTrue(plat.collidesWith(entity));
+        }
+
+
     }
 
     @Test
     void testGrounded(){
-        //TODO
+        for (Entity en : gameMap.entities)
+            if (entity instanceof Character){
+                testPlayer = (Character) en;
+            }
+
+        assertTrue(testPlayer.isGrounded());
 
     }
 }
