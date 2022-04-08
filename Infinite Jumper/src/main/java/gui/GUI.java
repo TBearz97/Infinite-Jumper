@@ -28,16 +28,17 @@ public class GUI implements Screen{
 	Texture playButtonInactive;
 	Texture twoPlayerButton;
 	Texture twoPlayerButtonInactive;
+	Texture background = new Texture("InfiniteMap/Background.png");
 
 	public GUI(D2game game) {
 		this.game = game;
 		//sets Texture as new png
-		playButtonActive = new Texture("menu/Singleplayer1.png");
-		playButtonInactive = new Texture("menu/Singplayer2.png");
-		exitButtonActive = new Texture("menu/Quit.png");
-		exitButtonInactive = new Texture("menu/Quit2.png");
-		twoPlayerButton = new Texture("menu/Multiplayer1.png");
-		twoPlayerButtonInactive = new Texture("menu/Multiplayer2.png");
+		playButtonActive = new Texture("menu/singleplayer2.png");
+		playButtonInactive = new Texture("menu/singleplayer.png");
+		exitButtonActive = new Texture("menu/quit2.png");
+		exitButtonInactive = new Texture("menu/quit.png");
+		twoPlayerButton = new Texture("menu/multiplayer2.png");
+		twoPlayerButtonInactive = new Texture("menu/multiplayer.png");
 
 	}
 
@@ -50,7 +51,7 @@ public class GUI implements Screen{
 		Gdx.gl.glClearColor(1, 1, 1, 1); //Sets color
 		Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 		game.batch.begin();
-
+		game.batch.draw(background, 0, 0);
 
 		int x = 500 / 2 - PLAY_BUTTON_WIDTH / 2;
 		if(Gdx.input.getX() < x + PLAY_BUTTON_WIDTH && Gdx.input.getX() > x && 500 - Gdx.input.getY() < PLAY_BUTTON_Y + PLAY_BUTTON_HEIGHT && 500 - Gdx.input.getY() > PLAY_BUTTON_Y) { // finds area where play button is

@@ -34,18 +34,14 @@ public class Player extends MovableEntity {
 	
 	
 	protected void interact(Entity e) {
-		if (e instanceof Platform) {
-			if (getController().allowPassThrough() || posY() < e.posY() + e.getHeight()) 
-				passThrough = true;
-			else
-				passThrough = false;
-			}
+		if (e instanceof Platform) 
+			passThrough = allowPassThrough((Platform) e);
 		
-		else if (e instanceof PowerUp) { //placeholder
+		else if (e instanceof PowerUp) { 
 				((PowerUp) e).Activate(this);
 			}
 		
-		else if (e instanceof Enemy) { //placeholder
+		else if (e instanceof Enemy) {
 			((Enemy) e).Attack(this);
 			}
 	}
@@ -79,8 +75,8 @@ public class Player extends MovableEntity {
 	
 	@Override
 	protected boolean canCollide(Entity ent) {
-		if (ent.isCollidable() && isCollidable() && !(ent instanceof Player)) return true;
-		return false;
+		if (ent instanceof Player) return false;
+		return super.canCollide(ent);
 	}
 	
 	
@@ -102,6 +98,14 @@ public class Player extends MovableEntity {
 		else
 			setState(STATE.DESCEND);
 	}
+	
+	private boolean allowPassThrough(Platform p) {
+			if (getController().allowPassThrough() || posY() < p.posY() + p.getHeight()) 
+				return true;
+			else
+				return false;
+	}
+	
 	
 	public void Die() {
 		setWeight(0);
