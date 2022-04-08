@@ -28,8 +28,8 @@ public abstract class GameMap implements ApplicationListener {
 	private int playerJumpVelocity = 380;
 	private int bugSpeed = 40;
 	private HashSet<Entity> removing = new HashSet<>();
-	protected Player player1 = new Player(250, 100, this, playerJumpVelocity, playerSpeed, Keys.UP, Keys.LEFT, Keys.RIGHT, 1);
-	protected Player player2 = new Player(400, 272, this, playerJumpVelocity, playerSpeed, Keys.W, Keys.A, Keys.D, 2);
+	protected Player player1 = new Player(250, 100, this, playerJumpVelocity, playerSpeed, Keys.UP, Keys.LEFT, Keys.RIGHT, Keys.DOWN, 1);
+	protected Player player2 = new Player(400, 272, this, playerJumpVelocity, playerSpeed, Keys.W, Keys.A, Keys.D, Keys.S, 2);
 	public PowerUp multRes = new MultiplayerRespawn(0, 0, this);
 	public ArrayList<PowerUp> spawnables = new ArrayList<PowerUp>();
 	public ArrayList<Enemy> enemies = new ArrayList<Enemy>();

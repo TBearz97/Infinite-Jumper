@@ -12,7 +12,6 @@ public abstract class MovableEntity extends Entity {
 	protected boolean moveRight = true;
 	private float physicsTimeStep = 1.0f / 60;
 
-
 	public MovableEntity(float x, float y, EntityType type, GameMap map, float jumpVelocity, int SPEED) {
 		super(x, y, type, map);
 		this.SPEED = SPEED;
@@ -75,12 +74,6 @@ public abstract class MovableEntity extends Entity {
 		pos.y = newY;
 		grounded = false;
 		return true;
-	}
-	
-	
-	protected void jump() {
-		if (isGrounded())
-			update(Gdx.graphics.getDeltaTime(), jumpVelocity);
 	}
 	
 	public boolean movingRight() {
