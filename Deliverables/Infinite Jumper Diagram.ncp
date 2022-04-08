@@ -161,7 +161,7 @@
       <Entity type="Class">
         <Name>Player</Name>
         <Access>Public</Access>
-        <Location left="1802" top="742" />
+        <Location left="1810" top="566" />
         <Size width="162" height="332" />
         <Collapsed>False</Collapsed>
         <Member type="Field">private float jumpVelocity</Member>
@@ -184,7 +184,7 @@
       <Entity type="Class">
         <Name>MovableEntity</Name>
         <Access>Public</Access>
-        <Location left="2245" top="455" />
+        <Location left="2253" top="279" />
         <Size width="162" height="349" />
         <Collapsed>False</Collapsed>
         <Member type="Field">protected float velocityY = 0</Member>
@@ -208,7 +208,7 @@
       <Entity type="Class">
         <Name>Entity</Name>
         <Access>Public</Access>
-        <Location left="2245" top="853" />
+        <Location left="2253" top="677" />
         <Size width="341" height="570" />
         <Collapsed>False</Collapsed>
         <Member type="Field">protected Vector2 pos</Member>
@@ -245,7 +245,7 @@
       <Entity type="Enum">
         <Name>STATE</Name>
         <Access>Public</Access>
-        <Location left="2653" top="853" />
+        <Location left="2661" top="677" />
         <Size width="162" height="216" />
         <Collapsed>False</Collapsed>
         <Value>STATIC</Value>
@@ -257,7 +257,7 @@
       <Entity type="Class">
         <Name>Platform</Name>
         <Access>Public</Access>
-        <Location left="2608" top="687" />
+        <Location left="2616" top="511" />
         <Size width="162" height="111" />
         <Collapsed>False</Collapsed>
         <Member type="Constructor">public Platform(float x, float y, GameMap map)</Member>
@@ -267,7 +267,7 @@
       <Entity type="Class">
         <Name>GoldCoin</Name>
         <Access>Public</Access>
-        <Location left="2026" top="1185" />
+        <Location left="2034" top="1009" />
         <Size width="162" height="213" />
         <Collapsed>False</Collapsed>
         <Member type="Field">private AnimationHandler animationHandler</Member>
@@ -283,7 +283,7 @@
       <Entity type="Class">
         <Name>AnimationHandler</Name>
         <Access>Public</Access>
-        <Location left="1802" top="1146" />
+        <Location left="1810" top="970" />
         <Size width="162" height="264" />
         <Collapsed>False</Collapsed>
         <Member type="Field">private float timeInterval</Member>
@@ -302,7 +302,7 @@
       <Entity type="Class">
         <Name>CollisionRect</Name>
         <Access>Public</Access>
-        <Location left="2653" top="1094" />
+        <Location left="2661" top="918" />
         <Size width="298" height="216" />
         <Collapsed>False</Collapsed>
         <Member type="Field">float x</Member>
@@ -317,7 +317,7 @@
       <Entity type="Enum">
         <Name>EntityType</Name>
         <Access>Public</Access>
-        <Location left="2653" top="1424" />
+        <Location left="2661" top="1248" />
         <Size width="162" height="216" />
         <Collapsed>False</Collapsed>
         <Value>BUG</Value>
@@ -329,7 +329,7 @@
       <Entity type="Class">
         <Name>EntityType</Name>
         <Access>Public</Access>
-        <Location left="2443" top="1471" />
+        <Location left="2451" top="1295" />
         <Size width="162" height="247" />
         <Collapsed>False</Collapsed>
         <Member type="Field">private int width</Member>
@@ -344,7 +344,7 @@
       <Entity type="Class">
         <Name>PlayerController</Name>
         <Access>Public</Access>
-        <Location left="1558" top="698" />
+        <Location left="1566" top="522" />
         <Size width="162" height="349" />
         <Collapsed>False</Collapsed>
         <Member type="Field">private MovableEntity entity</Member>
@@ -379,7 +379,7 @@
       <Entity type="Class">
         <Name>MultiplayerRespawn</Name>
         <Access>Public</Access>
-        <Location left="1885" top="1496" />
+        <Location left="1893" top="1320" />
         <Size width="162" height="216" />
         <Collapsed>False</Collapsed>
         <Member type="Field">private AnimationHandler animationHandler</Member>
@@ -394,7 +394,7 @@
       <Entity type="Interface">
         <Name>PowerUp</Name>
         <Access>Public</Access>
-        <Location left="2141" top="1496" />
+        <Location left="2149" top="1320" />
         <Size width="162" height="216" />
         <Collapsed>False</Collapsed>
         <Member type="Method">void Activate(Player character)</Member>
@@ -405,7 +405,7 @@
       <Entity type="Class">
         <Name>TileBuilder</Name>
         <Access>Public</Access>
-        <Location left="2816" top="687" />
+        <Location left="2824" top="511" />
         <Size width="162" height="111" />
         <Collapsed>False</Collapsed>
         <Member type="Method">public Texture makeTextureFromTiles(Texture left, Texture middle, Texture right, int numTiles)</Member>
@@ -483,12 +483,12 @@
         <StartOrientation>Horizontal</StartOrientation>
         <EndOrientation>Horizontal</EndOrientation>
         <BendPoint relativeToStartShape="True">
-          <X>2217</X>
-          <Y>1237</Y>
+          <X>2225</X>
+          <Y>1061</Y>
         </BendPoint>
         <BendPoint relativeToStartShape="False">
-          <X>2217</X>
-          <Y>1237</Y>
+          <X>2225</X>
+          <Y>1061</Y>
         </BendPoint>
         <Direction>Unidirectional</Direction>
         <AssociationType>Association</AssociationType>
@@ -497,8 +497,8 @@
         <StartOrientation>Vertical</StartOrientation>
         <EndOrientation>Vertical</EndOrientation>
         <BendPoint relativeToStartShape="False">
-          <X>2570</X>
-          <Y>822</Y>
+          <X>2578</X>
+          <Y>646</Y>
         </BendPoint>
         <Direction>Unidirectional</Direction>
         <AssociationType>Association</AssociationType>
@@ -507,18 +507,18 @@
         <StartOrientation>Horizontal</StartOrientation>
         <EndOrientation>Vertical</EndOrientation>
         <BendPoint relativeToStartShape="True">
-          <X>2439</X>
-          <Y>777</Y>
+          <X>2447</X>
+          <Y>601</Y>
         </BendPoint>
         <Direction>Unidirectional</Direction>
         <AssociationType>Association</AssociationType>
       </Relationship>
       <Relationship type="Association" first="8" second="6">
-        <StartOrientation>Vertical</StartOrientation>
+        <StartOrientation>Horizontal</StartOrientation>
         <EndOrientation>Vertical</EndOrientation>
         <BendPoint relativeToStartShape="True">
-          <X>2267</X>
-          <Y>417</Y>
+          <X>2196</X>
+          <Y>440</Y>
         </BendPoint>
         <BendPoint relativeToStartShape="False">
           <X>2056</X>
@@ -530,6 +530,10 @@
       <Relationship type="Association" first="8" second="7">
         <StartOrientation>Horizontal</StartOrientation>
         <EndOrientation>Horizontal</EndOrientation>
+        <BendPoint relativeToStartShape="True">
+          <X>2228</X>
+          <Y>590</Y>
+        </BendPoint>
         <Direction>Unidirectional</Direction>
         <AssociationType>Association</AssociationType>
       </Relationship>
@@ -537,12 +541,12 @@
         <StartOrientation>Horizontal</StartOrientation>
         <EndOrientation>Horizontal</EndOrientation>
         <BendPoint relativeToStartShape="True">
-          <X>2628</X>
-          <Y>1203</Y>
+          <X>2636</X>
+          <Y>1027</Y>
         </BendPoint>
         <BendPoint relativeToStartShape="False">
-          <X>2611</X>
-          <Y>1203</Y>
+          <X>2619</X>
+          <Y>1027</Y>
         </BendPoint>
         <Direction>Unidirectional</Direction>
         <AssociationType>Association</AssociationType>
@@ -551,8 +555,8 @@
         <StartOrientation>Horizontal</StartOrientation>
         <EndOrientation>Horizontal</EndOrientation>
         <BendPoint relativeToStartShape="True">
-          <X>2628</X>
-          <Y>1536</Y>
+          <X>2636</X>
+          <Y>1360</Y>
         </BendPoint>
         <Direction>Unidirectional</Direction>
         <AssociationType>Association</AssociationType>
@@ -561,8 +565,8 @@
         <StartOrientation>Vertical</StartOrientation>
         <EndOrientation>Vertical</EndOrientation>
         <BendPoint relativeToStartShape="True">
-          <X>2512</X>
-          <Y>1446</Y>
+          <X>2520</X>
+          <Y>1270</Y>
         </BendPoint>
         <Direction>Unidirectional</Direction>
         <AssociationType>Association</AssociationType>
@@ -591,8 +595,8 @@
         <StartOrientation>Horizontal</StartOrientation>
         <EndOrientation>Horizontal</EndOrientation>
         <BendPoint relativeToStartShape="True">
-          <X>2791</X>
-          <Y>733</Y>
+          <X>2799</X>
+          <Y>557</Y>
         </BendPoint>
         <Direction>Unidirectional</Direction>
         <AssociationType>Association</AssociationType>
@@ -619,12 +623,12 @@
         <StartOrientation>Horizontal</StartOrientation>
         <EndOrientation>Horizontal</EndOrientation>
         <BendPoint relativeToStartShape="True">
-          <X>1989</X>
-          <Y>1296</Y>
+          <X>1997</X>
+          <Y>1120</Y>
         </BendPoint>
         <BendPoint relativeToStartShape="False">
-          <X>2001</X>
-          <Y>1296</Y>
+          <X>2009</X>
+          <Y>1120</Y>
         </BendPoint>
         <Direction>Unidirectional</Direction>
         <AssociationType>Association</AssociationType>
@@ -635,8 +639,8 @@
         <StartOrientation>Vertical</StartOrientation>
         <EndOrientation>Horizontal</EndOrientation>
         <BendPoint relativeToStartShape="True">
-          <X>2212</X>
-          <Y>1468</Y>
+          <X>2220</X>
+          <Y>1292</Y>
         </BendPoint>
         <Direction>Unidirectional</Direction>
         <AssociationType>Association</AssociationType>
@@ -647,12 +651,12 @@
         <StartOrientation>Horizontal</StartOrientation>
         <EndOrientation>Horizontal</EndOrientation>
         <BendPoint relativeToStartShape="True">
-          <X>2074</X>
-          <Y>1557</Y>
+          <X>2082</X>
+          <Y>1381</Y>
         </BendPoint>
         <BendPoint relativeToStartShape="False">
-          <X>2074</X>
-          <Y>1557</Y>
+          <X>2082</X>
+          <Y>1381</Y>
         </BendPoint>
         <Direction>Unidirectional</Direction>
         <AssociationType>Association</AssociationType>
@@ -671,12 +675,12 @@
         <StartOrientation>Vertical</StartOrientation>
         <EndOrientation>Vertical</EndOrientation>
         <BendPoint relativeToStartShape="True">
-          <X>2008</X>
-          <Y>1786</Y>
+          <X>2016</X>
+          <Y>1610</Y>
         </BendPoint>
         <BendPoint relativeToStartShape="False">
-          <X>2395</X>
-          <Y>1488</Y>
+          <X>2403</X>
+          <Y>1312</Y>
         </BendPoint>
         <Direction>Unidirectional</Direction>
         <AssociationType>Association</AssociationType>
