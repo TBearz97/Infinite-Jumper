@@ -23,17 +23,21 @@ import powerups.PowerUp;
 public abstract class GameMap implements ApplicationListener {
 
 	private float gravity = -9.8f;
-	public HashSet<Entity>entities;
 	private int playerSpeed = 100;
 	private int playerJumpVelocity = 380;
 	private int bugSpeed = 40;
-	private HashSet<Entity> removing = new HashSet<>();
-	protected Player player1 = new Player(250, 100, this, playerJumpVelocity, playerSpeed, Keys.UP, Keys.LEFT, Keys.RIGHT, Keys.DOWN, 1);
-	protected Player player2 = new Player(400, 272, this, playerJumpVelocity, playerSpeed, Keys.W, Keys.A, Keys.D, Keys.S, 2);
-	public PowerUp multRes = new MultiplayerRespawn(0, 0, this);
+	
+
 	public ArrayList<PowerUp> spawnables = new ArrayList<PowerUp>();
 	public ArrayList<Enemy> enemies = new ArrayList<Enemy>();
 	public HashMap<Player, Boolean> playerStatus = new HashMap<Player, Boolean>();
+	public HashSet<Entity>entities;
+	private HashSet<Entity> removing = new HashSet<>();
+	
+	
+	protected Player player1 = new Player(250, 100, this, playerJumpVelocity, playerSpeed, Keys.UP, Keys.LEFT, Keys.RIGHT, Keys.DOWN, 1);
+	protected Player player2 = new Player(400, 272, this, playerJumpVelocity, playerSpeed, Keys.W, Keys.A, Keys.D, Keys.S, 2);
+	public PowerUp multRes = new MultiplayerRespawn(0, 0, this);
 	public Camera cam;
 	
 	public static boolean restart = false;
