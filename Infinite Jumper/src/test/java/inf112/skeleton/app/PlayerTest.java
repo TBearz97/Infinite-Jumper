@@ -5,9 +5,6 @@ import com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application;
 import com.badlogic.gdx.backends.lwjgl3.Lwjgl3ApplicationConfiguration;
 import com.badlogic.gdx.maps.tiled.TiledMap;
 import entities.*;
-
-import entities.Character;
-import entities.PlayerController;
 import gui.D2game;
 import map.GameMap;
 import map.TiledGameMap;
@@ -22,15 +19,15 @@ import java.awt.event.KeyEvent;
 public class PlayerTest{
     Entity entity;
     GameMap gameMap;
-    Character testPlayer;
+    Player testPlayer;
 
 
 
     void newGame(){
         gameMap = new TiledGameMap();
         for (Entity en : gameMap.entities)
-            if (entity instanceof Character){
-                testPlayer = (Character) en;
+            if (entity instanceof Player){
+                testPlayer = (Player) en;
             }
     }
 

@@ -3,9 +3,9 @@ package inf112.skeleton.app;
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Graphics;
-import entities.Character;
 import entities.Entity;
 import entities.Platform;
+import entities.Player;
 import map.GameMap;
 import map.TiledGameMap;
 import org.junit.jupiter.api.*;
@@ -17,7 +17,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 public class collisionTest {
     Entity entity;
     GameMap gameMap;
-    Character testPlayer;
+    Player testPlayer;
 
 
 
@@ -46,8 +46,8 @@ public class collisionTest {
     @Test
     void testGrounded(){
         for (Entity en : gameMap.entities)
-            if (entity instanceof Character){
-                testPlayer = (Character) en;
+            if (entity instanceof Player){
+                testPlayer = (Player) en;
             }
 
         assertTrue(testPlayer.isGrounded());
