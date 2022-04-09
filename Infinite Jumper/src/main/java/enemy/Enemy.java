@@ -11,4 +11,6 @@ public interface Enemy {
 	int getSpawnRate();
 	
 	Entity create(float x, float y);
+	
+	void Die();
 }

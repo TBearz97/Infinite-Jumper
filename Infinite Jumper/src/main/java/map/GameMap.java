@@ -36,7 +36,7 @@ public abstract class GameMap implements ApplicationListener {
 	
 	
 	protected Player player1 = new Player(250, 100, this, playerJumpVelocity, playerSpeed, Keys.UP, Keys.LEFT, Keys.RIGHT, Keys.DOWN, 1);
-	protected Player player2 = new Player(400, 272, this, playerJumpVelocity, playerSpeed, Keys.W, Keys.A, Keys.D, Keys.S, 2);
+	protected Player player2;
 	public PowerUp multRes = new MultiplayerRespawn(0, 0, this);
 	public Camera cam;
 	
@@ -47,6 +47,7 @@ public abstract class GameMap implements ApplicationListener {
 		playerStatus.put(player1, true);
 		entities.add(player1);
 		if (GUI.MultiPlayer){
+			player2 = new Player(400, 272, this, playerJumpVelocity, playerSpeed, Keys.W, Keys.A, Keys.D, Keys.S, 2);
 			entities.add(player2);
 			playerStatus.put(player2, true);
 		}

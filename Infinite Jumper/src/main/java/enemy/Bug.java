@@ -10,20 +10,24 @@ import entities.EntityType;
 import entities.MovableEntity;
 import entities.Player;
 import map.GameMap;
+import utility.AnimationHandler;
 
 public class Bug extends MovableEntity implements Enemy{
 	private int bugSpeed;
 	private int spawnRate = 30;
+	private AnimationHandler animationHandler;
 
 	public Bug(float x, float y, GameMap map, int SPEED) {
-		super(x, y, EntityType.BUG, map, 0, SPEED);
+		super(x, y, EntityType.Bug, map, 0, SPEED);
 		bugSpeed = SPEED;
-		setSprite(new Sprite(new Texture("Bug/Bug.png")));
+		animationHandler = new AnimationHandler(this, 0.1f);
 		setState(STATE.RUN);
 	}
 
 	@Override
 	public void render(SpriteBatch batch) {
+		if (!animationHandler.dead)
+			animationHandler.updateAnimation();
 		timeStep();
 		super.render(batch);
 	}		
@@ -72,7 +76,12 @@ public class Bug extends MovableEntity implements Enemy{
 	@Override
 	public void Attack(Player e) {
 		e.Die();
-		
 	}
 
+	@Override
+	public void Die() {
+		setState(STATE.DIE);
+		if (animationHandler.dead)
+			map.removeEntity(this);
+	}
 }

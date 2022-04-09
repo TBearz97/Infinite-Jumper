@@ -2,11 +2,11 @@ package entities;
 
 public enum EntityType {
 
-	BUG(16,16,20),
+	Bug(16,16,20),
 	Coin(20,20, 0),
 	Character(12, 32 ,40),
 	Platform(64, 16, 0),
-	Respawn(20, 20, 0);
+	MultiplayerRespawn(20, 20, 0);
 
 	private int width, height;
 	private float weight;

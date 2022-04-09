@@ -1,5 +1,7 @@
 package utility;
 
+import java.io.File;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.Queue;
@@ -21,20 +23,21 @@ public class AnimationHandler {
 	private float animationElapse = 0.0f;
 	private HashMap<STATE, Queue<Sprite>> animationStates = new HashMap<STATE, Queue<Sprite>>();
 	private Entity entity;
+	
+	public boolean dead;
 
 	public AnimationHandler(Entity entity, float timeInterval) {
 		this.entity = entity;
 		this.timeInterval = timeInterval;
-		if (entity instanceof Player) setupCharacter();
-		else if (entity instanceof GoldCoin) setupGoldCoin();
-		else if (entity instanceof MultiplayerRespawn) setupRespawn();
-		else throw new IllegalArgumentException("AnimationHandler does not support this entity");
+		setupAnimation();
 		
 	}
 
 
 	public void updateAnimation() {
 		Queue<Sprite> sprites = animationStates.get(entity.getState());
+		
+		
 		if (timeToUpdate() && sprites.size() > 1)
 			sprites = rotateQueue(sprites);
 		
@@ -43,6 +46,18 @@ public class AnimationHandler {
 				s = flipSprite(s);
 		
 		entity.setSprite(s);
+		
+		if (entity.getState() == STATE.DIE) {
+			dieAnimation(sprites);
+		}
+	}
+
+
+	private void dieAnimation(Queue<Sprite> sprites) {
+		if (sprites.size() == 1) {
+			dead = true;
+		}
+		sprites.poll();
 	}
 
 
@@ -68,6 +83,23 @@ public class AnimationHandler {
 		return temp;
 	}
 	
+	private void setupAnimation() {
+		File dir = new File("src/main/resources/" + entity.typeToString());
+		
+		File[] files = dir.listFiles();
+		for (File file : files) {
+			if (file.isDirectory()) {
+				Queue<Sprite> anim = new LinkedList<>();
+				for (File subFile : file.getAbsoluteFile().listFiles()) {
+					anim.add(new Sprite(new Texture(subFile.getAbsolutePath())));
+					animationStates.put(STATE.valueOf(file.getName().toUpperCase()), anim);
+				}
+			}
+			else 
+				System.out.println(entity.typeToString() + "'s art is not set up right");
+		}
+	}
+		
 	
 	
 	private void setupCharacter() {

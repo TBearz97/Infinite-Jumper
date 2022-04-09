@@ -26,6 +26,7 @@ public abstract class Entity {
 		ASCEND,
 		IDLE,
 		DESCEND,
+		DIE,
 	}
 
 	public Entity(float x, float y, EntityType type, GameMap map) {
@@ -116,4 +117,11 @@ public abstract class Entity {
 		return collidesWith(entity.getHitbox());
 	}
 
+	public EntityType getType() {
+		return type;
+	}
+	
+	public String typeToString() {
+		return type.toString();
+	}
 }

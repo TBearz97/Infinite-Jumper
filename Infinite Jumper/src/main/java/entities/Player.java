@@ -18,6 +18,7 @@ public class Player extends MovableEntity {
 		setState(STATE.IDLE);
 		animationHandler = new AnimationHandler(this, 0.15f);
 		PlayerID = id;
+		System.out.println(this.getType().toString());
 	}
 
 	
@@ -117,6 +118,7 @@ public class Player extends MovableEntity {
 	public void Live() {
 		setWeight(EntityType.Character.getWeight());
 		getController().setActive(true);
+		map.playerStatus.replace(this, false, true);
 	}
 	
 	public PlayerController getController() {
