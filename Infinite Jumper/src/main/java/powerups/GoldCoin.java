@@ -32,9 +32,8 @@ public class GoldCoin extends Entity implements PowerUp{
 
 	@Override
 	public void Activate(Player character) {
-		map.removeEntity(this);
 		if(timeState>=1f){
-			gui.PlatformerGame.addScore(10);
+			gui.PlatformerGame.addScore(10 * character.getInventory().get(this.getType()));
 		   timeState=0f; 
 		}
 	}
@@ -52,10 +51,7 @@ public class GoldCoin extends Entity implements PowerUp{
 	}
 
 	@Override
-	public Entity create(float x, float y) {
+	public PowerUp create(float x, float y) {
 		return new GoldCoin(x - this.getWidth()/2, y, map);
 	}
-
-	
-    
 }

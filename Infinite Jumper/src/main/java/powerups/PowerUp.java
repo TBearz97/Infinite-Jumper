@@ -1,6 +1,5 @@
 package powerups;
 
-import entities.Entity;
 import entities.Player;
 
 public interface PowerUp {
@@ -10,5 +9,5 @@ public interface PowerUp {
 	
 	int getSpawnRate();
 	
-	Entity create(float x, float y);
+	PowerUp create(float x, float y);
 }

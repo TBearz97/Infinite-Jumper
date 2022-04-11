@@ -33,9 +33,10 @@ public abstract class GameMap implements ApplicationListener {
 	public HashMap<Player, Boolean> playerStatus = new HashMap<Player, Boolean>();
 	public HashSet<Entity>entities;
 	private HashSet<Entity> removing = new HashSet<>();
+	private HashSet<Entity> adding = new HashSet<>();
 	
 	
-	protected Player player1 = new Player(250, 100, this, playerJumpVelocity, playerSpeed, Keys.UP, Keys.LEFT, Keys.RIGHT, Keys.DOWN, 1);
+	protected Player player1 = new Player(400, 272, this, playerJumpVelocity, playerSpeed, Keys.W, Keys.A, Keys.D, Keys.S, Keys.Q, Keys.E, 1);
 	protected Player player2;
 	public PowerUp multRes = new MultiplayerRespawn(0, 0, this);
 	public Camera cam;
@@ -47,7 +48,7 @@ public abstract class GameMap implements ApplicationListener {
 		playerStatus.put(player1, true);
 		entities.add(player1);
 		if (GUI.MultiPlayer){
-			player2 = new Player(400, 272, this, playerJumpVelocity, playerSpeed, Keys.W, Keys.A, Keys.D, Keys.S, 2);
+			player2 = new Player(250, 100, this, playerJumpVelocity, playerSpeed, Keys.UP, Keys.LEFT, Keys.RIGHT, Keys.DOWN, Keys.SHIFT_LEFT, Keys.CONTROL_LEFT, 2);
 			entities.add(player2);
 			playerStatus.put(player2, true);
 		}
@@ -58,6 +59,8 @@ public abstract class GameMap implements ApplicationListener {
 	public void render (OrthographicCamera camera, SpriteBatch batch) {
 		cam = camera;
 		entities.removeAll(removing);
+		entities.addAll(adding);
+		adding = new HashSet<>();
 		removing = new HashSet<>();
 		for(Entity entity:entities)
 			entity.render(batch);
@@ -68,6 +71,10 @@ public abstract class GameMap implements ApplicationListener {
 			if (entity instanceof MovableEntity)
 				((MovableEntity) entity).update(delta, gravity);
 		}
+	}
+	
+	public void addEntity(Entity e) {
+		adding.add(e);
 	}
 	
 	public void removeEntity(Entity e) {

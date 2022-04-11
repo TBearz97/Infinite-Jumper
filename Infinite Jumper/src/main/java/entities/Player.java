@@ -1,6 +1,11 @@
 package entities;
 
+import java.util.HashMap;
+import java.util.LinkedList;
+import java.util.Queue;
+
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+
 import enemy.Enemy;
 import map.GameMap;
 import powerups.PowerUp;
@@ -11,14 +16,19 @@ public class Player extends MovableEntity {
 	private PlayerController controller;
 	public int PlayerID;
 	private boolean passThrough = false;
+	
+	private HashMap<EntityType, Integer> inventory;
+	private Queue<PowerUp> inventoryQueue;
+	private float timeState = 0f;
 
-	public Player(float x, float y, GameMap map, float jumpVelocity, int SPEED, int JUMP, int LEFT, int RIGHT, int DOWN, int id) {
+	public Player(float x, float y, GameMap map, float jumpVelocity, int SPEED, int JUMP, int LEFT, int RIGHT, int DOWN, int ACTIVE, int DROP, int id) {
 		super(x, y, EntityType.Character, map, jumpVelocity, SPEED);
-		controller = new PlayerController(this, JUMP, LEFT, RIGHT, DOWN);
+		controller = new PlayerController(this, JUMP, LEFT, RIGHT, DOWN, ACTIVE, DROP);
 		setState(STATE.IDLE);
 		animationHandler = new AnimationHandler(this, 0.15f);
 		PlayerID = id;
-		System.out.println(this.getType().toString());
+		inventory = new HashMap<EntityType, Integer>();
+		inventoryQueue = new LinkedList<PowerUp>();
 	}
 
 	
@@ -31,6 +41,7 @@ public class Player extends MovableEntity {
 		if (!map.playerStatus.get(this)) {
 			setPos(-100, map.cam.position.y);
 		}
+		System.out.println(inventory.toString());
 	}
 	
 	
@@ -38,9 +49,20 @@ public class Player extends MovableEntity {
 		if (e instanceof Platform) 
 			passThrough = allowPassThrough((Platform) e);
 		
-		else if (e instanceof PowerUp) { 
-				((PowerUp) e).Activate(this);
+		else if (e instanceof PowerUp) {
+			if(timeState >=1f){
+				map.removeEntity(e);
+				inventoryQueue.add((PowerUp) e);
+				int amount = 0;
+				if (inventory.containsKey(e.getType())) {
+					amount = inventory.get(e.getType()) + 1;
+					inventory.replace(e.getType(), amount);
+				} else
+					inventory.put(e.getType(), 1);
+				timeState=0f; 
 			}
+			timeState += 0.1f;
+		}
 		
 		else if (e instanceof Enemy) {
 			((Enemy) e).Attack(this);
@@ -123,5 +145,13 @@ public class Player extends MovableEntity {
 	
 	public PlayerController getController() {
 		return controller;
+	}
+	
+	public HashMap<EntityType, Integer> getInventory(){
+		return inventory;
+	}
+	
+	public Queue<PowerUp> getInventoryQueue() {
+		return inventoryQueue;
 	}
 }

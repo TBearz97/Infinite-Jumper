@@ -2,21 +2,25 @@ package entities;
 
 import com.badlogic.gdx.Gdx;
 
+import powerups.PowerUp;
+
 
 public class PlayerController {
-	private MovableEntity entity;
-	private int JUMP, LEFT, RIGHT, DOWN;
+	private Player entity;
+	private int JUMP, LEFT, RIGHT, DOWN, ACTIVE, DROP;
 	private int jumpBufferFrames = 0;
 	private int downBufferFrames = 0;
 	private boolean active = true;
 	private boolean down = false;
 
-	public PlayerController(MovableEntity entity, int JUMP, int LEFT, int RIGHT, int DOWN) {
+	public PlayerController(Player entity, int JUMP, int LEFT, int RIGHT, int DOWN, int ACTIVE, int DROP) {
 		this.entity = entity;
 		this.JUMP = JUMP;
 		this.LEFT = LEFT;
 		this.RIGHT = RIGHT;
 		this.DOWN = DOWN;
+		this.ACTIVE = ACTIVE;
+		this.DROP = DROP;
 	}
 
 	public void receiveControllerInput() {
@@ -34,10 +38,15 @@ public class PlayerController {
 				downBufferFrames = 10;
 			}
 			
+			if (Gdx.input.isKeyJustPressed(ACTIVE)) {
+				active();
+			}
+			if (Gdx.input.isKeyJustPressed(DROP)){
+				drop();
+			}
+			
 			if (jumpBufferFrames > 0)
 				jump();
-			
-
 			else if (downBufferFrames > 0) {
 				down = true;
 				fall();
@@ -49,6 +58,22 @@ public class PlayerController {
 		}
 	}
 	
+	private void drop() {
+		if (!entity.getInventory().isEmpty()) {
+			Entity x = (Entity) entity.getInventoryQueue().poll();
+			entity.getInventory().remove(x.getType());
+			entity.map.addEntity(x);
+		}
+	}
+
+	private void active() {
+		if (!entity.getInventory().isEmpty()) {
+			entity.getInventoryQueue().peek().Activate(entity);
+			Entity x = (Entity) entity.getInventoryQueue().poll();
+			entity.getInventory().remove(x.getType());
+		}
+	}
+
 	public boolean directionalInput() {
 		return Gdx.input.isKeyPressed(LEFT) || Gdx.input.isKeyPressed(RIGHT);
 	}
