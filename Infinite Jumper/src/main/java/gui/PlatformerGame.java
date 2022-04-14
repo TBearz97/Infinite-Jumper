@@ -25,7 +25,6 @@ public class PlatformerGame implements Screen{
 	float maxSpeed = 1.2f;
 	float timeState=0f;
 	private Sound sound;
-	private Music music;
 
 
 
@@ -44,12 +43,13 @@ public class PlatformerGame implements Screen{
 		cam.position.x= 250;
 		cam.position.y= 250;
 		cam.update();
-		music = Gdx.audio.newMusic(Gdx.files.internal("src/main/resources/map/file_example_OOG_1MG.ogg"));
-		music.setLooping(true);
-		music.play();
-		music.setVolume(1.0f);
+
+
 
 		gameMap = new TiledGameMap();
+		D2game.menuMusic.dispose();
+		D2game.ingamemusic.play();
+
 	}
 
 
@@ -59,7 +59,6 @@ public class PlatformerGame implements Screen{
 	public void dispose () {
 		batch.dispose();
 		gameMap.dispose();
-		music.dispose();
 
 	}
 
@@ -80,7 +79,7 @@ public class PlatformerGame implements Screen{
 		Gdx.gl.glBlendFunc(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA);
 		Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 
-		
+
 		String yourScore = "score:";
 
 
@@ -135,6 +134,9 @@ public class PlatformerGame implements Screen{
 	
 	public void restart() {
 		game.setScreen(new PlatformerGame(game));
+		D2game.ingamemusic.stop();
+		D2game.ingamemusic.play();
+
 		score = 0;
 
 	}
