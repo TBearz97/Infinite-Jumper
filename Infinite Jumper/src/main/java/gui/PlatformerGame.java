@@ -3,6 +3,8 @@ package gui;
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
+import com.badlogic.gdx.audio.Music;
+import com.badlogic.gdx.audio.Sound;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
@@ -22,7 +24,10 @@ public class PlatformerGame implements Screen{
 	float cameraSpeed = 0.4f;
 	float maxSpeed = 1.2f;
 	float timeState=0f;
-	
+	private Sound sound;
+	private Music music;
+
+
 
 
 
@@ -39,6 +44,10 @@ public class PlatformerGame implements Screen{
 		cam.position.x= 250;
 		cam.position.y= 250;
 		cam.update();
+		music = Gdx.audio.newMusic(Gdx.files.internal("src/main/resources/map/file_example_OOG_1MG.ogg"));
+		music.setLooping(true);
+		music.play();
+		music.setVolume(1.0f);
 
 		gameMap = new TiledGameMap();
 	}
@@ -50,6 +59,7 @@ public class PlatformerGame implements Screen{
 	public void dispose () {
 		batch.dispose();
 		gameMap.dispose();
+		music.dispose();
 
 	}
 
