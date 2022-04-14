@@ -2,6 +2,7 @@ package entities;
 
 import com.badlogic.gdx.Gdx;
 
+import gui.D2game;
 import powerups.PowerUp;
 
 
@@ -31,8 +32,8 @@ public class PlayerController {
 			else if (Gdx.input.isKeyPressed(RIGHT))
 				moveRight();
 			
-			if (Gdx.input.isKeyJustPressed(JUMP))
-				jumpBufferFrames = 10;
+			if (Gdx.input.isKeyJustPressed(JUMP)){ ;
+				jumpBufferFrames = 10;}
 			
 			else if (Gdx.input.isKeyJustPressed(DOWN)) {
 				downBufferFrames = 10;
@@ -92,13 +93,17 @@ public class PlayerController {
 	}
 	
 	private void jump() {
-		if (entity.isGrounded())
+		if (entity.isGrounded()){
+			D2game.GUIclick.play();
 			entity.update(Gdx.graphics.getDeltaTime(), entity.getJumpVelocity());
+		}
 	}
 	
 	private void fall() {
-		if (entity.isGrounded())
+		if (entity.isGrounded()){
+			D2game.GUIclick.play();
 			entity.update(Gdx.graphics.getDeltaTime(), -entity.getJumpVelocity()/4);
+		}
 	}
 	
 	public void setActive(boolean active) {

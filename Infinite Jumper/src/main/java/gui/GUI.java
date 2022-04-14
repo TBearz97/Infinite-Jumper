@@ -57,6 +57,8 @@ public class GUI implements Screen{
 		if(Gdx.input.getX() < x + PLAY_BUTTON_WIDTH && Gdx.input.getX() > x && 500 - Gdx.input.getY() < PLAY_BUTTON_Y + PLAY_BUTTON_HEIGHT && 500 - Gdx.input.getY() > PLAY_BUTTON_Y) { // finds area where play button is
 			game.batch.draw(playButtonActive, x, PLAY_BUTTON_Y, PLAY_BUTTON_WIDTH, PLAY_BUTTON_HEIGHT);// if mouse is over play button change to active play button
 			if (Gdx.input.isTouched()) {
+				long id = D2game.GUIclick.play();
+				D2game.GUIclick.setLooping(id, false);
 				game.setScreen(new PlatformerGame(game)); // if play button is clicked start new screen platformergame
 			}
 		}
@@ -66,12 +68,17 @@ public class GUI implements Screen{
 
 		x = 500 / 2 - EXIT_BUTTON_WIDTH / 2;
 		if(Gdx.input.getX() < x + EXIT_BUTTON_WIDTH && Gdx.input.getX() > x && 500 - Gdx.input.getY() < EXIT_BUTTON_Y + EXIT_BUTTON_HEIGHT && 500 - Gdx.input.getY() > EXIT_BUTTON_Y) { // finds area where exit button is
+
+
 			game.batch.draw(exitButtonActive, x, EXIT_BUTTON_Y, EXIT_BUTTON_WIDTH, EXIT_BUTTON_HEIGHT); // if mouse is there draw active exit button
 			if (Gdx.input.isTouched()) { // if pressed exit game
+				long id = D2game.GUIclick.play();
+				D2game.GUIclick.setLooping(id, false);
 				Gdx.app.exit();
 			}
 		}
 		else {
+			D2game.menuMusic.stop();
 			game.batch.draw(exitButtonInactive, x, EXIT_BUTTON_Y, EXIT_BUTTON_WIDTH, EXIT_BUTTON_HEIGHT); // else draw inactive exit button
 		}
 
@@ -80,6 +87,8 @@ public class GUI implements Screen{
 			game.batch.draw(twoPlayerButton, x, TWO_PLAYER_BUTTON_y, TWO_PLAYER_BUTTON_WIDTH, TWO_PLAYER_BUTTON_HEIGHT);
 			if (Gdx.input.isTouched()) { // if pressed exit game
 				MultiPlayer = true;
+				long id = D2game.GUIclick.play();
+				D2game.GUIclick.setLooping(id, false);
 				game.setScreen(new PlatformerGame(game));
 			}
 		}
