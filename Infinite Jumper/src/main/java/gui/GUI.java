@@ -72,8 +72,7 @@ public class GUI implements Screen{
 
 			game.batch.draw(exitButtonActive, x, EXIT_BUTTON_Y, EXIT_BUTTON_WIDTH, EXIT_BUTTON_HEIGHT); // if mouse is there draw active exit button
 			if (Gdx.input.isTouched()) { // if pressed exit game
-				long id = D2game.GUIclick.play();
-				D2game.GUIclick.setLooping(id, false);
+				D2game.GUIclick.play();
 				Gdx.app.exit();
 			}
 		}

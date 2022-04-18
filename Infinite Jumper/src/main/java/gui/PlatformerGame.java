@@ -133,6 +133,7 @@ public class PlatformerGame implements Screen{
 	
 	
 	public void restart() {
+		D2game.deathSound.play();
 		game.setScreen(new PlatformerGame(game));
 		D2game.ingamemusic.stop();
 		D2game.ingamemusic.play();

@@ -94,14 +94,14 @@ public class PlayerController {
 	
 	private void jump() {
 		if (entity.isGrounded()){
-			D2game.GUIclick.play();
+			D2game.jumpSound.play();
 			entity.update(Gdx.graphics.getDeltaTime(), entity.getJumpVelocity());
 		}
 	}
 	
 	private void fall() {
 		if (entity.isGrounded()){
-			D2game.GUIclick.play();
+			D2game.jumpSound.play();
 			entity.update(Gdx.graphics.getDeltaTime(), -entity.getJumpVelocity()/4);
 		}
 	}

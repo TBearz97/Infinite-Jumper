@@ -2,6 +2,7 @@ package entities;
 
 
 import com.badlogic.gdx.Gdx;
+import gui.D2game;
 import map.GameMap;
 import utility.CollisionRect;
 
@@ -98,6 +99,7 @@ public abstract class MovableEntity extends Entity {
 		for (Entity ent : map.getEntities()) {
 			if (ent != this && ent.collidesWith(futureHitbox)) {
 				interact(ent);
+
 				if (canCollide(ent))
 					collides = true;
 			}

@@ -7,6 +7,7 @@ import java.util.Queue;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 import enemy.Enemy;
+import gui.D2game;
 import map.GameMap;
 import powerups.PowerUp;
 import utility.AnimationHandler;
@@ -52,6 +53,7 @@ public class Player extends MovableEntity {
 		else if (e instanceof PowerUp) {
 			if(timeState >=1f){
 				map.removeEntity(e);
+				D2game.coinSound.play();
 				inventoryQueue.add((PowerUp) e);
 				int amount = 0;
 				if (inventory.containsKey(e.getType())) {
