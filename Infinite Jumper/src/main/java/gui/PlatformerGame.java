@@ -9,6 +9,9 @@ import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.utils.viewport.FitViewport;
+import com.badlogic.gdx.utils.viewport.Viewport;
+
 import map.GameMap;
 import map.TiledGameMap;
 
@@ -18,6 +21,7 @@ public class PlatformerGame implements Screen{
 	OrthographicCamera cam;
 	Game game;
 	GameMap gameMap;
+	private Viewport viewport;	
 	public static int score = 0;
 	float deltaX, deltaY;
 	int scoreplacement = 475;
@@ -39,7 +43,7 @@ public class PlatformerGame implements Screen{
 
 		cam = new OrthographicCamera();
 		cam.setToOrtho(false,w,h);
-
+        viewport = new FitViewport(500, 500, cam);
 		cam.position.x= 250;
 		cam.position.y= 250;
 		cam.update();
@@ -82,7 +86,6 @@ public class PlatformerGame implements Screen{
 
 		String yourScore = "score:";
 
-
 		
 
 	    BitmapFont yourBitmapFontName = new BitmapFont();
@@ -114,7 +117,8 @@ public class PlatformerGame implements Screen{
 		yourBitmapFontName.setColor(1.0f, 1.0f, 1.0f, 1.0f);
  
 		yourBitmapFontName.draw(batch, yourScore, 400, cam.position.y + 225); 
-
+		
+		//viewport.update(1500, 1000);
 		
 		batch.end();
 		timeState+=Gdx.graphics.getDeltaTime();
@@ -145,7 +149,7 @@ public class PlatformerGame implements Screen{
 
 	@Override
 	public void resize(int width, int height) {
-		// TODO Auto-generated method stub
+		viewport.update(width,height);
 
 	}
 
