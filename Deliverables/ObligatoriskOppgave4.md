@@ -21,7 +21,6 @@ https://github.com/TBearz97/Team-5/projects/1
 
    -    Andrej – Testing
 
-**All grafikk er laget av oss.**
 
 ### Referat fra møter siden forrige leveranse:
 
@@ -102,6 +101,14 @@ Vi er alle enig om at prosjektet har i sin helhet gått veldig bra. **Hva har vi
 
 #### **Klassediagram:**
 ![Klassediagram](Infinite%20Jumper%20Diagram.png "Klassediagram").
+
+### **Kilder:**
+**All grafikk er laget av oss.**
+
+Lydeffekter (alle filer i resources/music) er tatt fra: https://mixkit.co/free-sound-effects/
+
+
+
 
 
 
