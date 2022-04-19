@@ -1,5 +1,6 @@
 package entities;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.Queue;
@@ -19,6 +20,7 @@ public class Player extends MovableEntity {
 	private boolean passThrough = false;
 	
 	private HashMap<EntityType, Integer> inventory;
+	private ArrayList<PowerUp> inventoryList;
 	private Queue<PowerUp> inventoryQueue;
 	private float timeState = 0f;
 
@@ -30,6 +32,7 @@ public class Player extends MovableEntity {
 		PlayerID = id;
 		inventory = new HashMap<EntityType, Integer>();
 		inventoryQueue = new LinkedList<PowerUp>();
+		inventoryList = new ArrayList<PowerUp>();
 	}
 
 	
@@ -43,6 +46,7 @@ public class Player extends MovableEntity {
 			setPos(-100, map.cam.position.y);
 		}
 		System.out.println(inventory.toString());
+		System.out.println(inventoryList.toString());
 	}
 	
 	
@@ -54,7 +58,8 @@ public class Player extends MovableEntity {
 			if(timeState >=1f){
 				map.removeEntity(e);
 				D2game.coinSound.play();
-				inventoryQueue.add((PowerUp) e);
+				
+				inventoryList.add((PowerUp) e);
 				int amount = 0;
 				if (inventory.containsKey(e.getType())) {
 					amount = inventory.get(e.getType()) + 1;
@@ -155,5 +160,9 @@ public class Player extends MovableEntity {
 	
 	public Queue<PowerUp> getInventoryQueue() {
 		return inventoryQueue;
+	}
+	
+	public ArrayList<PowerUp> getInventoryList(){
+		return inventoryList;
 	}
 }

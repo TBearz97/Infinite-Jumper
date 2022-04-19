@@ -18,6 +18,7 @@ import gui.GUI;
 import powerups.GoldCoin;
 import powerups.MultiplayerRespawn;
 import powerups.PowerUp;
+import powerups.SpawnPlatform;
 
 
 public abstract class GameMap implements ApplicationListener {
@@ -52,6 +53,7 @@ public abstract class GameMap implements ApplicationListener {
 			entities.add(player2);
 			playerStatus.put(player2, true);
 		}
+		spawnables.add(new SpawnPlatform(0, 0, this));
 		spawnables.add(new GoldCoin(0, 0, this));
 		enemies.add(new Bug(0, 0, this, bugSpeed));
 	}
@@ -59,11 +61,12 @@ public abstract class GameMap implements ApplicationListener {
 	public void render (OrthographicCamera camera, SpriteBatch batch) {
 		cam = camera;
 		entities.removeAll(removing);
-		entities.addAll(adding);
-		adding = new HashSet<>();
 		removing = new HashSet<>();
 		for(Entity entity:entities)
 			entity.render(batch);
+		
+		entities.addAll(adding);
+		adding = new HashSet<>();
 	}
 
 	public void update (float delta) {

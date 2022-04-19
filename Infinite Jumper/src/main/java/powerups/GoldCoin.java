@@ -32,9 +32,8 @@ public class GoldCoin extends Entity implements PowerUp{
 
 	@Override
 	public void Activate(Player character) {
-		if(timeState>=1f){
+		if (character.getInventory().containsKey(this.getType())) {
 			gui.PlatformerGame.addScore(10 * character.getInventory().get(this.getType()));
-		   timeState=0f; 
 		}
 	}
 

@@ -1,5 +1,7 @@
 package entities;
 
+import java.util.ArrayList;
+
 import com.badlogic.gdx.Gdx;
 
 import gui.D2game;
@@ -68,10 +70,17 @@ public class PlayerController {
 	}
 
 	private void active() {
+		ArrayList<PowerUp> removing = new ArrayList<>();
 		if (!entity.getInventory().isEmpty()) {
-			entity.getInventoryQueue().peek().Activate(entity);
-			Entity x = (Entity) entity.getInventoryQueue().poll();
-			entity.getInventory().remove(x.getType());
+				Entity x = (Entity) entity.getInventoryList().get(0);
+				entity.getInventoryList().remove(0).Activate(entity);
+				entity.getInventory().remove(x.getType());
+				for (PowerUp pu : entity.getInventoryList()) {
+					Entity powUp = (Entity) pu;
+					if (powUp.getType() == x.getType())
+						removing.add(pu);
+				}
+				entity.getInventoryList().removeAll(removing);
 		}
 	}
 
