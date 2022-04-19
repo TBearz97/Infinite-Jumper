@@ -30,11 +30,8 @@ https://github.com/TBearz97/Team-5/projects/1
 
 Retrospektiv: I løpet av de siste månende har vi blitt flinkere til å samarbeide på programmerings oppgaver, noe vi har hatt lite erfaring med tidligere. Vi har blitt bedre til å møtes for å diskutere fremtidige oppgaver, og gi sammendrag av hva vi har gjort. Ved spørsmålet om hva som kan forbedres så føler vi at det er lite forbedringspotensialle på prosjektstrukuren vår. Det ble sagt at om gruppen hadde vært større kunne vi hatt problemer med kommunikasjon når det gjelder kommentering av kode osv.
 
-• 
+• Jobbet med manuelle tester, power ups og HUD
 
-• 
-
-• 
 
 **Møte ---- (Alle tilstedet):**
 
@@ -89,6 +86,15 @@ Vi er alle enig om at prosjektet har i sin helhet gått veldig bra. **Hva har vi
 - Flere fiender: Større variasjon i fiender som også beveger seg annerledes.
 
 ### **MVP og annet:**
+**Prioriteringer og hva vi har gjort siden forrige gang**
+- I denne omgangen har den øverste prioritering vært tester, men grunnet at spillet vårt er koblet til grafikk måtte disse testene være manuelle. Vi har skrevet manuelle tester i filen (obligatoriskOppgave4.md)
+- Etter testingen har prioritering vært å fullføre kravene i stretch goals. 
+- Musikk/lyd, power ups, manuelle tester har blitt gjort siden forrige gang
+
+
+
+
+
 #### **Brukerhistorie:**
 
 
