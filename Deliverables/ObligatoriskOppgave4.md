@@ -24,7 +24,7 @@ https://github.com/TBearz97/Team-5/projects/1
 
 ### Referat fra møter siden forrige leveranse:
 
-**Møte 19/04 (Alle tilstedet):**
+**Møte 19/04 (Mikkel, Torbjørn og Jonas tilstedet):**
 
  I dette møtet startet vi med å diskutere punktene fra deloppgave 1 før siste obligatorisk oppgave. Vi ble enig i om at alt fortsatt fungerte bra. Rollene vi har er tilstrekelig og fungerer bra. I tillegg er alle medlemer er fornøyd med både gruppedynamikken og kommunikasjonen.
 
@@ -101,6 +101,116 @@ Vi er alle enig om at prosjektet har i sin helhet gått veldig bra. **Hva har vi
 
 #### **Klassediagram:**
 ![Klassediagram](Infinite%20Jumper%20Diagram.png "Klassediagram").
+
+## **Manuele tester**
+
+Grunnet at hele spillet vårt et knyttet opp til texture måtte vi teste spillet manuelt. 
+
+### **GUI test**
+**Hover test**
+- Svev musepilen over knappene i GUI det vil komme ny grafikk for knappene.
+
+**Single player knapp test**
+- Trykk på single player knappen. Det vil spilles en lydeffekt også vil spillet lastes. Det blir spawnet en spiller.
+
+**Multiplayer knapp test**
+- Trykk på multiplayer knappen. Det vil spilles en lydeffekt også vil spillet lastes. Det blir spawnet to spillere.
+
+**Exit knapp test**
+- Trykk på exit knappen så skal spillet bli avsluttet.
+
+
+### **Spiller bevegelse**
+
+**Single Player:**
+
+**Test bevegelse høyere**
+- trykk "D" og se spilleren beveger seg til høyere 
+
+**Test bevegelse venstere**
+- trykk "A" og se spilleren beveger seg til venstere
+
+
+**Test bevegelse hopp**
+- trykk "W" og se spilleren hopper
+
+
+**Test bevegelse fall gjennom plattform**
+- trykk "S" mens spiller står på en plattform. Spilleren vil deretter falle gjennom platformen
+
+**Multiplayer**
+
+**Test bevegelse høyere**
+- trykk "piltast høyere" og se spiller #2 beveger seg til høyere
+
+**Test bevegelse venstere**
+- trykk "piltast venstere" og se spiller #2 beveger seg til venstere
+
+
+**Test bevegelse hopp**
+- trykk "piltast opp" og se spiller #2 hopper
+
+
+**Test bevegelse fall gjennom plattform**
+- trykk "piltast ned" mens spiller står på en plattform. Spiller #2 vil deretter falle gjennom platformen
+
+### **Fiende bevegelse test**
+**BUG (grønne monsteret)**
+- Start spillet, deretter skal flere bugs bevege seg automatisk til høyere, når de treffer siden av en platform skal de starte å bevege seg mot venstere. 
+
+
+
+
+### **Kollisions test**
+**Kollision spiller og gullmynt**
+- Beveg spilleren mot en gullmynt. Gullmynt skal bli plukket opp "forsvinne" og bli lagt til i inventory. En mynt lydeffekt vil også bli spilt
+
+**Kollision spiller og fiende**
+- Beveg spilleren mot en fienede. Spilleren vil dø, og spillet vil starte på nytt. En døds lydeffekt vil bli spilt 
+
+**Kollision spiller og platform (isgrounded)**
+- Spilleren skal ikke falle gjennom bakken dersom den står på en platform (så lenge "S" eller "piltast ned" ikke blir trykket på). Dersom spilleren ikke er på en platform skal den ikke kunne hoppe.
+- Beveg spilleren under en platform og hopp ("trykk W") spilleren skal kunne hoppe gjennom platformen. 
+
+### **Score test**
+**Basic score**
+- Start spillet deretter vil score gå opp med 1 per sekund 
+
+**Gold coin brukt**
+- bruk/plukk opp en gold coin så går score opp med 10
+
+### **Kamera test**
+**Kamera bevegelse**
+- Etter spiller blir startet, beveger kamera seg oppover. Kamera bevegelsen blir raskere det høyere score er. Når score er 600 slutter kamera å bli raskere
+
+### **Spawning test**
+**Platform spawning**
+- Start spillet og begynn å beveg spilleren oppover platformene. Nye platformer skal bli spawnet mens kamera beveger seg oppover. De nederste platformene som er ute av kamerat syn blir borte.
+  
+**Fiende spawning**
+-Start spillet og begynn å beveg spilleren oppover platformene. Nye fiender skal bli spawnet på platformer når kamera beveger seg oppover. 
+
+
+
+
+
+### **Død test**
+**Fall test**
+- Beveg spilleren slik at den ikke lenger er i kamera sitt synspunkt. Spilleren skal deretter død og spillet skal starte på nytt
+
+**Kolission med fiende test**
+- Beveg spilleren slik at den kolliderer med en fiende. Spilleren skal dø og spillet skal startes på nytt
+
+**Respawn test**
+- Etter spilleren dør, vil src/main/resources/Music/death.wav lydeffekten bli spilt. Deretter skal score bli satt til 0, og spilleren skal respawne på startplatformen.
+
+
+
+
+
+
+
+
 
 ### **Kilder:**
 **All grafikk er laget av oss.**
