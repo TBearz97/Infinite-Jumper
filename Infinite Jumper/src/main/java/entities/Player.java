@@ -143,7 +143,14 @@ public class Player extends MovableEntity {
 		getController().setActive(false);
 		map.playerStatus.replace(this, true, false);
 	}
-	
+	public void Stun() {
+		setState(STATE.IDLE);
+		
+		
+	}
+	public void Reflect() {
+
+	}
 	public void Live() {
 		setWeight(EntityType.Character.getWeight());
 		getController().setActive(true);

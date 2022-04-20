@@ -115,4 +115,9 @@ public abstract class MovableEntity extends Entity {
 	public float getJumpVelocity () {
 		return jumpVelocity;
 	}
+
+	public boolean canCollide() {
+		// TODO Auto-generated method stub
+		return false;
+	}
 }
