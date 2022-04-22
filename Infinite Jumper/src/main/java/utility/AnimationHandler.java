@@ -12,10 +12,7 @@ import com.badlogic.gdx.graphics.g2d.Sprite;
 
 import entities.Entity;
 import entities.Entity.STATE;
-import powerups.GoldCoin;
-import powerups.MultiplayerRespawn;
 import entities.MovableEntity;
-import entities.Player;
 
 
 public class AnimationHandler {
@@ -98,55 +95,5 @@ public class AnimationHandler {
 			else 
 				System.out.println(entity.typeToString() + "'s art is not set up right");
 		}
-	}
-		
-	
-	
-	private void setupCharacter() {
-		Queue<Sprite> run = new LinkedList<>();
-		Queue<Sprite> idle = new LinkedList<>();
-		Queue<Sprite> ascend = new LinkedList<>();
-		Queue<Sprite> descend = new LinkedList<>();
-		run.add(new Sprite(new Texture("character/characterRun0.png")));
-		run.add(new Sprite(new Texture("character/characterRun1.png")));
-		run.add(new Sprite(new Texture("character/characterRun2.png")));
-		idle.add(new Sprite(new Texture("character/characterIdle0.png")));
-		idle.add(new Sprite(new Texture("character/characterIdle1.png")));
-		idle.add(new Sprite(new Texture("character/characterIdle0.png")));
-		idle.add(new Sprite(new Texture("character/characterIdle2.png")));
-		ascend.add(new Sprite(new Texture("character/characterJump.png")));
-		descend.add(new Sprite(new Texture("character/characterFall.png")));
-		animationStates.put(STATE.RUN, run);
-		animationStates.put(STATE.IDLE, idle);
-		animationStates.put(STATE.ASCEND, ascend);
-		animationStates.put(STATE.DESCEND, descend);
-		entity.setSprite(idle.peek());
-	}
-	
-	
-	private void setupGoldCoin() {
-		Queue<Sprite> rotate = new LinkedList<>();
-		rotate.add(new Sprite(new Texture("Coin/Coin0.png")));
-		rotate.add(new Sprite(new Texture("Coin/Coin1.png")));
-		rotate.add(new Sprite(new Texture("Coin/Coin2.png")));
-		rotate.add(new Sprite(new Texture("Coin/Coin3.png")));
-		rotate.add(new Sprite(new Texture("Coin/Coin4.png")));
-		rotate.add(new Sprite(new Texture("Coin/Coin5.png")));
-		animationStates.put(STATE.STATIC, rotate);
-		entity.setSprite(rotate.peek());
-	}
-	
-
-
-
-	private void setupRespawn() {
-		Queue<Sprite> rotate = new LinkedList<>();
-		rotate.add(new Sprite(new Texture("MultiplayerRespawn/Green Plus1.png")));
-		rotate.add(new Sprite(new Texture("MultiplayerRespawn/Green Plus2.png")));
-		rotate.add(new Sprite(new Texture("MultiplayerRespawn/Green Plus3.png")));
-		rotate.add(new Sprite(new Texture("MultiplayerRespawn/Green Plus4.png")));
-		rotate.add(new Sprite(new Texture("MultiplayerRespawn/Green Plus5.png")));
-		animationStates.put(STATE.STATIC, rotate);
-		entity.setSprite(rotate.peek());
 	}
 }

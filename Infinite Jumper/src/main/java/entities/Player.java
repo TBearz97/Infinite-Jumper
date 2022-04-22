@@ -7,6 +7,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Queue;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 import enemy.Enemy;
@@ -24,6 +25,9 @@ public class Player extends MovableEntity {
 	private ArrayList<PowerUp> inventoryList;
 	private Queue<PowerUp> inventoryQueue;
 	private float timeState = 0f;
+	public float rageTime = 0f;
+	public float maxRageTime;
+	private boolean rage = false;
 
 	public Player(float x, float y, GameMap map, float jumpVelocity, int SPEED, int JUMP, int LEFT, int RIGHT, int DOWN, int ACTIVE, int DROP, int id) {
 		super(x, y, EntityType.Character, map, jumpVelocity, SPEED);
@@ -46,8 +50,11 @@ public class Player extends MovableEntity {
 		if (!map.playerStatus.get(this)) {
 			setPos(-100, map.cam.position.y);
 		}
+		if (Rage()) {
+			rageTime+=Gdx.graphics.getDeltaTime();
+		}
 		System.out.println(inventory.toString());
-		System.out.println(inventoryList.toString());
+		System.out.println(rageTime);
 	}
 	
 	@Override
@@ -72,11 +79,15 @@ public class Player extends MovableEntity {
 					timeState=0f; 
 				}
 				timeState += 0.1f;
+		}
+		
+		else if (e instanceof Enemy) {
+			if (Rage())
+				((Enemy) e).Die();
+			else
+				((Enemy) e).Attack(this);
 			}
 			
-			else if (e instanceof Enemy) {
-				((Enemy) e).Attack(this);
-				}
 		}
 		passThrough = platformPassThrough;
 	}
@@ -176,6 +187,7 @@ public class Player extends MovableEntity {
 		getController().setActive(false);
 		map.playerStatus.replace(this, true, false);
 	}
+	
 	public void Stun() {
 		setState(STATE.IDLE);
 		
@@ -184,6 +196,16 @@ public class Player extends MovableEntity {
 	public void Reflect() {
 
 	}
+	
+	public boolean Rage () {
+		if (rageTime < maxRageTime) {
+			return true;
+		} else {
+			rage = false;
+			return false;
+		}
+	}
+	
 	public void Live() {
 		setWeight(EntityType.Character.getWeight());
 		getController().setActive(true);
@@ -206,4 +228,12 @@ public class Player extends MovableEntity {
 		return inventoryList;
 	}
 
+	
+	public boolean getRage () {
+		return rage;
+	}
+	
+	public void setRage(boolean rage) {
+		this.rage = rage;
+	}
 }
