@@ -38,7 +38,7 @@ public abstract class Entity {
 		this.width = type.getWidth();
 		this.height = type.getHeight();
 		this.weight = type.getWeight();
-		animHandler = new AnimationHandler(this, 0.1f);
+		animHandler = new AnimationHandler(this, type.getTimeInterval());
 		this.sprite = animHandler.getSprite();
 	}
 	

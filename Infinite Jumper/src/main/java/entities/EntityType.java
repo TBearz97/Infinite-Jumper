@@ -2,22 +2,23 @@ package entities;
 
 public enum EntityType {
 
-	Bug(16,16,20),
-	Coin(20,20, 0),
-	Character(12, 32 ,40),
-	Flying(16,16,20),
-	Platform(64, 16, 0),
-	MultiplayerRespawn(20, 20, 0),
-	SpawnPlatform(20,20,0),
-	Rage (20,20,0),
-	Rock(16,15,20);
+	Bug(16,16,20, 0.1f),
+	Coin(20,20, 0, 0.1f),
+	Character(12, 32 ,40, 0.15f),
+	Flying(16,16,20, 0.1f),
+	Platform(64, 16, 0, 0.1f),
+	MultiplayerRespawn(20, 20, 0, 0.1f),
+	SpawnPlatform(20,20,0, 0.1f),
+	Rage (20,20,0, 0.1f),
+	Rock(16,15,20, 0.1f);
 	private int width, height;
-	private float weight;
+	private float weight, timeInterval;
 
-	private EntityType(int width, int height, float weight) {
+	private EntityType(int width, int height, float weight, float timeInterval) {
 		this.width = width;
 		this.height = height;
 		this.weight = weight;
+		this.timeInterval = timeInterval;
 	}
 
 	public int getWidth() {
@@ -30,5 +31,9 @@ public enum EntityType {
 
 	public float getWeight() {
 		return weight;
+	}
+	
+	public float getTimeInterval() {
+		return timeInterval;
 	}
 }
