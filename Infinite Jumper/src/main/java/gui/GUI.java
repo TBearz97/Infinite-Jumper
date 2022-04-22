@@ -5,9 +5,12 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.utils.Scaling;
+import com.badlogic.gdx.utils.viewport.FitViewport;
+import com.badlogic.gdx.utils.viewport.ScalingViewport;
 
 
-public class GUI implements Screen{
+public class GUI extends ScalingViewport implements Screen {
 	public static final int PLAY_BUTTON_WIDTH = 300;
 	public static final int PLAY_BUTTON_HEIGHT = 120;
 	public static final int EXIT_BUTTON_WIDTH = 300;
@@ -30,8 +33,12 @@ public class GUI implements Screen{
 	Texture twoPlayerButtonInactive;
 	Texture background = new Texture("InfiniteMap/Background.png");
 
-	public GUI(D2game game) {
+	public GUI(float worldWidth, float worldHeight, D2game game) {
+		super(Scaling.fit, worldWidth, worldHeight);
 		this.game = game;
+		
+		//PLAY_BUTTON_HEIGHT = Gdx.graphics.getHeight();
+		
 		//sets Texture as new png
 		playButtonActive = new Texture("menu/singleplayer2.png");
 		playButtonInactive = new Texture("menu/singleplayer.png");
@@ -39,10 +46,13 @@ public class GUI implements Screen{
 		exitButtonInactive = new Texture("menu/quit.png");
 		twoPlayerButton = new Texture("menu/multiplayer2.png");
 		twoPlayerButtonInactive = new Texture("menu/multiplayer.png");
+		
 
 	}
 
 
+	
+		
 	@Override
 	public void show() {}
 
@@ -50,6 +60,7 @@ public class GUI implements Screen{
 	public void render(float delta) {
 		Gdx.gl.glClearColor(1, 1, 1, 1); //Sets color
 		Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
+		
 		game.batch.begin();
 		game.batch.draw(background, 0, 0);
 
@@ -103,7 +114,7 @@ public class GUI implements Screen{
 
 	@Override
 	public void resize(int width, int height) {}
-
+    
 	@Override
 	public void pause() {}
 

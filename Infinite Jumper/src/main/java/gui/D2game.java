@@ -19,7 +19,7 @@ public class D2game extends Game{
 	public void create() {
 
 		batch = new SpriteBatch();
-		this.setScreen(new GUI(this)); //Sets new screen to GUI
+		this.setScreen(new GUI(500, 500, this)); //Sets new screen to GUI
 		ingamemusic = Gdx.audio.newMusic(Gdx.files.internal("src/main/resources/Music/file_example_OOG_1MG.ogg"));
 		menuMusic = Gdx.audio.newMusic(Gdx.files.internal("src/main/resources/Music/file_example_OOG_1MG.ogg"));
 		coinSound = Gdx.audio.newSound(Gdx.files.internal("src/main/resources/Music/coin.wav"));

@@ -29,7 +29,7 @@ public class PlatformerGame implements Screen{
 	float maxSpeed = 1.2f;
 	float timeState=0f;
 	private Sound sound;
-
+	private HUD hud;
 
 
 
@@ -40,14 +40,16 @@ public class PlatformerGame implements Screen{
 		batch = new SpriteBatch();
 		float w = Gdx.graphics.getWidth();
 		float h = Gdx.graphics.getHeight();
-
+		
+		hud = new HUD(batch);
+		
 		cam = new OrthographicCamera();
 		cam.setToOrtho(false,w,h);
         viewport = new FitViewport(500, 500, cam);
 		cam.position.x= 250;
 		cam.position.y= 250;
 		cam.update();
-
+		
 
 
 		gameMap = new TiledGameMap();
@@ -85,7 +87,7 @@ public class PlatformerGame implements Screen{
 
 
 		String yourScore = "score:";
-
+		hud.update(Gdx.graphics.getDeltaTime());
 		
 
 	    BitmapFont yourBitmapFontName = new BitmapFont();
@@ -113,20 +115,20 @@ public class PlatformerGame implements Screen{
 
 		
 		batch.begin();
-
-		yourBitmapFontName.setColor(1.0f, 1.0f, 1.0f, 1.0f);
  
-		yourBitmapFontName.draw(batch, yourScore, 400, cam.position.y + 225); 
+		
 		
 		//viewport.update(1500, 1000);
-		
+		batch.setProjectionMatrix(hud.stage.getCamera().combined);
 		batch.end();
-		timeState+=Gdx.graphics.getDeltaTime();
-		if(timeState>=1f){
+		
+		hud.stage.draw();
+		//timeState+=Gdx.graphics.getDeltaTime();
+		//if(timeState>=1f){
 		// 1 second just passed
-		   timeState=0f; // reset our timer
-		    addScore(1); // call the function that you want
-		}
+		//   timeState=0f; // reset our timer
+		//    addScore(1); // call the function that you want
+		//}
 		
 		if(GameMap.restart) {
 			restart();

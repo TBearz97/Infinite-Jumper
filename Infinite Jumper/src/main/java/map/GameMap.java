@@ -10,8 +10,7 @@ import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 import enemy.Bug;
-import enemy.Flying;
-import enemy.Rock;
+
 import enemy.Enemy;
 import entities.Entity;
 import entities.MovableEntity;
@@ -59,8 +58,7 @@ public abstract class GameMap implements ApplicationListener {
 		spawnables.add(new SpawnPlatform(0, 0, this));
 		spawnables.add(new GoldCoin(0, 0, this));
 		enemies.add(new Bug(0, 0, this, bugSpeed));
-		enemies.add(new Flying(0, 0, this, flyspeed));
-		enemies.add(new Rock(0, 0, this, RockSpeed));
+
 	}
 
 	public void render (OrthographicCamera camera, SpriteBatch batch) {
