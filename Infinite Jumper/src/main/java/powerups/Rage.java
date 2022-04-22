@@ -10,12 +10,10 @@ import map.GameMap;
 import utility.AnimationHandler;
 
 public class Rage extends Entity implements PowerUp{
-	private AnimationHandler animationHandler;
 	
 	public Rage(float x, float y, GameMap map) {
 		super(x, y, EntityType.Rage, map);
 		collidable = false;
-		animationHandler = new AnimationHandler(this, 0.1f);
 	}
 
 	@Override
@@ -29,11 +27,6 @@ public class Rage extends Entity implements PowerUp{
 		}
 	}
 
-	@Override
-	public void render(SpriteBatch batch) {
-    	animationHandler.updateAnimation();
-    	super.render(batch);
-    }
 	
 	@Override
 	public void setSpawnRate(int rate) {

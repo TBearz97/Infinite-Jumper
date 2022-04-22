@@ -10,19 +10,11 @@ import map.GameMap;
 import utility.AnimationHandler;
 
 public class SpawnPlatform extends Entity implements PowerUp{
-	private AnimationHandler animationHandler;
 
 	public SpawnPlatform(float x, float y, GameMap map) {
 		super(x, y, EntityType.SpawnPlatform, map);
 		collidable = false;
-		animationHandler = new AnimationHandler(this, 0.1f);
 	}
-	
-	 @Override
-		public void render(SpriteBatch batch) {
-	    	animationHandler.updateAnimation();
-			batch.draw(sprite, posX(), posY(), 20, 20);
-	    }
 
 	@Override
 	public void Activate(Player character) {

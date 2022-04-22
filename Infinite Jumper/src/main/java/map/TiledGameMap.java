@@ -10,6 +10,7 @@ import entities.Entity;
 import entities.Platform;
 import entities.Player;
 import gui.GUI;
+import gui.HUD;
 
 public class TiledGameMap extends GameMap {
 
@@ -23,7 +24,8 @@ public class TiledGameMap extends GameMap {
 	boolean bestUsed = false;
 	
 
-	public TiledGameMap () {
+	public TiledGameMap (HUD hud) {
+		super(hud);
 		entities.add(new Platform(0, 80, this, 32));
 	}
 

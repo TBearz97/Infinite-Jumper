@@ -17,22 +17,18 @@ import utility.AnimationHandler;
 public class Bug extends MovableEntity implements Enemy{
 	private int bugSpeed;
 	private int spawnRate = 30;
-	private AnimationHandler animationHandler;
 
 	public Bug(float x, float y, GameMap map, int SPEED) {
 		super(x, y, EntityType.Bug, map, 0, SPEED);
 		bugSpeed = SPEED;
-		animationHandler = new AnimationHandler(this, 0.1f);
 		setState(STATE.RUN);
 	}
 
 	@Override
 	public void render(SpriteBatch batch) {
-		if (!animationHandler.dead)
-			animationHandler.updateAnimation();
 		timeStep();
 		super.render(batch);
-		if (animationHandler.dead)
+		if (animHandler.dead)
 			map.removeEntity(this);
 	}		
 	

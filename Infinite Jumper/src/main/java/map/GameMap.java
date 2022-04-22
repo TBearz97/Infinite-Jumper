@@ -20,6 +20,7 @@ import entities.Entity;
 import entities.MovableEntity;
 import entities.Player;
 import gui.GUI;
+import gui.HUD;
 import powerups.GoldCoin;
 import powerups.MultiplayerRespawn;
 import powerups.PowerUp;
@@ -51,14 +52,17 @@ public abstract class GameMap implements ApplicationListener {
 	
 	public static boolean restart = false;
 
-	public GameMap() {
+	public GameMap(HUD hud) {
 		entities = new HashSet<>();
 		playerStatus.put(player1, true);
 		entities.add(player1);
+		hud.setPlayer1(player1);
+		
 		if (GUI.MultiPlayer){
 			player2 = new Player(225, 100, this, playerJumpVelocity, playerSpeed, Keys.UP, Keys.LEFT, Keys.RIGHT, Keys.DOWN, Keys.SHIFT_LEFT, Keys.CONTROL_LEFT, 2);
 			entities.add(player2);
 			playerStatus.put(player2, true);
+			hud.setPlayer2(player2);
 		}
 		spawnables.add(new SpawnPlatform(0, 0, this));
 		spawnables.add(new Rage(0, 0, this));

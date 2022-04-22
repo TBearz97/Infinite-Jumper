@@ -14,18 +14,15 @@ import utility.AnimationHandler;
  */
 
 public class GoldCoin extends Entity implements PowerUp{
-	private AnimationHandler animationHandler;
 	float timeState=0f;
 
     public GoldCoin(float x, float y, GameMap map) {
         super(x, y, EntityType.Coin, map);
         collidable = false;
-		animationHandler = new AnimationHandler(this, 0.1f);
     }
     
     @Override
 	public void render(SpriteBatch batch) {
-    	animationHandler.updateAnimation();
     	super.render(batch);
     	timeState+=Gdx.graphics.getDeltaTime();
     }
@@ -33,7 +30,7 @@ public class GoldCoin extends Entity implements PowerUp{
 	@Override
 	public void Activate(Player character) {
 		if (character.getInventory().containsKey(this.getType())) {
-			gui.PlatformerGame.addScore(10 * character.getInventory().get(this.getType()));
+			gui.HUD.addScore(10 * character.getInventory().get(this.getType()));
 		}
 	}
 

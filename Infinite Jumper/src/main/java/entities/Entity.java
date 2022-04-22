@@ -5,6 +5,7 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Vector2;
 
 import map.GameMap;
+import utility.AnimationHandler;
 import utility.CollisionRect;
 
 
@@ -19,6 +20,7 @@ public abstract class Entity {
 	protected boolean collidable = true;
 	private int width, height;
 	private float weight;
+	protected AnimationHandler animHandler;
 	
 	public enum STATE {
 		STATIC,
@@ -36,6 +38,8 @@ public abstract class Entity {
 		this.width = type.getWidth();
 		this.height = type.getHeight();
 		this.weight = type.getWeight();
+		animHandler = new AnimationHandler(this, 0.1f);
+		this.sprite = animHandler.getSprite();
 	}
 	
 	public Entity(float x, float y, int width, int height) {
@@ -45,6 +49,8 @@ public abstract class Entity {
 	}
 
 	public void render(SpriteBatch batch) {
+		animHandler.updateAnimation();
+		sprite = animHandler.getSprite();
 		float widthOffset = (sprite.getWidth() - getWidth()) / 2;
 		float heightOffset = (sprite.getHeight() - getHeight()) / 2;
 		batch.draw(sprite, posX()-widthOffset, posY()-heightOffset, sprite.getWidth(), sprite.getHeight());

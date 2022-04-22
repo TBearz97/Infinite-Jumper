@@ -2,6 +2,7 @@ package entities;
 
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Sprite;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 import map.GameMap;
 import utility.TileBuilder;
@@ -31,6 +32,13 @@ public class Platform extends Entity {
 		setWidth(tileSize*numTiles);
 		Texture plat = tileBuilder.makeTextureFromTiles(left, middle, right, numTiles);
 		setSprite(new Sprite(plat));
+	}
+	
+	@Override
+	public void render(SpriteBatch batch) {
+		float widthOffset = (sprite.getWidth() - getWidth()) / 2;
+		float heightOffset = (sprite.getHeight() - getHeight()) / 2;
+		batch.draw(sprite, posX()-widthOffset, posY()-heightOffset, sprite.getWidth(), sprite.getHeight());
 	}
 
 }

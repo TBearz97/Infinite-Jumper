@@ -52,7 +52,7 @@ public class PlatformerGame implements Screen{
 		
 
 
-		gameMap = new TiledGameMap();
+		gameMap = new TiledGameMap(hud);
 		D2game.menuMusic.dispose();
 		D2game.ingamemusic.play();
 

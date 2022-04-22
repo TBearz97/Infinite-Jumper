@@ -12,6 +12,7 @@ import com.badlogic.gdx.graphics.g2d.Sprite;
 
 import entities.Entity;
 import entities.Entity.STATE;
+import entities.EntityType;
 import entities.MovableEntity;
 
 
@@ -20,20 +21,31 @@ public class AnimationHandler {
 	private float animationElapse = 0.0f;
 	private HashMap<STATE, Queue<Sprite>> animationStates = new HashMap<STATE, Queue<Sprite>>();
 	private Entity entity;
+	private EntityType entType;
+	private Sprite sprite;
 	
 	public boolean dead;
 
 	public AnimationHandler(Entity entity, float timeInterval) {
 		this.entity = entity;
+		this.entType = entity.getType();
+		this.timeInterval = timeInterval;
+		if (entity.getType() != EntityType.Platform)
+			setupAnimation();
+	}
+	
+	public AnimationHandler(EntityType entType, float timeInterval) {
+		this.entType = entType;
 		this.timeInterval = timeInterval;
 		setupAnimation();
-		
 	}
 
 
 	public void updateAnimation() {
-		Queue<Sprite> sprites = animationStates.get(entity.getState());
-		
+		Queue<Sprite> sprites = animationStates.get(STATE.STATIC);
+		if (entity != null) {
+			sprites = animationStates.get(entity.getState());
+		}
 		
 		if (timeToUpdate() && sprites.size() > 1)
 			sprites = rotateQueue(sprites);
@@ -42,9 +54,9 @@ public class AnimationHandler {
 		if (entity instanceof MovableEntity && ((MovableEntity)entity).movingRight() == false)
 				s = flipSprite(s);
 		
-		entity.setSprite(s);
+		sprite = s;
 		
-		if (entity.getState() == STATE.DIE) {
+		if (entity != null && entity.getState() == STATE.DIE) {
 			dieAnimation(sprites);
 		}
 	}
@@ -81,7 +93,7 @@ public class AnimationHandler {
 	}
 	
 	private void setupAnimation() {
-		File dir = new File("src/main/resources/" + entity.typeToString());
+		File dir = new File("src/main/resources/" + entType.toString());
 		
 		File[] files = dir.listFiles();
 		for (File file : files) {
@@ -95,5 +107,13 @@ public class AnimationHandler {
 			else 
 				System.out.println(entity.typeToString() + "'s art is not set up right");
 		}
+	}
+	
+	public Sprite getSprite() {
+		return sprite;
+	}
+	
+	public EntityType getType() {
+		return entType;
 	}
 }

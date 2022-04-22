@@ -9,19 +9,12 @@ import map.GameMap;
 import utility.AnimationHandler;
 
 public class MultiplayerRespawn extends Entity implements PowerUp{
-	private AnimationHandler animationHandler;
 
 	public MultiplayerRespawn(float x, float y, GameMap map) {
 		super(x, y, EntityType.MultiplayerRespawn, map);
         collidable = false;
-		animationHandler = new AnimationHandler(this, 0.1f);
 	}
 	
-	 @Override
-	public void render(SpriteBatch batch) {
-    	animationHandler.updateAnimation();
-		batch.draw(sprite, posX(), posY(), 20, 20);
-    }
 
 
 	@Override

@@ -17,7 +17,6 @@ import powerups.PowerUp;
 import utility.AnimationHandler;
 
 public class Player extends MovableEntity {
-	private AnimationHandler animationHandler;
 	private PlayerController controller;
 	public int PlayerID;
 	private boolean passThrough = false;
@@ -33,7 +32,6 @@ public class Player extends MovableEntity {
 		super(x, y, EntityType.Character, map, jumpVelocity, SPEED);
 		controller = new PlayerController(this, JUMP, LEFT, RIGHT, DOWN, ACTIVE, DROP);
 		setState(STATE.IDLE);
-		animationHandler = new AnimationHandler(this, 0.15f);
 		PlayerID = id;
 		inventory = new HashMap<EntityType, Integer>();
 		inventoryQueue = new LinkedList<PowerUp>();
@@ -45,7 +43,7 @@ public class Player extends MovableEntity {
 	public void render(SpriteBatch batch) {
 		updateState();
 		controller.receiveControllerInput();
-		animationHandler.updateAnimation();
+		animHandler.updateAnimation();
 		super.render(batch);
 		if (!map.playerStatus.get(this)) {
 			setPos(-100, map.cam.position.y);
