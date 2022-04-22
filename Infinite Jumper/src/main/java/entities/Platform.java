@@ -36,9 +36,7 @@ public class Platform extends Entity {
 	
 	@Override
 	public void render(SpriteBatch batch) {
-		float widthOffset = (sprite.getWidth() - getWidth()) / 2;
-		float heightOffset = (sprite.getHeight() - getHeight()) / 2;
-		batch.draw(sprite, posX()-widthOffset, posY()-heightOffset, sprite.getWidth(), sprite.getHeight());
+		draw(batch);
 	}
 
 }

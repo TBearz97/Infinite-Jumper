@@ -28,7 +28,7 @@ public abstract class Entity {
 		ASCEND,
 		IDLE,
 		DESCEND,
-		DIE,
+		DIE
 	}
 
 	public Entity(float x, float y, EntityType type, GameMap map) {
@@ -38,8 +38,8 @@ public abstract class Entity {
 		this.width = type.getWidth();
 		this.height = type.getHeight();
 		this.weight = type.getWeight();
-		animHandler = new AnimationHandler(this, type.getTimeInterval());
-		this.sprite = animHandler.getSprite();
+		animHandler = new AnimationHandler(this);
+		setSprite(animHandler.getSprite());
 	}
 	
 	public Entity(float x, float y, int width, int height) {
@@ -50,7 +50,11 @@ public abstract class Entity {
 
 	public void render(SpriteBatch batch) {
 		animHandler.updateAnimation();
-		sprite = animHandler.getSprite();
+		setSprite(animHandler.getSprite());
+		draw(batch);
+	}
+	
+	protected void draw(SpriteBatch batch) {
 		float widthOffset = (sprite.getWidth() - getWidth()) / 2;
 		float heightOffset = (sprite.getHeight() - getHeight()) / 2;
 		batch.draw(sprite, posX()-widthOffset, posY()-heightOffset, sprite.getWidth(), sprite.getHeight());

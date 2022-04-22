@@ -14,6 +14,7 @@ import entities.Entity;
 import entities.Entity.STATE;
 import entities.EntityType;
 import entities.MovableEntity;
+import entities.Player;
 
 
 public class AnimationHandler {
@@ -26,18 +27,19 @@ public class AnimationHandler {
 	
 	public boolean dead;
 
-	public AnimationHandler(Entity entity, float timeInterval) {
+	public AnimationHandler(Entity entity) {
 		this.entity = entity;
 		this.entType = entity.getType();
-		this.timeInterval = timeInterval;
-		if (entity.getType() != EntityType.Platform)
+		this.timeInterval = entity.getType().getTimeInterval();
+		if (entity.getType() != EntityType.Platform) 
 			setupAnimation();
 	}
 	
-	public AnimationHandler(EntityType entType, float timeInterval) {
+	public AnimationHandler(EntityType entType) {
 		this.entType = entType;
-		this.timeInterval = timeInterval;
+		this.timeInterval = entType.getTimeInterval();
 		setupAnimation();
+
 	}
 
 
@@ -51,6 +53,7 @@ public class AnimationHandler {
 			sprites = rotateQueue(sprites);
 		
 		Sprite s = sprites.peek();
+		
 		if (entity instanceof MovableEntity && ((MovableEntity)entity).movingRight() == false)
 				s = flipSprite(s);
 		
@@ -92,14 +95,19 @@ public class AnimationHandler {
 		return temp;
 	}
 	
+
+	
 	private void setupAnimation() {
-		File dir = new File("src/main/resources/" + entType.toString());
+		String path = "src/main/resources/" + entType.toString();
+		path = adjustPath(path);
 		
+		File dir = new File(path);
 		File[] files = dir.listFiles();
 		for (File file : files) {
 			if (file.isDirectory()) {
 				Queue<Sprite> anim = new LinkedList<>();
 				for (File subFile : file.getAbsoluteFile().listFiles()) {
+					if (subFile.isDirectory()) continue;
 					anim.add(new Sprite(new Texture(subFile.getAbsolutePath())));
 					animationStates.put(STATE.valueOf(file.getName().toUpperCase()), anim);
 				}
@@ -107,6 +115,22 @@ public class AnimationHandler {
 			else 
 				System.out.println(entity.typeToString() + "'s art is not set up right");
 		}
+	}
+	
+
+	private String adjustPath(String path) {
+		if (entType == EntityType.Character) {
+			if (entity != null && ((Player) entity).getRage())
+				return path += "/_RAGE_";
+			else
+				return path += "/_UNRAGE_";
+		}
+		return path;
+	}
+	
+	public void rageChange(Player player) {
+		if (player != null)
+			setupAnimation();
 	}
 	
 	public Sprite getSprite() {

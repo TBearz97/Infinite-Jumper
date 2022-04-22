@@ -20,9 +20,9 @@ public class Player extends MovableEntity {
 	private PlayerController controller;
 	public int PlayerID;
 	private boolean passThrough = false;
-	private HashMap<EntityType, Integer> inventory;
-	private ArrayList<PowerUp> inventoryList;
-	private Queue<PowerUp> inventoryQueue;
+	private HashMap<EntityType, Integer> inventory = new HashMap<EntityType, Integer>();
+	private ArrayList<PowerUp> inventoryList = new ArrayList<PowerUp>();
+	private Queue<PowerUp> inventoryQueue = new LinkedList<PowerUp>();
 	private float timeState = 0f;
 	public float rageTime = 0f;
 	public float maxRageTime;
@@ -33,9 +33,6 @@ public class Player extends MovableEntity {
 		controller = new PlayerController(this, JUMP, LEFT, RIGHT, DOWN, ACTIVE, DROP);
 		setState(STATE.IDLE);
 		PlayerID = id;
-		inventory = new HashMap<EntityType, Integer>();
-		inventoryQueue = new LinkedList<PowerUp>();
-		inventoryList = new ArrayList<PowerUp>();
 	}
 
 	
@@ -43,7 +40,6 @@ public class Player extends MovableEntity {
 	public void render(SpriteBatch batch) {
 		updateState();
 		controller.receiveControllerInput();
-		animHandler.updateAnimation();
 		super.render(batch);
 		if (!map.playerStatus.get(this)) {
 			setPos(-100, map.cam.position.y);
@@ -57,10 +53,10 @@ public class Player extends MovableEntity {
 	
 	@Override
 	protected void interact(List<Entity> list) {
-		boolean platformPassThrough = true;
+		passThrough = true;
 		for (Entity e : list) {
-			if (e instanceof Platform && platformPassThrough) {
-				platformPassThrough = allowPassThrough((Platform) e);
+			if (e instanceof Platform && passThrough) {
+				passThrough = allowPassThrough((Platform) e);
 			}
 			else if (e instanceof PowerUp) {
 				if(timeState >=1f){
@@ -87,35 +83,7 @@ public class Player extends MovableEntity {
 			}
 			
 		}
-		passThrough = platformPassThrough;
 	}
-	
-	
-//	protected void interact(Entity e) {
-//		if (e instanceof Platform)
-//			passThrough = allowPassThrough((Platform) e);
-//		
-//		else if (e instanceof PowerUp) {
-//			if(timeState >=1f){
-//				map.removeEntity(e);
-//				D2game.coinSound.play();
-//				
-//				inventoryList.add((PowerUp) e);
-//				int amount = 0;
-//				if (inventory.containsKey(e.getType())) {
-//					amount = inventory.get(e.getType()) + 1;
-//					inventory.replace(e.getType(), amount);
-//				} else
-//					inventory.put(e.getType(), 1);
-//				timeState=0f; 
-//			}
-//			timeState += 0.1f;
-//		}
-//		
-//		else if (e instanceof Enemy) {
-//			((Enemy) e).Attack(this);
-//			}
-//	}
 
 	
 	@Override
@@ -199,7 +167,7 @@ public class Player extends MovableEntity {
 		if (rageTime < maxRageTime) {
 			return true;
 		} else {
-			rage = false;
+			setRage(false);
 			return false;
 		}
 	}
@@ -231,7 +199,14 @@ public class Player extends MovableEntity {
 		return rage;
 	}
 	
+	private void rageAnimationChange() {
+		animHandler.rageChange(this);
+	}
+	
 	public void setRage(boolean rage) {
-		this.rage = rage;
+		if (getRage() != rage) {
+			this.rage = rage;
+			rageAnimationChange();
+		}
 	}
 }

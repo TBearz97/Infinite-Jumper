@@ -44,7 +44,7 @@ public class HUD implements Disposable{
 		viewport = new FitViewport(500, 500, new OrthographicCamera());
 		stage = new Stage(viewport, sb);
 		
-		emptyInvAnim = new AnimationHandler(EntityType.Character, 0.1f);
+		emptyInvAnim = new AnimationHandler(EntityType.Character);
 		emptyInvAnim.updateAnimation();
 //		secondInvAnim =
 		
@@ -77,7 +77,7 @@ public class HUD implements Disposable{
 			firstInvAnim = emptyInvAnim;
 		
 		if (firstInvEnt != null && firstInvEnt.getType() != firstInvAnim.getType())
-			firstInvAnim = new AnimationHandler(firstInvEnt.getType(), 0.1f);
+			firstInvAnim = new AnimationHandler(firstInvEnt.getType());
 		
 		firstInvAnim.updateAnimation();
 		firstInv.setDrawable(new SpriteDrawable(firstInvAnim.getSprite()));

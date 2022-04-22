@@ -18,8 +18,11 @@ public class Rage extends Entity implements PowerUp{
 	
 	@Override
 	public void render(SpriteBatch batch) {
-		animHandler.updateAnimation();
-		sprite = animHandler.getSprite();
+		super.render(batch);
+	}
+	
+	@Override
+	protected void draw(SpriteBatch batch) {
 		batch.draw(sprite, posX(), posY(), getWidth(), getHeight());
 	}
 
