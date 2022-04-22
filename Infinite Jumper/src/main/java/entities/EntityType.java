@@ -9,6 +9,7 @@ public enum EntityType {
 	Platform(64, 16, 0),
 	MultiplayerRespawn(20, 20, 0),
 	SpawnPlatform(20,20,0),
+	Rage (20,20,0),
 	Rock(16,15,20);
 	private int width, height;
 	private float weight;

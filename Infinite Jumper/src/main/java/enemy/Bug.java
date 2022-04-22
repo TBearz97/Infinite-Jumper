@@ -30,11 +30,17 @@ public class Bug extends MovableEntity implements Enemy{
 			animationHandler.updateAnimation();
 		timeStep();
 		super.render(batch);
+		if (animationHandler.dead)
+			map.removeEntity(this);
 	}		
 	
 	protected void interact(Entity e) {
 		if (e instanceof Player) {
-			Attack((Player) e);
+			if (((Player) e).getRage()) {
+				Die();
+			} else {
+				Attack((Player) e);
+			}
 		}
 	}
 
@@ -81,7 +87,5 @@ public class Bug extends MovableEntity implements Enemy{
 	@Override
 	public void Die() {
 		setState(STATE.DIE);
-		if (animationHandler.dead)
-			map.removeEntity(this);
 	}
 }
