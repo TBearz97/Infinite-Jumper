@@ -95,7 +95,7 @@ public class PlatformerGame implements Screen{
 		//renders the map
 		cam.update();
 		if (cameraSpeed < maxSpeed) {
-			cameraSpeed = 0.4f + score/1000f;
+			cameraSpeed = 0.4f + hud.getScore()/1000f;
 			cam.position.y += cameraSpeed;
 		} else
 			cam.position.y += maxSpeed;
