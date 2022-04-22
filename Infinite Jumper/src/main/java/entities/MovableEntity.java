@@ -1,6 +1,10 @@
 package entities;
 
 
+import java.util.HashSet;
+import java.util.LinkedList;
+import java.util.List;
+
 import com.badlogic.gdx.Gdx;
 import gui.D2game;
 import map.GameMap;
@@ -19,11 +23,14 @@ public abstract class MovableEntity extends Entity {
 		this.jumpVelocity = jumpVelocity;
 	}
 	
-	/**
-	 * Dictates how this MovableEntity should behave when its position overlaps another entity
-	 * @param e
-	 */
-	protected abstract void interact(Entity e);
+//	/**
+//	 * Dictates how this MovableEntity should behave when its position overlaps another entity
+//	 * @param e
+//	 */
+//	protected abstract void interact(Entity e);
+	
+
+	protected abstract void interact(List<Entity> list);
 
 	/**
 	 * Updates the velocity of the entity in the Y direction over time interval deltaTime and given a gravity value.
@@ -96,14 +103,15 @@ public abstract class MovableEntity extends Entity {
 	protected boolean collisionAtNewPos(float posX, float posY) {
 		CollisionRect futureHitbox = new CollisionRect(posX, posY, getWidth(), getHeight());
 		boolean collides = false;
+		List<Entity> inContact = new LinkedList<>();
 		for (Entity ent : map.getEntities()) {
 			if (ent != this && ent.collidesWith(futureHitbox)) {
-				interact(ent);
-
+				inContact.add(ent);
 				if (canCollide(ent))
 					collides = true;
 			}
 		}
+		interact(inContact);
 		return collides;
 	}
 	
@@ -116,8 +124,5 @@ public abstract class MovableEntity extends Entity {
 		return jumpVelocity;
 	}
 
-	public boolean canCollide() {
-		// TODO Auto-generated method stub
-		return false;
-	}
+
 }

@@ -1,6 +1,7 @@
 package map;
 
 import java.util.ArrayList;
+
 import java.util.HashMap;
 import java.util.HashSet;
 import com.badlogic.gdx.ApplicationListener;
@@ -11,6 +12,9 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 import enemy.Bug;
 
+//import enemy.Flying;
+//import enemy.Rock;
+
 import enemy.Enemy;
 import entities.Entity;
 import entities.MovableEntity;
@@ -19,6 +23,7 @@ import gui.GUI;
 import powerups.GoldCoin;
 import powerups.MultiplayerRespawn;
 import powerups.PowerUp;
+import powerups.Rage;
 import powerups.SpawnPlatform;
 
 
@@ -56,6 +61,7 @@ public abstract class GameMap implements ApplicationListener {
 			playerStatus.put(player2, true);
 		}
 		spawnables.add(new SpawnPlatform(0, 0, this));
+		spawnables.add(new Rage(0, 0, this));
 		spawnables.add(new GoldCoin(0, 0, this));
 		enemies.add(new Bug(0, 0, this, bugSpeed));
 
