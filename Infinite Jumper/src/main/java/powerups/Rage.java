@@ -15,6 +15,13 @@ public class Rage extends Entity implements PowerUp{
 		super(x, y, EntityType.Rage, map);
 		collidable = false;
 	}
+	
+	@Override
+	public void render(SpriteBatch batch) {
+		animHandler.updateAnimation();
+		sprite = animHandler.getSprite();
+		batch.draw(sprite, posX(), posY(), getWidth(), getHeight());
+	}
 
 	@Override
 	public void Activate(Player character) {
