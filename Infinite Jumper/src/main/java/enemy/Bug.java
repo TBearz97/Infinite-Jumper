@@ -1,5 +1,7 @@
 package enemy;
 
+import java.util.List;
+
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Sprite;
@@ -32,11 +34,21 @@ public class Bug extends MovableEntity implements Enemy{
 		super.render(batch);
 	}		
 	
-	protected void interact(Entity e) {
-		if (e instanceof Player) {
+	@Override
+	protected void interact(List<Entity> list) {
+		for (Entity e : list) {
+			if (e instanceof Player) {
 			Attack((Player) e);
 		}
+		}
+		
 	}
+	
+//	protected void interact(Entity e) {
+//		if (e instanceof Player) {
+//			Attack((Player) e);
+//		}
+//	}
 
 	private void timeStep() {
 

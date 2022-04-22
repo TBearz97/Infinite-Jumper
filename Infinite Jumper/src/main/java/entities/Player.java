@@ -2,7 +2,9 @@ package entities;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedList;
+import java.util.List;
 import java.util.Queue;
 
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
@@ -18,7 +20,6 @@ public class Player extends MovableEntity {
 	private PlayerController controller;
 	public int PlayerID;
 	private boolean passThrough = false;
-	
 	private HashMap<EntityType, Integer> inventory;
 	private ArrayList<PowerUp> inventoryList;
 	private Queue<PowerUp> inventoryQueue;
@@ -49,32 +50,63 @@ public class Player extends MovableEntity {
 		System.out.println(inventoryList.toString());
 	}
 	
-	
-	protected void interact(Entity e) {
-		if (e instanceof Platform) 
-			passThrough = allowPassThrough((Platform) e);
-		
-		else if (e instanceof PowerUp) {
-			if(timeState >=1f){
-				map.removeEntity(e);
-				D2game.coinSound.play();
-				
-				inventoryList.add((PowerUp) e);
-				int amount = 0;
-				if (inventory.containsKey(e.getType())) {
-					amount = inventory.get(e.getType()) + 1;
-					inventory.replace(e.getType(), amount);
-				} else
-					inventory.put(e.getType(), 1);
-				timeState=0f; 
+	@Override
+	protected void interact(List<Entity> list) {
+		boolean platformPassThrough = true;
+		for (Entity e : list) {
+			if (e instanceof Platform && platformPassThrough) {
+				platformPassThrough = allowPassThrough((Platform) e);
 			}
-			timeState += 0.1f;
+			else if (e instanceof PowerUp) {
+				if(timeState >=1f){
+					map.removeEntity(e);
+					D2game.coinSound.play();
+					
+					inventoryList.add((PowerUp) e);
+					int amount = 0;
+					if (inventory.containsKey(e.getType())) {
+						amount = inventory.get(e.getType()) + 1;
+						inventory.replace(e.getType(), amount);
+					} else
+						inventory.put(e.getType(), 1);
+					timeState=0f; 
+				}
+				timeState += 0.1f;
+			}
+			
+			else if (e instanceof Enemy) {
+				((Enemy) e).Attack(this);
+				}
 		}
-		
-		else if (e instanceof Enemy) {
-			((Enemy) e).Attack(this);
-			}
+		passThrough = platformPassThrough;
 	}
+	
+	
+//	protected void interact(Entity e) {
+//		if (e instanceof Platform)
+//			passThrough = allowPassThrough((Platform) e);
+//		
+//		else if (e instanceof PowerUp) {
+//			if(timeState >=1f){
+//				map.removeEntity(e);
+//				D2game.coinSound.play();
+//				
+//				inventoryList.add((PowerUp) e);
+//				int amount = 0;
+//				if (inventory.containsKey(e.getType())) {
+//					amount = inventory.get(e.getType()) + 1;
+//					inventory.replace(e.getType(), amount);
+//				} else
+//					inventory.put(e.getType(), 1);
+//				timeState=0f; 
+//			}
+//			timeState += 0.1f;
+//		}
+//		
+//		else if (e instanceof Enemy) {
+//			((Enemy) e).Attack(this);
+//			}
+//	}
 
 	
 	@Override
@@ -94,6 +126,7 @@ public class Player extends MovableEntity {
 	@Override
 	protected boolean moveX(float amount) {
 		float newX = pos.x + amount;
+		collisionAtNewPos(newX, posY());
 		if (passThrough) {
 			pos.x = newX;
 			return true;
@@ -130,10 +163,10 @@ public class Player extends MovableEntity {
 	}
 	
 	private boolean allowPassThrough(Platform p) {
-			if (getController().allowPassThrough() || posY() < p.posY() + p.getHeight()) 
-				return true;
-			else
-				return false;
+		if (getController().allowPassThrough() || posY() < p.posY() + p.getHeight())
+			return true;
+		else
+			return false;
 	}
 	
 	
@@ -172,4 +205,5 @@ public class Player extends MovableEntity {
 	public ArrayList<PowerUp> getInventoryList(){
 		return inventoryList;
 	}
+
 }
