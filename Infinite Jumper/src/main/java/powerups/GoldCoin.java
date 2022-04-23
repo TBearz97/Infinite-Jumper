@@ -8,13 +8,15 @@ import entities.EntityType;
 import entities.Player;
 import map.GameMap;
 import utility.AnimationHandler;
+import utility.Spawnable;
 
 /*
     Gold Coin
  */
 
-public class GoldCoin extends Entity implements PowerUp{
+public class GoldCoin extends Entity implements PowerUp, Spawnable{
 	float timeState=0f;
+	private int spawnRate = 40;
 
     public GoldCoin(float x, float y, GameMap map) {
         super(x, y, EntityType.Coin, map);
@@ -36,18 +38,16 @@ public class GoldCoin extends Entity implements PowerUp{
 
 	@Override
 	public void setSpawnRate(int rate) {
-		// TODO Auto-generated method stub
-		
+		this.spawnRate  = rate;
 	}
 
 	@Override
 	public int getSpawnRate() {
-		// TODO Auto-generated method stub
-		return 0;
+		return spawnRate;
 	}
 
 	@Override
-	public PowerUp create(float x, float y) {
+	public Entity create(float x, float y) {
 		return new GoldCoin(x - this.getWidth()/2, y, map);
 	}
 }

@@ -23,7 +23,7 @@ public class HUD implements Disposable{
 	
 	public Stage stage;
 	private Viewport viewport;
-	private AnimationHandler emptyInvAnim;
+	private AnimationHandler emptyInvAnim = new AnimationHandler(EntityType.Character);
 	private AnimationHandler firstInvAnim;
 	private AnimationHandler secondInvAnim;
 	private Player player1;
@@ -44,7 +44,6 @@ public class HUD implements Disposable{
 		viewport = new FitViewport(500, 500, new OrthographicCamera());
 		stage = new Stage(viewport, sb);
 		
-		emptyInvAnim = new AnimationHandler(EntityType.Character);
 		emptyInvAnim.updateAnimation();
 //		secondInvAnim =
 		
@@ -73,8 +72,11 @@ public class HUD implements Disposable{
 	public void update(float delta) {
 		if (!player1.getInventory().isEmpty())
 			firstInvEnt = (Entity) player1.getInventoryList().get(0);
-		if (player1.getInventory().isEmpty() && firstInvAnim != emptyInvAnim)
-			firstInvAnim = emptyInvAnim;
+		if (player1.getInventory().isEmpty() && firstInvAnim != emptyInvAnim) {
+			firstInvAmountLabel.setText(String.format("%02d", 0));
+			firstInvAnim = new AnimationHandler(EntityType.Character);
+			firstInvAnim.updateAnimation();
+		}
 		
 		if (firstInvEnt != null && firstInvEnt.getType() != firstInvAnim.getType())
 			firstInvAnim = new AnimationHandler(firstInvEnt.getType());

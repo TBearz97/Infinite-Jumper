@@ -47,8 +47,8 @@ public class Player extends MovableEntity {
 		if (Rage()) {
 			rageTime+=Gdx.graphics.getDeltaTime();
 		}
-		System.out.println(inventory.toString());
-		System.out.println(rageTime);
+//		System.out.println(inventory.toString());
+//		System.out.println(rageTime);
 	}
 	
 	@Override

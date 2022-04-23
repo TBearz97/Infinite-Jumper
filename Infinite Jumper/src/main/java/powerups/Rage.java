@@ -8,9 +8,12 @@ import entities.EntityType;
 import entities.Player;
 import map.GameMap;
 import utility.AnimationHandler;
+import utility.Spawnable;
 
-public class Rage extends Entity implements PowerUp{
+public class Rage extends Entity implements PowerUp, Spawnable{
 	
+	private int spawnRate = 15;
+
 	public Rage(float x, float y, GameMap map) {
 		super(x, y, EntityType.Rage, map);
 		collidable = false;
@@ -40,18 +43,16 @@ public class Rage extends Entity implements PowerUp{
 	
 	@Override
 	public void setSpawnRate(int rate) {
-		// TODO Auto-generated method stub
-		
+		this.spawnRate  = rate;
 	}
 
 	@Override
 	public int getSpawnRate() {
-		// TODO Auto-generated method stub
-		return 0;
+		return spawnRate;
 	}
 
 	@Override
-	public PowerUp create(float x, float y) {
+	public Entity create(float x, float y) {
 		return new Rage(x - this.getWidth()/2, y, map);
 	}
 

@@ -26,6 +26,7 @@ import powerups.MultiplayerRespawn;
 import powerups.PowerUp;
 import powerups.Rage;
 import powerups.SpawnPlatform;
+import utility.Spawnable;
 
 
 public abstract class GameMap implements ApplicationListener {
@@ -37,8 +38,7 @@ public abstract class GameMap implements ApplicationListener {
 	private int flyspeed= 60;
 	private int RockSpeed=100;
 
-	public ArrayList<PowerUp> spawnables = new ArrayList<PowerUp>();
-	public ArrayList<Enemy> enemies = new ArrayList<Enemy>();
+	public ArrayList<Spawnable> spawnables = new ArrayList<Spawnable>();
 	public HashMap<Player, Boolean> playerStatus = new HashMap<Player, Boolean>();
 	public HashSet<Entity>entities;
 	private HashSet<Entity> removing = new HashSet<>();
@@ -47,7 +47,7 @@ public abstract class GameMap implements ApplicationListener {
 	
 	protected Player player1 = new Player(275, 100, this, playerJumpVelocity, playerSpeed, Keys.W, Keys.A, Keys.D, Keys.S, Keys.Q, Keys.E, 1);
 	protected Player player2;
-	public PowerUp multRes = new MultiplayerRespawn(0, 0, this);
+	public Spawnable multRes = new MultiplayerRespawn(0, 0, this);
 	public Camera cam;
 	
 	public static boolean restart = false;
@@ -67,7 +67,7 @@ public abstract class GameMap implements ApplicationListener {
 		spawnables.add(new SpawnPlatform(0, 0, this));
 		spawnables.add(new Rage(0, 0, this));
 		spawnables.add(new GoldCoin(0, 0, this));
-		enemies.add(new Bug(0, 0, this, bugSpeed));
+		spawnables.add(new Bug(0, 0, this, bugSpeed));
 
 	}
 

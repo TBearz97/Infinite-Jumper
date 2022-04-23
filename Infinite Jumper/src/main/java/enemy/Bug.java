@@ -13,10 +13,11 @@ import entities.MovableEntity;
 import entities.Player;
 import map.GameMap;
 import utility.AnimationHandler;
+import utility.Spawnable;
 
-public class Bug extends MovableEntity implements Enemy{
+public class Bug extends MovableEntity implements Enemy, Spawnable{
 	private int bugSpeed;
-	private int spawnRate = 30;
+	private int spawnRate = 15;
 
 	public Bug(float x, float y, GameMap map, int SPEED) {
 		super(x, y, EntityType.Bug, map, 0, SPEED);

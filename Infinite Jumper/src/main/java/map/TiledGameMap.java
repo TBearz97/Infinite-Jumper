@@ -11,6 +11,7 @@ import entities.Platform;
 import entities.Player;
 import gui.GUI;
 import gui.HUD;
+import utility.Spawnable;
 
 public class TiledGameMap extends GameMap {
 
@@ -103,10 +104,8 @@ public class TiledGameMap extends GameMap {
 						x = new Platform(plat.posX() + plat.getWidth(), spawnPoint, this);
 					}
 				}
-				if (rand.nextInt(100) > 50)
-					entities.add((Entity) spawnables.get(rand.nextInt(spawnables.size())).create(x.posX() + x.getWidth()/2, x.posY() + 20));
-				else if (rand.nextInt() > 50)
-					entities.add((Entity) enemies.get(rand.nextInt(enemies.size())).create(x.posX() + x.getWidth()/2, x.posY() + 20));
+				spawnOnPlatform(x);
+				
 				entities.add(x);
 				temp.add(x);
 			}
@@ -115,6 +114,34 @@ public class TiledGameMap extends GameMap {
 		}
 	}
 
+	
+	private void spawnOnPlatform(Platform x) {
+
+		int totalRate = 0;
+		
+		for (Spawnable ent : spawnables) {
+			totalRate += ent.getSpawnRate();
+		}
+		System.out.println("Total Rate = " + totalRate);
+		if (totalRate > 100)
+			System.out.println("Total spawnrate is to high");
+		
+		if (rand.nextInt(100) > 10) {
+			int rate = rand.nextInt(totalRate);
+			float prevRate = 0;
+			float currRate = 0;
+			for (Spawnable ent : spawnables) {
+				float spawnRate = (float) ent.getSpawnRate();
+				currRate =totalRate * (spawnRate/100) + prevRate;
+				System.out.println("PrevRate = " + prevRate + " CurrRate = " + currRate + " Test:" + ent.getSpawnRate());
+				if (rate <= currRate) {
+					entities.add(ent.create(x.posX() + x.getWidth()/2, x.posY() + 20));
+					break;
+				}
+				prevRate = currRate;
+			} 
+		}
+	}
 
 	@Override
 	public void dispose() {
