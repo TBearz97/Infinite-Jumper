@@ -11,7 +11,7 @@ import utility.Spawnable;
 
 public class MultiplayerRespawn extends Entity implements PowerUp, Spawnable{
 
-	private int spawnRate = 15;
+	private int spawnRate = 5;
 
 	public MultiplayerRespawn(float x, float y, GameMap map) {
 		super(x, y, EntityType.MultiplayerRespawn, map);

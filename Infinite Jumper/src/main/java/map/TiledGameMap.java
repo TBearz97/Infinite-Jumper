@@ -23,6 +23,7 @@ public class TiledGameMap extends GameMap {
 	Platform best;
 	List<Platform> temp;
 	boolean bestUsed = false;
+	boolean test = true;
 	
 
 	public TiledGameMap (HUD hud) {
@@ -119,10 +120,19 @@ public class TiledGameMap extends GameMap {
 
 		int totalRate = 0;
 		
+		if (test = true) {
+			for (Spawnable ent : spawnables) {
+				System.out.println("Type:" + ent + " Spawn Rate:" + ent.getSpawnRate());
+			}
+			test = false;
+		}
+		
+		
 		for (Spawnable ent : spawnables) {
 			totalRate += ent.getSpawnRate();
 		}
-		System.out.println("Total Rate = " + totalRate);
+		
+//		System.out.println("Total Rate = " + totalRate);
 		if (totalRate > 100)
 			System.out.println("Total spawnrate is to high");
 		
@@ -133,7 +143,7 @@ public class TiledGameMap extends GameMap {
 			for (Spawnable ent : spawnables) {
 				float spawnRate = (float) ent.getSpawnRate();
 				currRate =totalRate * (spawnRate/100) + prevRate;
-				System.out.println("PrevRate = " + prevRate + " CurrRate = " + currRate + " Test:" + ent.getSpawnRate());
+//				System.out.println("PrevRate = " + prevRate + " CurrRate = " + currRate + " Test:" + ent.getSpawnRate());
 				if (rate <= currRate) {
 					entities.add(ent.create(x.posX() + x.getWidth()/2, x.posY() + 20));
 					break;
