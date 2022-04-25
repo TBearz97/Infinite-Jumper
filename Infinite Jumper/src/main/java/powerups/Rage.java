@@ -12,7 +12,7 @@ import utility.Spawnable;
 
 public class Rage extends Entity implements PowerUp, Spawnable{
 	
-	private int spawnRate = 5;
+	private int spawnRate = 15;
 
 	public Rage(float x, float y, GameMap map) {
 		super(x, y, EntityType.Rage, map);

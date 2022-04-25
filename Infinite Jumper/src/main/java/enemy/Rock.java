@@ -19,7 +19,7 @@ import utility.Spawnable;
 
 public class Rock extends MovableEntity implements Enemy,Spawnable{
 	private int RockSpeed;
-	private int spawnRate = 15;
+	private int spawnRate = 10;
 
 
 	public Rock(float x, float y, GameMap map, int SPEED) {

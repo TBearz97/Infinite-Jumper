@@ -18,7 +18,7 @@ import utility.Spawnable;
 
 public class Flying extends MovableEntity implements Enemy,Spawnable{
 	private int flyspeed;
-	private int spawnRate = 15;
+	private int spawnRate = 10;
 
 
 	public Flying(float x, float y, GameMap map, int SPEED) {
@@ -31,16 +31,18 @@ public class Flying extends MovableEntity implements Enemy,Spawnable{
 
 
 	public void render(SpriteBatch batch) {
-		timeStep();
 		super.render(batch);
+		timeStep();
 		if (animHandler.dead)
 			map.removeEntity(this);
-	}			
+	}
+	
 	@Override
 	public void update(float deltaTime, float gravity) {
 		float amount = velocityY ;
 		moveY(amount);
 	}
+	
 	@Override
 	protected void interact(List<Entity> list) {
 		for (Entity e : list) {
@@ -65,13 +67,13 @@ public class Flying extends MovableEntity implements Enemy,Spawnable{
 	//	 Move left until colliding with something, then move right until collision (infinite loop)
 		if (movingRight() == true)  {
 			float amount = Gdx.graphics.getDeltaTime() * getSpeed();
-		     if (!moveX(amount)) {
+		     if (this.posX() > 500 - this.getWidth() || !moveX(amount)) {
 		           moveRight = false;
 		      }
 		}
 		else if (movingRight() == false) {
 			float amount = 0 - Gdx.graphics.getDeltaTime()*  getSpeed();
-		     if (!moveX(amount)) {
+		     if (this.posX() < 0 || !moveX(amount)) {
 		           moveRight = true;
 		     }
 		}

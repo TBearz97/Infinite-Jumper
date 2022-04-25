@@ -4,6 +4,8 @@ import java.util.ArrayList;
 
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Random;
+
 import com.badlogic.gdx.ApplicationListener;
 import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.graphics.Camera;
@@ -114,6 +116,19 @@ public abstract class GameMap implements ApplicationListener {
 		if (id == 2)
 			return player1;
 		else 
+			return player2;
+	}
+	
+	public Player getAPlayer () {
+		Random rand = new Random();
+		int x = rand.nextInt(2);
+		
+		if (!GUI.MultiPlayer)
+			return player1;
+		
+		if (x == 0)
+			return player1;
+		else
 			return player2;
 	}
 }

@@ -12,7 +12,7 @@ import utility.Spawnable;
 
 public class SpawnPlatform extends Entity implements PowerUp, Spawnable{
 
-	private int spawnRate = 5;
+	private int spawnRate = 20;
 	
 	public SpawnPlatform(float x, float y, GameMap map) {
 		super(x, y, EntityType.SpawnPlatform, map);
