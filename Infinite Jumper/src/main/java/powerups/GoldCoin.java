@@ -16,7 +16,7 @@ import utility.Spawnable;
 
 public class GoldCoin extends Entity implements PowerUp, Spawnable{
 	float timeState=0f;
-	private int spawnRate = 40;
+	private int spawnRate = 30;
 
     public GoldCoin(float x, float y, GameMap map) {
         super(x, y, EntityType.Coin, map);
