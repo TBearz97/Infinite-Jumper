@@ -70,12 +70,26 @@ public class HUD implements Disposable{
 	}
 	
 	public void update(float delta) {
+		
+		updateInventoryDisplay();
+		
+		timeState+=Gdx.graphics.getDeltaTime();
+		if(timeState>=1f){
+		// 1 second just passed
+		   timeState=0f; // reset our timer
+		    addScore(1); // call the function that you want
+		}
+		
+	}
+	
+	private void updateInventoryDisplay () {
 		if (!player1.getInventory().isEmpty())
 			firstInvEnt = (Entity) player1.getInventoryList().get(0);
+		
 		if (player1.getInventory().isEmpty() && firstInvAnim != emptyInvAnim) {
 			firstInvAmountLabel.setText(String.format("%02d", 0));
-			firstInvAnim = new AnimationHandler(EntityType.Character);
-			firstInvAnim.updateAnimation();
+			firstInvEnt = null;
+			firstInvAnim = emptyInvAnim;
 		}
 		
 		if (firstInvEnt != null && firstInvEnt.getType() != firstInvAnim.getType())
@@ -86,14 +100,6 @@ public class HUD implements Disposable{
 		
 		if (firstInvEnt != null && !player1.getInventory().isEmpty())
 			updateInvAmount(player1.getInventory().get(firstInvEnt.getType()));
-		
-		timeState+=Gdx.graphics.getDeltaTime();
-		if(timeState>=1f){
-		// 1 second just passed
-		   timeState=0f; // reset our timer
-		    addScore(1); // call the function that you want
-		}
-		
 	}
 	
 	public static void updateInvAmount(int amount) {
