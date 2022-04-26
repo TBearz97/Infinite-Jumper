@@ -83,10 +83,7 @@ public abstract class MovableEntity extends Entity {
 	public int getSpeed() {
 		return SPEED;
 	}
-	
-	public void setSpeed(int speed) {
-		this.SPEED = speed;
-	}
+
 	
 	/**
 	 * Loops across all entities on map and sees if this entity's new position would collide with anything.
@@ -115,6 +112,5 @@ public abstract class MovableEntity extends Entity {
 	public float getJumpVelocity () {
 		return jumpVelocity;
 	}
-
 
 }

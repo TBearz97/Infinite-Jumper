@@ -8,7 +8,6 @@ import entities.Player;
 import map.GameMap;
 
 public class TrackingBug extends Bug {
-	
 	private int spawnRate = 10;
 	private Player target;
 	
@@ -45,7 +44,7 @@ public class TrackingBug extends Bug {
 	public Entity create(float x, float y) {
 		return new TrackingBug(x - this.getWidth()/2, y, map, getSpeed());
 	}
-
+	
 	@Override
 	public void setSpawnRate(int rate) {
 		this.spawnRate = rate;

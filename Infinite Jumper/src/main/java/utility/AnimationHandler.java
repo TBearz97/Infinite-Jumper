@@ -39,7 +39,10 @@ public class AnimationHandler {
 
 	}
 
-
+	/**
+	 * main method in the AnimationHandler class. Retrieves the entity's sprite given its state, and
+	 * performs the necessary manipulations. 
+	 */
 	public void updateAnimation() {
 		Queue<Sprite> sprites = animationStates.get(STATE.STATIC);
 		if (entity != null) {
@@ -69,7 +72,10 @@ public class AnimationHandler {
 		sprites.poll();
 	}
 
-
+	/**
+	 * if @param timeInterval has passed, return true
+	 * @return
+	 */
 	private boolean timeToUpdate() {
 		animationElapse += Gdx.graphics.getDeltaTime();
 		if (animationElapse >= timeInterval) {
@@ -79,7 +85,11 @@ public class AnimationHandler {
 		return false;
 	}
 
-
+	/**
+	 * Rotates the queue of sprites by polling the first element and appending it at the back.
+	 * @param q
+	 * @return
+	 */
 	private Queue<Sprite> rotateQueue(Queue<Sprite> q) {
 		Sprite image = q.poll();
 		q.add(image);
@@ -114,7 +124,11 @@ public class AnimationHandler {
 		}
 	}
 	
-
+	/**
+	 * Adjusts the subdirectory path for character
+	 * @param path
+	 * @return
+	 */
 	private String adjustPath(String path) {
 		if (entType == EntityType.Character) {
 			if (entity != null && ((Player) entity).getRage())

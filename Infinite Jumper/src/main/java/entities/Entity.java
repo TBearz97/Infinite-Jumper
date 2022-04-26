@@ -12,7 +12,7 @@ import utility.CollisionRect;
 public abstract class Entity {
 
 	protected Vector2 pos;
-	protected EntityType type;
+	private EntityType type;
 	protected GameMap  map;
 	protected boolean grounded = false;
 	protected Sprite sprite;
@@ -48,12 +48,19 @@ public abstract class Entity {
 		this.height = height;
 	}
 
+	/**
+	 * Game loop - runs every frame
+	 * @param batch
+	 */
 	public void render(SpriteBatch batch) {
 		animHandler.updateAnimation();
 		setSprite(animHandler.getSprite());
 		draw(batch);
 	}
 	
+	/**
+	 * Draws the entity on screen
+	 */
 	protected void draw(SpriteBatch batch) {
 		float widthOffset = (sprite.getWidth() - getWidth()) / 2;
 		float heightOffset = (sprite.getHeight() - getHeight()) / 2;
@@ -80,6 +87,11 @@ public abstract class Entity {
 	public float posY() {
 		return pos.y;
 	}
+	
+	public void setPos(float x, float y) {
+		pos.x = x;
+		pos.y = y;
+	}
 
 	public boolean isGrounded() {
 		return grounded;
@@ -95,10 +107,6 @@ public abstract class Entity {
 
 	public int getHeight() {
 		return height;
-	}
-	
-	protected void setHeight(int height) {
-		this.height = height;
 	}
 	
 	public void setWeight(float weight) {

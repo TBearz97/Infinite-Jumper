@@ -8,7 +8,6 @@ import map.GameMap;
 
 
 public class FlyingBug extends Bug {
-	
 	private int spawnRate = 10;
 	
 	public FlyingBug(float x, float y, GameMap map, int SPEED) {
@@ -36,10 +35,10 @@ public class FlyingBug extends Bug {
 	public Entity create(float x, float y) {
 		return new FlyingBug(x - this.getWidth()/2, y, map, getSpeed());
 	}
-
+	
 	@Override
 	public void setSpawnRate(int rate) {
-		spawnRate = rate;
+		this.spawnRate = rate;
 	}
 
 	@Override

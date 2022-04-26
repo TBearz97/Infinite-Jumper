@@ -19,12 +19,10 @@ public class SpawnPlatform extends Entity implements PowerUp, Spawnable{
 	@Override
 	public void Activate(Player character) {
 		int size = character.getInventory().get(this.getType());
-		if (size < 2)
-			size = 2;
 		int posX = (int) character.posX() - (size * 16)/2 + character.getWidth()/2;
 		int posY = (int) character.posY();
 		
-		map.addEntity(new Platform(posX, posY - 20, map, size));
+		map.addEntity(new Platform(posX, posY - 20, map, size+1));
 	}
 
 	@Override

@@ -14,7 +14,6 @@ public class PlayerController {
 	private int jumpBufferFrames = 0;
 	private int downBufferFrames = 0;
 	private boolean active = true;
-	private boolean down = false;
 
 	public PlayerController(Player entity, int JUMP, int LEFT, int RIGHT, int DOWN, int ACTIVE) {
 		this.entity = entity;
@@ -25,6 +24,10 @@ public class PlayerController {
 		this.ACTIVE = ACTIVE;
 	}
 
+	/**
+	 * Main function for human player key inputs. Checks all possible input keys from the human player
+	 * and calls the necessary methods based on those inputs
+	 */
 	public void receiveControllerInput() {
 		if (active) {
 			if (Gdx.input.isKeyPressed(LEFT))
@@ -33,12 +36,12 @@ public class PlayerController {
 			else if (Gdx.input.isKeyPressed(RIGHT))
 				moveRight();
 			
-			if (Gdx.input.isKeyJustPressed(JUMP)){ ;
-				jumpBufferFrames = 10;}
+			if (Gdx.input.isKeyJustPressed(JUMP))
+				jumpBufferFrames = 10;
 			
-			else if (Gdx.input.isKeyJustPressed(DOWN)) {
+			else if (Gdx.input.isKeyJustPressed(DOWN)) 
 				downBufferFrames = 10;
-			}
+			
 			
 			if (Gdx.input.isKeyJustPressed(ACTIVE)) {
 				active();
@@ -47,10 +50,8 @@ public class PlayerController {
 			if (jumpBufferFrames > 0)
 				jump();
 			else if (downBufferFrames > 0) {
-				down = true;
 				fall();
 			}
-			else down = false;
 			
 			jumpBufferFrames--;
 			downBufferFrames--;
@@ -107,7 +108,11 @@ public class PlayerController {
 		this.active = active;
 	}
 	
+	/**
+	 * Lets the player know whether it can start to phase through platforms
+	 * @return
+	 */
 	public boolean allowPassThrough() {
-		return down;
+		return jumpBufferFrames <= 0 && downBufferFrames > 0;
 	}
 }

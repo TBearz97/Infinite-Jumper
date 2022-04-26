@@ -5,8 +5,12 @@ import com.badlogic.gdx.graphics.Pixmap.Format;
 import com.badlogic.gdx.graphics.Texture;
 
 public class TileBuilder {
-
-// Based in part on https://stackoverflow.com/questions/25257012/libgdx-combine-a-number-of-textures-into-one
+	
+	/**
+	 * Based in part on https://stackoverflow.com/questions/25257012/libgdx-combine-a-number-of-textures-into-one
+	 * 
+	 * Takes a tileset consisting of a left, middle and right tile, and builds a texture of size numTiles
+	 */
 	public Texture makeTextureFromTiles(Texture left, Texture middle, Texture right, int numTiles) {
 		Pixmap pixmap = new Pixmap(left.getWidth()*numTiles, left.getHeight(), Format.RGBA8888);
 	    left.getTextureData().prepare();
@@ -29,6 +33,5 @@ public class TileBuilder {
 
 	    return new Texture(pixmap);
 	}
-	
 
 }

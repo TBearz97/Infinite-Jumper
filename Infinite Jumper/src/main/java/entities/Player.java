@@ -116,13 +116,9 @@ public class Player extends MovableEntity {
 		return super.canCollide(ent);
 	}
 	
-	
-	public void setPos(float x, float y) {
-		pos.x = x;
-		pos.y = y;
-	}
-	
-
+	/**
+	 * Updates the player's state variable, which is primarily used for animation handling
+	 */
 	private void updateState() {
 		if (isGrounded()) {
 			if (controller.directionalInput())
@@ -136,6 +132,9 @@ public class Player extends MovableEntity {
 			setState(STATE.DESCEND);
 	}
 	
+	/**
+	 * Checks whether the player should be allowed to ignore collision with the given platform
+	 */
 	private boolean allowPassThrough(Platform p) {
 		if (getController().allowPassThrough() || posY() < p.posY() + p.getHeight())
 			return true;
@@ -150,15 +149,7 @@ public class Player extends MovableEntity {
 		getController().setActive(false);
 		map.playerStatus.replace(this, true, false);
 	}
-	
-	public void Stun() {
-		setState(STATE.IDLE);
-		
-		
-	}
-	public void Reflect() {
 
-	}
 	
 	public boolean Rage () {
 		if (rageTime < maxRageTime) {

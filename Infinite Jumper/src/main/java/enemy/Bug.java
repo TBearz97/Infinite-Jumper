@@ -12,11 +12,12 @@ import map.GameMap;
 import utility.Spawnable;
 
 public abstract class Bug extends MovableEntity implements Enemy, Spawnable {
-
+	
 	public Bug(float x, float y, EntityType type, GameMap map, int SPEED) {
 		super(x, y, type, map, 0, SPEED);
 		setState(STATE.RUN);
 	}
+	
 	
 	@Override
 	public void render(SpriteBatch batch) {
@@ -27,7 +28,6 @@ public abstract class Bug extends MovableEntity implements Enemy, Spawnable {
 	}
 	
 	
-
 	@Override
 	protected void interact(List<Entity> list) {
 		for (Entity e : list) {
@@ -40,8 +40,11 @@ public abstract class Bug extends MovableEntity implements Enemy, Spawnable {
 			}
 		}
 	}
-
-	abstract void timeStep();
+	
+	/**
+	 * Main logic-loop for bug. Runs every frame and decides bug movement and interaction
+	 */
+	protected abstract void timeStep();
 	
 	
 	@Override
@@ -53,4 +56,5 @@ public abstract class Bug extends MovableEntity implements Enemy, Spawnable {
 	public void Die() {
 		setState(STATE.DIE);
 	}
+	
 }

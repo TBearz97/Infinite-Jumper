@@ -14,6 +14,13 @@ public enum EntityType {
 	private int width, height;
 	private float weight, timeInterval;
 
+	/**
+	 * Abstraction of some basic entity values to simplify the entity class and it's constructor
+	 * @param width
+	 * @param height
+	 * @param weight
+	 * @param timeInterval
+	 */
 	private EntityType(int width, int height, float weight, float timeInterval) {
 		this.width = width;
 		this.height = height;
