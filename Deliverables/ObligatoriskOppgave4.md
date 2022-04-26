@@ -33,7 +33,7 @@ Retrospektiv: I løpet av de siste månende har vi blitt flinkere til å samarbe
 • Jobbet med manuelle tester, power ups og HUD
 
 
-**Møte ---- (Alle tilstedet):**
+**Møte 22/04 (Mikkel, Ole, Torbjørn og Jonas tilstedet):**
 
 •
 
@@ -41,9 +41,7 @@ Retrospektiv: I løpet av de siste månende har vi blitt flinkere til å samarbe
 
 • 
 
-• 
 
-•
 
 ## Deloppgave 1:
     

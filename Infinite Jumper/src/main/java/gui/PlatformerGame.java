@@ -47,11 +47,9 @@ public class PlatformerGame implements Screen{
 		cam.position.x= 250;
 		cam.position.y= 250;
 		cam.update();
-		
 
 
 		gameMap = new TiledGameMap(hud);
-		D2game.menuMusic.dispose();
 		D2game.ingamemusic.play();
 
 	}
@@ -63,7 +61,6 @@ public class PlatformerGame implements Screen{
 	public void dispose () {
 		batch.dispose();
 		gameMap.dispose();
-
 	}
 
 	public static void addScore(int scor) {
@@ -85,6 +82,16 @@ public class PlatformerGame implements Screen{
 
 
 		String yourScore = "score:";
+		if (hud.getScore() > 250 && hud.getScore() < 600){
+			D2game.ingamemusic.stop();
+			D2game.ingamemusic2.play();
+		}else if(hud.getScore() > 600){
+			D2game.ingamemusic2.stop();
+			D2game.ingamemusic3.play();
+
+		}
+
+
 		hud.update(Gdx.graphics.getDeltaTime());
 		
 
@@ -97,19 +104,17 @@ public class PlatformerGame implements Screen{
 			cam.position.y += cameraSpeed;
 		} else
 			cam.position.y += maxSpeed;
-		
-		
-	
+
+
+
 		gameMap.update(Gdx.graphics.getDeltaTime());
 		gameMap.render(cam,batch);
 		//adds to score as game is played
 
 		
-		
 		yourScore = "score: " + score;
-		 
 
-		
+
 
 		
 		batch.begin();
@@ -134,17 +139,20 @@ public class PlatformerGame implements Screen{
 		}
 		
 		}
-	
-	
+
+
 	public void restart() {
 		D2game.deathSound.play();
 		game.setScreen(new PlatformerGame(game));
 		D2game.ingamemusic.stop();
+		D2game.ingamemusic2.stop();
+		D2game.ingamemusic3.stop();
 		D2game.ingamemusic.play();
 
 		score = 0;
 
 	}
+
 
 
 	@Override
