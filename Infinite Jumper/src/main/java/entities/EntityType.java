@@ -2,10 +2,10 @@ package entities;
 
 public enum EntityType {
 
-	Bug(16,16,20, 0.1f),
+	TrackingBug(16,16,20, 0.1f),
 	Coin(20,20, 0, 0.1f),
 	Character(12, 32 ,40, 0.15f),
-	Flying(16,16,20, 0.1f),
+	FlyingBug(16,16,20, 0.1f),
 	Platform(64, 16, 0, 0.1f),
 	MultiplayerRespawn(20, 20, 0, 0.1f),
 	SpawnPlatform(20,20,0, 0.15f),

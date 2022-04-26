@@ -5,33 +5,30 @@ import java.util.List;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
-import entities.Entity;
 import entities.EntityType;
 import entities.MovableEntity;
 import entities.Player;
+import entities.Entity;
 import map.GameMap;
 import utility.Spawnable;
 
-public class Bug extends MovableEntity implements Enemy, Spawnable{
-	private int bugSpeed;
+public abstract class Bug extends MovableEntity implements Enemy, Spawnable {
 	private int spawnRate = 10;
 	private Player target;
 
-	public Bug(float x, float y, GameMap map, int SPEED) {
-		super(x, y, EntityType.Bug, map, 0, SPEED);
-		bugSpeed = SPEED;
+	public Bug(float x, float y, EntityType type, GameMap map, int SPEED) {
+		super(x, y, type, map, 0, SPEED);
 		setState(STATE.RUN);
 		target = map.getAPlayer();
 	}
-
+	
 	@Override
 	public void render(SpriteBatch batch) {
 		checkIfTargetDead();
 		timeStep();
-		super.render(batch);
 		if (animHandler.dead)
 			map.removeEntity(this);
-	}		
+	}
 	
 	private void checkIfTargetDead() {
 		if (gui.GUI.MultiPlayer && !map.playerStatus.get(target)) {
@@ -82,10 +79,6 @@ public class Bug extends MovableEntity implements Enemy, Spawnable{
 		return spawnRate;
 	}
 
-	@Override
-	public Entity create(float x, float y) {
-		return new Bug(x - this.getWidth()/2, y, map, bugSpeed);
-	}
 
 	@Override
 	public void Attack(Player e) {
