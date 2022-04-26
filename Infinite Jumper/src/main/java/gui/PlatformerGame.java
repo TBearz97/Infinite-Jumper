@@ -3,11 +3,8 @@ package gui;
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
-import com.badlogic.gdx.audio.Music;
-import com.badlogic.gdx.audio.Sound;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
-import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
@@ -28,7 +25,6 @@ public class PlatformerGame implements Screen{
 	float cameraSpeed = 0.4f;
 	float maxSpeed = 1.2f;
 	float timeState=0f;
-	private Sound sound;
 	private HUD hud;
 
 
@@ -84,13 +80,8 @@ public class PlatformerGame implements Screen{
 		Gdx.gl.glClearColor(1, 0, 0, 1);
 		Gdx.gl.glBlendFunc(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA);
 		Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
-
-
-		String yourScore = "score:";
-		hud.update(Gdx.graphics.getDeltaTime());
 		
-
-	    BitmapFont yourBitmapFontName = new BitmapFont();
+		hud.update(Gdx.graphics.getDeltaTime());
 
 		//renders the map
 		cam.update();
@@ -101,22 +92,10 @@ public class PlatformerGame implements Screen{
 			cam.position.y += maxSpeed;
 		
 		
-	
 		gameMap.update(Gdx.graphics.getDeltaTime());
 		gameMap.render(cam,batch);
-		//adds to score as game is played
-
-		
-		
-		yourScore = "score: " + score;
-		 
-
-		
-
 		
 		batch.begin();
- 
-		
 		
 		//viewport.update(1500, 1000);
 		batch.setProjectionMatrix(hud.stage.getCamera().combined);

@@ -1,18 +1,15 @@
 package powerups;
 
-import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-
 import entities.Entity;
 import entities.EntityType;
 import entities.Platform;
 import entities.Player;
 import map.GameMap;
-import utility.AnimationHandler;
 import utility.Spawnable;
 
 public class SpawnPlatform extends Entity implements PowerUp, Spawnable{
 
-	private int spawnRate = 20;
+	private int spawnRate = 15;
 	
 	public SpawnPlatform(float x, float y, GameMap map) {
 		super(x, y, EntityType.SpawnPlatform, map);

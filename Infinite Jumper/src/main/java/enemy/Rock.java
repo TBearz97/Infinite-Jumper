@@ -2,9 +2,6 @@ package enemy;
 
 import java.util.List;
 
-import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 import entities.Entity;
@@ -12,7 +9,6 @@ import entities.EntityType;
 import entities.MovableEntity;
 import entities.Player;
 import map.GameMap;
-import utility.AnimationHandler;
 import utility.Spawnable;
 
 

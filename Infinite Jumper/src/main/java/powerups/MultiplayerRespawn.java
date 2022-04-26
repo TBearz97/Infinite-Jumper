@@ -1,17 +1,14 @@
 package powerups;
 
-import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-
 import entities.Entity;
 import entities.EntityType;
 import entities.Player;
 import map.GameMap;
-import utility.AnimationHandler;
 import utility.Spawnable;
 
 public class MultiplayerRespawn extends Entity implements PowerUp, Spawnable{
 
-	private int spawnRate = 5;
+	private int spawnRate = 10;
 
 	public MultiplayerRespawn(float x, float y, GameMap map) {
 		super(x, y, EntityType.MultiplayerRespawn, map);
@@ -31,6 +28,10 @@ public class MultiplayerRespawn extends Entity implements PowerUp, Spawnable{
 				}
 			}
 			map.removeEntity(this);
+
+			map.getOtherPlayer(character.PlayerID).rageTime = 0f;
+			map.getOtherPlayer(character.PlayerID).setRage(true);
+			map.getOtherPlayer(character.PlayerID).maxRageTime = 5 * character.getInventory().get(this.getType());
 	}
 
 	@Override

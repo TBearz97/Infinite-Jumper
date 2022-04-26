@@ -1,16 +1,16 @@
 package inf112.skeleton.app;
 
-import com.badlogic.gdx.Game;
-import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.Graphics;
+//import com.badlogic.gdx.Game;
+//import com.badlogic.gdx.Gdx;
+//import com.badlogic.gdx.Graphics;
 import entities.Entity;
 import entities.Platform;
 import entities.Player;
 import map.GameMap;
-import map.TiledGameMap;
+//import map.TiledGameMap;
 import org.junit.jupiter.api.*;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+//import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 
@@ -22,7 +22,7 @@ public class collisionTest {
 
 
     void newGame() {
-        gameMap = new TiledGameMap();
+//        gameMap = new TiledGameMap();
 
     }
 

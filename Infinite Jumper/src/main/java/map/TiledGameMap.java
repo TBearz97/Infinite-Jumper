@@ -120,17 +120,10 @@ public class TiledGameMap extends GameMap {
 
 		int totalRate = 0;
 		
-//		if (test = true) {
-//			for (Spawnable ent : spawnables) {
-//				System.out.println("Type:" + ent + " Spawn Rate:" + ent.getSpawnRate());
-//			}
-//			test = false;
-//		}
-		
-		
 		for (Spawnable ent : spawnables) {
 			totalRate += ent.getSpawnRate();
 		}
+		
 		if (totalRate > 100)
 			System.out.println("Total spawnrate is to high");
 		

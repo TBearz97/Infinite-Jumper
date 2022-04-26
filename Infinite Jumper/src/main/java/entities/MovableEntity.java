@@ -1,12 +1,9 @@
 package entities;
 
 
-import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
 
-import com.badlogic.gdx.Gdx;
-import gui.D2game;
 import map.GameMap;
 import utility.CollisionRect;
 

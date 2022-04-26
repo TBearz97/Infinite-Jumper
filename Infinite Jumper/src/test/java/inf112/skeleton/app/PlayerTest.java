@@ -1,13 +1,13 @@
 package inf112.skeleton.app;
 
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application;
-import com.badlogic.gdx.backends.lwjgl3.Lwjgl3ApplicationConfiguration;
-import com.badlogic.gdx.maps.tiled.TiledMap;
+//import com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application;
+//import com.badlogic.gdx.backends.lwjgl3.Lwjgl3ApplicationConfiguration;
+//import com.badlogic.gdx.maps.tiled.TiledMap;
 import entities.*;
-import gui.D2game;
+//import gui.D2game;
 import map.GameMap;
-import map.TiledGameMap;
+//import map.TiledGameMap;
 import org.junit.jupiter.api.*;
 
 
@@ -24,7 +24,7 @@ public class PlayerTest{
 
 
     void newGame(){
-        gameMap = new TiledGameMap();
+//        gameMap = new TiledGameMap();
         for (Entity en : gameMap.entities)
             if (entity instanceof Player){
                 testPlayer = (Player) en;

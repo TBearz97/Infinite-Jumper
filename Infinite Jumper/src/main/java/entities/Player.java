@@ -2,10 +2,7 @@ package entities;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.HashSet;
-import java.util.LinkedList;
 import java.util.List;
-import java.util.Queue;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
@@ -22,15 +19,17 @@ public class Player extends MovableEntity {
 	private boolean passThrough = false;
 	private HashMap<EntityType, Integer> inventory = new HashMap<EntityType, Integer>();
 	private ArrayList<PowerUp> inventoryList = new ArrayList<PowerUp>();
-	private Queue<PowerUp> inventoryQueue = new LinkedList<PowerUp>();
 	private float timeState = 0f;
 	public float rageTime = 0f;
 	public float maxRageTime;
 	private boolean rage = false;
+	
+	public AnimationHandler firstInv = new AnimationHandler(EntityType.Character);
+	public AnimationHandler secondInv;
 
 	public Player(float x, float y, GameMap map, float jumpVelocity, int SPEED, int JUMP, int LEFT, int RIGHT, int DOWN, int ACTIVE, int DROP, int id) {
 		super(x, y, EntityType.Character, map, jumpVelocity, SPEED);
-		controller = new PlayerController(this, JUMP, LEFT, RIGHT, DOWN, ACTIVE, DROP);
+		controller = new PlayerController(this, JUMP, LEFT, RIGHT, DOWN, ACTIVE);
 		setState(STATE.IDLE);
 		PlayerID = id;
 	}
@@ -47,8 +46,6 @@ public class Player extends MovableEntity {
 		if (Rage()) {
 			rageTime+=Gdx.graphics.getDeltaTime();
 		}
-//		System.out.println(inventory.toString());
-//		System.out.println(rageTime);
 	}
 	
 	@Override
@@ -184,10 +181,6 @@ public class Player extends MovableEntity {
 	
 	public HashMap<EntityType, Integer> getInventory(){
 		return inventory;
-	}
-	
-	public Queue<PowerUp> getInventoryQueue() {
-		return inventoryQueue;
 	}
 	
 	public ArrayList<PowerUp> getInventoryList(){

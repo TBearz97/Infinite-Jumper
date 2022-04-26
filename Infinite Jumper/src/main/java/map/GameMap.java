@@ -13,11 +13,6 @@ import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 import enemy.Bug;
-
-//import enemy.Flying;
-//import enemy.Rock;
-
-import enemy.Enemy;
 import enemy.Flying;
 import enemy.Rock;
 import entities.Entity;
@@ -27,7 +22,6 @@ import gui.GUI;
 import gui.HUD;
 import powerups.GoldCoin;
 import powerups.MultiplayerRespawn;
-import powerups.PowerUp;
 import powerups.Rage;
 import powerups.SpawnPlatform;
 import utility.Spawnable;
@@ -121,12 +115,12 @@ public abstract class GameMap implements ApplicationListener {
 	
 	public Player getAPlayer () {
 		Random rand = new Random();
-		int x = rand.nextInt(2);
+		boolean x = rand.nextBoolean();
 		
-		if (!GUI.MultiPlayer)
+		if (!gui.GUI.MultiPlayer)
 			return player1;
 		
-		if (x == 0)
+		if (x)
 			return player1;
 		else
 			return player2;

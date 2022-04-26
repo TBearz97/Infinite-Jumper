@@ -10,20 +10,19 @@ import powerups.PowerUp;
 
 public class PlayerController {
 	private Player entity;
-	private int JUMP, LEFT, RIGHT, DOWN, ACTIVE, DROP;
+	private int JUMP, LEFT, RIGHT, DOWN, ACTIVE;
 	private int jumpBufferFrames = 0;
 	private int downBufferFrames = 0;
 	private boolean active = true;
 	private boolean down = false;
 
-	public PlayerController(Player entity, int JUMP, int LEFT, int RIGHT, int DOWN, int ACTIVE, int DROP) {
+	public PlayerController(Player entity, int JUMP, int LEFT, int RIGHT, int DOWN, int ACTIVE) {
 		this.entity = entity;
 		this.JUMP = JUMP;
 		this.LEFT = LEFT;
 		this.RIGHT = RIGHT;
 		this.DOWN = DOWN;
 		this.ACTIVE = ACTIVE;
-		this.DROP = DROP;
 	}
 
 	public void receiveControllerInput() {
@@ -44,9 +43,6 @@ public class PlayerController {
 			if (Gdx.input.isKeyJustPressed(ACTIVE)) {
 				active();
 			}
-			if (Gdx.input.isKeyJustPressed(DROP)){
-				drop();
-			}
 			
 			if (jumpBufferFrames > 0)
 				jump();
@@ -58,14 +54,6 @@ public class PlayerController {
 			
 			jumpBufferFrames--;
 			downBufferFrames--;
-		}
-	}
-	
-	private void drop() {
-		if (!entity.getInventory().isEmpty()) {
-			Entity x = (Entity) entity.getInventoryQueue().poll();
-			entity.getInventory().remove(x.getType());
-			entity.map.addEntity(x);
 		}
 	}
 

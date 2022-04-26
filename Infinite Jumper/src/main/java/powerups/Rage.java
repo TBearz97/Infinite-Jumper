@@ -1,18 +1,16 @@
 package powerups;
 
-import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 import entities.Entity;
 import entities.EntityType;
 import entities.Player;
 import map.GameMap;
-import utility.AnimationHandler;
 import utility.Spawnable;
 
 public class Rage extends Entity implements PowerUp, Spawnable{
 	
-	private int spawnRate = 15;
+	private int spawnRate = 10;
 
 	public Rage(float x, float y, GameMap map) {
 		super(x, y, EntityType.Rage, map);
