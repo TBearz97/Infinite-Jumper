@@ -1,12 +1,10 @@
 package powerups;
 
-import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 import entities.Entity;
 import entities.EntityType;
 import entities.Player;
 import map.GameMap;
-import utility.AnimationHandler;
 import utility.Spawnable;
 
 public class MultiplayerRespawn extends Entity implements PowerUp, Spawnable{

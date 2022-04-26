@@ -7,7 +7,6 @@ import entities.Entity;
 import entities.EntityType;
 import entities.Player;
 import map.GameMap;
-import utility.AnimationHandler;
 import utility.Spawnable;
 
 /*
