@@ -11,6 +11,7 @@ public class FlyingBug extends Bug {
 	
 	public FlyingBug(float x, float y, GameMap map, int SPEED) {
 		super(x, y, EntityType.FlyingBug, map, SPEED);
+		setWeight(0);
 	}
 
 	@Override
@@ -32,10 +33,5 @@ public class FlyingBug extends Bug {
 	@Override
 	public Entity create(float x, float y) {
 		return new FlyingBug(x - this.getWidth()/2, y, map, getSpeed());
-	}
-	
-	@Override
-	public void update(float deltaTime, float gravity) {
-		return;
 	}
 }
