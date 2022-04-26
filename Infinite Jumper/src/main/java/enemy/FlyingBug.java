@@ -14,6 +14,7 @@ public class FlyingBug extends Bug {
 		setWeight(0);
 	}
 
+	@Override
 	protected void timeStep() {
 		if (movingRight() == true)  {
 			float amount = Gdx.graphics.getDeltaTime() * getSpeed();

@@ -2,7 +2,6 @@ package enemy;
 
 import java.util.List;
 
-import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 import entities.EntityType;
@@ -50,24 +49,7 @@ public abstract class Bug extends MovableEntity implements Enemy, Spawnable {
 		}
 	}
 
-	private void timeStep() {
-
-		// Move left until colliding with something, then move right until collision (infinite loop)
-		if (movingRight() == true)  {
-			float amount = Gdx.graphics.getDeltaTime() * getSpeed();
-		     if (target != null && (!moveX(amount) || (this.posX() > target.posX() + 50 && this.grounded))) {
-		           moveRight = false;
-		      }
-		}
-		else if (movingRight() == false) {
-			float amount = 0 - Gdx.graphics.getDeltaTime() * getSpeed();
-		     if (target != null && (!moveX(amount) || (this.posX() - 20 < target.posX() - 50 && this.grounded))) {
-		           moveRight = true;
-		     }
-		}
-
-		
-	}
+	protected abstract void timeStep();
 
 
 	@Override

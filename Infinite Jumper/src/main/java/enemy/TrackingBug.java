@@ -11,6 +11,8 @@ public class TrackingBug extends Bug {
 		super(x, y, EntityType.TrackingBug, map, SPEED);
 	}
 
+	
+	@Override
 	protected void timeStep() {
 		// Move left until colliding with something, then move right until collision (infinite loop)
 		if (movingRight() == true)  {
