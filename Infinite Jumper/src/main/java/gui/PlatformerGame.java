@@ -1,10 +1,9 @@
 package gui;
 
 import com.badlogic.gdx.Game;
+
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
-import com.badlogic.gdx.audio.Music;
-import com.badlogic.gdx.audio.Sound;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
@@ -28,7 +27,6 @@ public class PlatformerGame implements Screen{
 	float cameraSpeed = 0.4f;
 	float maxSpeed = 1.2f;
 	float timeState=0f;
-	private Sound sound;
 	private HUD hud;
 
 

@@ -161,8 +161,11 @@ Grunnet at hele spillet vÃ¥rt et knyttet opp til texture mÃ¥tte vi teste spillet
 - trykk "piltast ned" mens spiller stÃ¥r pÃ¥ en plattform. Spiller #2 vil deretter falle gjennom platformen
 
 ### **Fiende bevegelse test**
-**BUG (grÃ¸nne monsteret)**
-- Start spillet, deretter skal flere bugs bevege seg automatisk til hÃ¸yere, nÃ¥r de treffer siden av en platform skal de starte Ã¥ bevege seg mot venstere. 
+**BUG (grønne monsteret)**
+- Start spillet, gå forbi en møtende bug og se at den endrer retning når distansen er større enn 50 units (og buggen er på bakken). Sjekk for både høyre og venstre.
+
+**BUG (røde monsteret)**
+- Start spillet, se at rød bug beveger seg seg i rett linje til den kolliderer med siden av skjermen, deretter snu og fly tilbake (endless loop)
 
 
 

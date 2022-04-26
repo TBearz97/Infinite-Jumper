@@ -2,7 +2,6 @@ package entities;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Queue;
@@ -14,7 +13,6 @@ import enemy.Enemy;
 import gui.D2game;
 import map.GameMap;
 import powerups.PowerUp;
-import utility.AnimationHandler;
 
 public class Player extends MovableEntity {
 	private PlayerController controller;

@@ -24,7 +24,7 @@ public class PlayerTest{
 
 
     void newGame(){
-        gameMap = new TiledGameMap();
+//        gameMap = new TiledGameMap();
         for (Entity en : gameMap.entities)
             if (entity instanceof Player){
                 testPlayer = (Player) en;

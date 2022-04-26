@@ -22,7 +22,7 @@ public class collisionTest {
 
 
     void newGame() {
-        gameMap = new TiledGameMap();
+//        gameMap = new TiledGameMap();
 
     }
 

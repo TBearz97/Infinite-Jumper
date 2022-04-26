@@ -2,6 +2,7 @@ package map;
 
 import java.util.ArrayList;
 
+
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Random;
@@ -12,13 +13,8 @@ import com.badlogic.gdx.graphics.Camera;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
-import enemy.Bug;
-
-//import enemy.Flying;
-//import enemy.Rock;
-
-import enemy.Enemy;
-import enemy.Flying;
+import enemy.TrackingBug;
+import enemy.FlyingBug;
 import enemy.Rock;
 import entities.Entity;
 import entities.MovableEntity;
@@ -27,7 +23,6 @@ import gui.GUI;
 import gui.HUD;
 import powerups.GoldCoin;
 import powerups.MultiplayerRespawn;
-import powerups.PowerUp;
 import powerups.Rage;
 import powerups.SpawnPlatform;
 import utility.Spawnable;
@@ -71,9 +66,9 @@ public abstract class GameMap implements ApplicationListener {
 		spawnables.add(new SpawnPlatform(0, 0, this));
 		spawnables.add(new Rage(0, 0, this));
 		spawnables.add(new GoldCoin(0, 0, this));
-		spawnables.add(new Bug(0, 0, this, bugSpeed));
+		spawnables.add(new TrackingBug(0, 0, this, bugSpeed));
 		spawnables.add(new Rock(0, 0, this, RockSpeed));
-		spawnables.add(new Flying(0, 0, this, flyspeed));
+		spawnables.add(new FlyingBug(0, 0, this, flyspeed));
 		
 
 	}

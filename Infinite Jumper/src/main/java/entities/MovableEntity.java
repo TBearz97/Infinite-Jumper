@@ -1,12 +1,8 @@
 package entities;
 
 
-import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
-
-import com.badlogic.gdx.Gdx;
-import gui.D2game;
 import map.GameMap;
 import utility.CollisionRect;
 
@@ -23,13 +19,9 @@ public abstract class MovableEntity extends Entity {
 		this.jumpVelocity = jumpVelocity;
 	}
 	
-//	/**
-//	 * Dictates how this MovableEntity should behave when its position overlaps another entity
-//	 * @param e
-//	 */
-//	protected abstract void interact(Entity e);
-	
-
+	/**
+	 * Dictates how this entity should interact with a list of entities that it is colliding with
+	 */
 	protected abstract void interact(List<Entity> list);
 
 	/**
