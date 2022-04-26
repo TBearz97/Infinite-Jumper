@@ -1,75 +1,79 @@
 # Oblig 4 â€“ *Infinite Jumper*
-Team: *Team 5* (Gruppe 5): *Mikkel, TorbjÃ¸rn, Ole, Jonas, Anderj*
+Team: *Team 5* (Gruppe 5): *Mikkel, Torbjørn, Ole, Jonas, Andrei*
 
 **Project Board:**
 https://github.com/TBearz97/Team-5/projects/1
 
 **Tidligere erfaring:**
 
-   TorbjÃ¸rn og Ole har gÃ¥tt spillprogrammering pÃ¥ FHS TorbjÃ¸rn har gjort mer i ettertid ogsÃ¥ (Unity og Unreal).
-    Jonas, Anderj og Mikkel er OK i det meste.
+   Torbjørn og Ole har gått spillprogrammering på FHS Torbjørn har gjort mer i ettertid også (Unity og Unreal).
+    Jonas, Andrei og Mikkel er OK i det meste.
 
 **Roller**
 
-   -    TorbjÃ¸rn â€“ Teamlead
+   -    Torbjørn: Teamlead
 
-   -    Jonas â€“ Kundekontakt
+   -    Jonas: Kundekontakt
 
-   -    Mikkel â€“ Testing
+   -    Mikkel: Testing
 
-   -   Ole â€“ Design
+   -   Ole: Design
 
-   -    Andrej â€“ Testing
+   -    Andrei: Testing
 
 
 ### Referat fra mÃ¸ter siden forrige leveranse:
 
-**MÃ¸te 19/04 (Mikkel, TorbjÃ¸rn og Jonas tilstedet):**
+**Møte 19/04 (Mikkel, Torbjørn og Jonas tilstedet):**
 
- I dette mÃ¸tet startet vi med Ã¥ diskutere punktene fra deloppgave 1 fÃ¸r siste obligatorisk oppgave. Vi ble enig i om at alt fortsatt fungerte bra. Rollene vi har er tilstrekelig og fungerer bra. I tillegg er alle medlemer er fornÃ¸yd med bÃ¥de gruppedynamikken og kommunikasjonen.
+ I dette møtet startet vi med å diskutere punktene fra deloppgave 1 før siste obligatorisk oppgave. Vi ble enig i om at alt fortsatt fungerte bra. Rollene vi har er tilstrekelig og fungerer bra. I tillegg er alle medlemer er fornøyd med både gruppedynamikken og kommunikasjonen.
 
-Retrospektiv: I lÃ¸pet av de siste mÃ¥nende har vi blitt flinkere til Ã¥ samarbeide pÃ¥ programmerings oppgaver, noe vi har hatt lite erfaring med tidligere. Vi har blitt bedre til Ã¥ mÃ¸tes for Ã¥ diskutere fremtidige oppgaver, og gi sammendrag av hva vi har gjort. Ved spÃ¸rsmÃ¥let om hva som kan forbedres sÃ¥ fÃ¸ler vi at det er lite forbedringspotensialle pÃ¥ prosjektstrukuren vÃ¥r. Det ble sagt at om gruppen hadde vÃ¦rt stÃ¸rre kunne vi hatt problemer med kommunikasjon nÃ¥r det gjelder kommentering av kode osv.
+Retrospektiv: I løpet av de siste månende har vi blitt flinkere til å samarbeide på programmerings oppgaver, noe vi har hatt lite erfaring med tidligere. Vi har blitt bedre til å møtes for å diskutere fremtidige oppgaver, og gi sammendrag av hva vi har gjort. Ved spørsmålet om hva som kan forbedres så føler vi at det er lite forbedringspotensialle på prosjektstrukuren vår. Det ble sagt at om gruppen hadde vært større kunne vi hatt problemer med kommunikasjon nÃ¥r det gjelder kommentering av kode osv.
 
 â€¢ Jobbet med manuelle tester, power ups og HUD
 
 
-**MÃ¸te 22/04 (Mikkel, Ole, TorbjÃ¸rn og Jonas tilstedet):**
+**MÃ¸te 22/04 (Mikkel, Ole, Torbjørn og Jonas tilstedet):**
 
-â€¢
+*Ble enige om hva alle må gjøre for at vi skal bli ferdig til oblig4 frist.
+*Briefing om strukturendring i animation handling
+*Snakket om og fikset HUD.
 
-â€¢ 
+**Møte 26/04 (Ole, Torbjørn, Jonas, Andrei tilstede):**
 
-â€¢ 
-
+*Valgte tidspunkt for gruppepresentasjon
+*Diskuterte abstraksjon av klassene før ferdigstilling av prosjekt
+*Diskuterte inventory-systemet og hvordan vi ønsker det skal se ut
+*
 
 
 ## Deloppgave 1:
     
-De fleste punktene ble nevnt i mÃ¸tereferatet fra 19/4. 
+De fleste punktene ble nevnt i møtereferatet fra 19/4. 
 
-**GjÃ¸r et retrospektiv hvor dere vurderer prosjektet har gÃ¥tt. Hva har dere gjort bra, hva hadde dere gjort annerledes hvis dere begynte pÃ¥ nytt?**
+**Gjør et retrospektiv hvor dere vurderer prosjektet har gått. Hva har dere gjort bra, hva hadde dere gjort annerledes hvis dere begynte på nytt?**
 
-Vi er alle enig om at prosjektet har i sin helhet gÃ¥tt veldig bra. **Hva har vi gjort bra:**
+Vi er alle enig om at prosjektet har i sin helhet gått veldig bra. **Hva har vi gjort bra:**
 
-- Vi har gjennom prosjektet hatt god kommunikasjon pÃ¥ discord
-- Alle har mÃ¸tt opp til gruppetimene hvor vi har hatt mulighet til Ã¥ diskutere videre oppgaver og mÃ¸ter 
-- Vi har hatt flere mÃ¸ter som har gitt oss god oversikt over hvordan vi ligger ann i forhold til de obligatoriske oppgavene
-- Fordeling av oppgaver har vÃ¦rt bra
-- Vi har alle gjort det vi skal og vi har vÃ¦rt flinke til Ã¥ spÃ¸rre om hjelp og til Ã¥ hjelpe andre dersom det trengs
+- Vi har gjennom prosjektet hatt god kommunikasjon på discord
+- Alle har møtt opp til gruppetimene hvor vi har hatt mulighet til å diskutere videre oppgaver og møter 
+- Vi har hatt flere møter som har gitt oss god oversikt over hvordan vi ligger ann i forhold til de obligatoriske oppgavene
+- Fordeling av oppgaver har vært bra
+- Vi har alle gjort det vi skal og vi har vært flinke til å spørre om hjelp og til å hjelpe andre dersom det trengs
 
 **Hva hadde vi gjort annerledes:**
 
-- Hvis vi hadde startet med prosjektet nÃ¥ hadde vi vektlagt god kommunikasjon fra start. Vi brukte litt tid fÃ¸r vi skjÃ¸nte hvor viktig kommunikasjon var. 
+- Hvis vi hadde startet med prosjektet nå hadde vi vektlagt god kommunikasjon fra start. Vi brukte litt tid før vi skjønte hvor viktig kommunikasjon var. 
 - Vi hadde startet med en bedre plan om hva slags spill vi skulle lage.
 
 ## Deloppgave 2:
 
 ### **Stretch Goals:**
 
-- Power ups: Vi skal lage en rekke med power ups som super hopp... Disse skal man kunne plukke opp underveis og legge til i en inventory og bruke nÃ¥r Ã¸nskes
+- Power ups: Vi skal lage en rekke med power ups som super hopp... Disse skal man kunne plukke opp underveis og legge til i en inventory og bruke når ønskes
 
 
-- Musikk og lydeffekter: Musikk mens spillet kjÃ¸rer og i hovedmenyen. Lydefekkter nÃ¥r spiller hopper, faller, plukker opp coins og dÃ¸r
+- Musikk og lydeffekter: Musikk mens spillet kjører og i hovedmenyen. Lydefekkter nårr spiller hopper, faller, plukker opp coins og dør
 
 
 - Tester: Vi mangler en rekke automatiske tester
@@ -78,15 +82,15 @@ Vi er alle enig om at prosjektet har i sin helhet gÃ¥tt veldig bra. **Hva har vi
 - HUD - Vise power ups 
 
 
-- "Death screen": meny som kommer opp nÃ¥r spilleren dÃ¸r
+- "Death screen": meny som kommer opp når spilleren dør
 
 
-- Flere fiender: StÃ¸rre variasjon i fiender som ogsÃ¥ beveger seg annerledes.
+- Flere fiender: Større variasjon i fiender som også beveger seg annerledes.
 
 ### **MVP og annet:**
 **Prioriteringer og hva vi har gjort siden forrige gang**
-- I denne omgangen har den Ã¸verste prioritering vÃ¦rt tester, men grunnet at spillet vÃ¥rt er koblet til grafikk mÃ¥tte disse testene vÃ¦re manuelle. Vi har skrevet manuelle tester i filen (obligatoriskOppgave4.md)
-- Etter testingen har prioritering vÃ¦rt Ã¥ fullfÃ¸re kravene i stretch goals. 
+- I denne omgangen har den øverste prioritering vært tester, men grunnet at spillet vårt er koblet til grafikk måtte disse testene være manuelle. Vi har skrevet manuelle tester i filen (obligatoriskOppgave4.md)
+- Etter testingen har prioritering vært å fulløre kravene i stretch goals. 
 - Musikk/lyd, power ups, manuelle tester har blitt gjort siden forrige gang
 
 
@@ -108,28 +112,28 @@ Vi er alle enig om at prosjektet har i sin helhet gÃ¥tt veldig bra. **Hva har vi
 
 ## **Manuele tester**
 
-Grunnet at hele spillet vÃ¥rt et knyttet opp til texture mÃ¥tte vi teste spillet manuelt. 
+Grunnet at hele spillet vårt et knyttet opp til texture måtte vi teste spillet manuelt. 
 
 ### **GUI test**
 **Hover test**
 - Svev musepilen over knappene i GUI det vil komme ny grafikk for knappene.
 
 **Single player knapp test**
-- Trykk pÃ¥ single player knappen. Det vil spilles en lydeffekt ogsÃ¥ vil spillet lastes. Det blir spawnet en spiller.
+- Trykk på single player knappen. Det vil spilles en lydeffekt også vil spillet lastes. Det blir spawnet en spiller.
 
 **Multiplayer knapp test**
-- Trykk pÃ¥ multiplayer knappen. Det vil spilles en lydeffekt ogsÃ¥ vil spillet lastes. Det blir spawnet to spillere.
+- Trykk på multiplayer knappen. Det vil spilles en lydeffekt også vil spillet lastes. Det blir spawnet to spillere.
 
 **Exit knapp test**
-- Trykk pÃ¥ exit knappen sÃ¥ skal spillet bli avsluttet.
+- Trykk på exit knappen så skal spillet bli avsluttet.
 
 
 ### **Spiller bevegelse**
 
 **Single Player:**
 
-**Test bevegelse hÃ¸yere**
-- trykk "D" og se spilleren beveger seg til hÃ¸yere 
+**Test bevegelse høyere**
+- trykk "D" og se spilleren beveger seg til høyere 
 
 **Test bevegelse venstere**
 - trykk "A" og se spilleren beveger seg til venstere
@@ -140,12 +144,12 @@ Grunnet at hele spillet vÃ¥rt et knyttet opp til texture mÃ¥tte vi teste spillet
 
 
 **Test bevegelse fall gjennom plattform**
-- trykk "S" mens spiller stÃ¥r pÃ¥ en plattform. Spilleren vil deretter falle gjennom platformen
+- trykk "S" mens spiller står på en plattform. Spilleren vil deretter falle gjennom platformen
 
 **Multiplayer**
 
-**Test bevegelse hÃ¸yere**
-- trykk "piltast hÃ¸yere" og se spiller #2 beveger seg til hÃ¸yere
+**Test bevegelse høyere**
+- trykk "piltast høyere" og se spiller #2 beveger seg til høyere
 
 **Test bevegelse venstere**
 - trykk "piltast venstere" og se spiller #2 beveger seg til venstere
@@ -156,7 +160,7 @@ Grunnet at hele spillet vÃ¥rt et knyttet opp til texture mÃ¥tte vi teste spillet
 
 
 **Test bevegelse fall gjennom plattform**
-- trykk "piltast ned" mens spiller stÃ¥r pÃ¥ en plattform. Spiller #2 vil deretter falle gjennom platformen
+- trykk "piltast ned" mens spiller står på en plattform. Spiller #2 vil deretter falle gjennom platformen
 
 ### **Fiende bevegelse test**
 **BUG (grønne monsteret)**
@@ -170,32 +174,32 @@ Grunnet at hele spillet vÃ¥rt et knyttet opp til texture mÃ¥tte vi teste spillet
 
 ### **Kollisions test**
 **Kollision spiller og gullmynt**
-- Beveg spilleren mot en gullmynt. Gullmynt skal bli plukket opp "forsvinne" og bli lagt til i inventory. En mynt lydeffekt vil ogsÃ¥ bli spilt
+- Beveg spilleren mot en gullmynt. Gullmynt skal bli plukket opp "forsvinne" og bli lagt til i inventory. En mynt lydeffekt vil også bli spilt
 
 **Kollision spiller og fiende**
-- Beveg spilleren mot en fienede. Spilleren vil dÃ¸, og spillet vil starte pÃ¥ nytt. En dÃ¸ds lydeffekt vil bli spilt 
+- Beveg spilleren mot en fienede. Spilleren vil dø, og spillet vil starte på nytt. En døds lydeffekt vil bli spilt 
 
 **Kollision spiller og platform (isgrounded)**
-- Spilleren skal ikke falle gjennom bakken dersom den stÃ¥r pÃ¥ en platform (sÃ¥ lenge "S" eller "piltast ned" ikke blir trykket pÃ¥). Dersom spilleren ikke er pÃ¥ en platform skal den ikke kunne hoppe.
+- Spilleren skal ikke falle gjennom bakken dersom den står på en platform (sÃ¥ lenge "S" eller "piltast ned" ikke blir trykket pÃ¥). Dersom spilleren ikke er på en platform skal den ikke kunne hoppe.
 - Beveg spilleren under en platform og hopp ("trykk W") spilleren skal kunne hoppe gjennom platformen. 
 
 ### **Score test**
 **Basic score**
-- Start spillet deretter vil score gÃ¥ opp med 1 per sekund 
+- Start spillet deretter vil score gå opp med 1 per sekund 
 
 **Gold coin brukt**
-- bruk/plukk opp en gold coin sÃ¥ gÃ¥r score opp med 10
+- bruk/plukk opp en gold coin så går score opp med 10
 
 ### **Kamera test**
 **Kamera bevegelse**
-- Etter spiller blir startet, beveger kamera seg oppover. Kamera bevegelsen blir raskere det hÃ¸yere score er. NÃ¥r score er 600 slutter kamera Ã¥ bli raskere
+- Etter spiller blir startet, beveger kamera seg oppover. Kamera bevegelsen blir raskere det høyere score er. NÃ¥r score er 600 slutter kamera å bli raskere
 
 ### **Spawning test**
 **Platform spawning**
-- Start spillet og begynn Ã¥ beveg spilleren oppover platformene. Nye platformer skal bli spawnet mens kamera beveger seg oppover. De nederste platformene som er ute av kamerat syn blir borte.
+- Start spillet og begynn å beveg spilleren oppover platformene. Nye platformer skal bli spawnet mens kamera beveger seg oppover. De nederste platformene som er ute av kamerat syn blir borte.
   
 **Fiende spawning**
--Start spillet og begynn Ã¥ beveg spilleren oppover platformene. Nye fiender skal bli spawnet pÃ¥ platformer nÃ¥r kamera beveger seg oppover. 
+-Start spillet og begynn å beveg spilleren oppover platformene. Nye fiender skal bli spawnet på platformer når kamera beveger seg oppover. 
 
 
 
@@ -203,13 +207,13 @@ Grunnet at hele spillet vÃ¥rt et knyttet opp til texture mÃ¥tte vi teste spillet
 
 ### **DÃ¸d test**
 **Fall test**
-- Beveg spilleren slik at den ikke lenger er i kamera sitt synspunkt. Spilleren skal deretter dÃ¸d og spillet skal starte pÃ¥ nytt
+- Beveg spilleren slik at den ikke lenger er i kamera sitt synspunkt. Spilleren skal deretter død og spillet skal starte på nytt
 
 **Kolission med fiende test**
-- Beveg spilleren slik at den kolliderer med en fiende. Spilleren skal dÃ¸ og spillet skal startes pÃ¥ nytt
+- Beveg spilleren slik at den kolliderer med en fiende. Spilleren skal dø og spillet skal startes på nytt
 
 **Respawn test**
-- Etter spilleren dÃ¸r, vil src/main/resources/Music/death.wav lydeffekten bli spilt. Deretter skal score bli satt til 0, og spilleren skal respawne pÃ¥ startplatformen.
+- Etter spilleren dør, vil src/main/resources/Music/death.wav lydeffekten bli spilt. Deretter skal score bli satt til 0, og spilleren skal respawne på startplatformen.
 
 
 
