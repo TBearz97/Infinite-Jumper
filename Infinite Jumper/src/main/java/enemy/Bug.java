@@ -42,8 +42,8 @@ public abstract class Bug extends MovableEntity implements Enemy, Spawnable {
 	}
 
 	abstract void timeStep();
-
-
+	
+	
 	@Override
 	public void Attack(Player e) {
 		e.Die();

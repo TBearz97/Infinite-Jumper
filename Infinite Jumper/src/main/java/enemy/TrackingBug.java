@@ -17,6 +17,8 @@ public class TrackingBug extends Bug {
 		target = map.getAPlayer();
 	}
 
+	
+	@Override
 	protected void timeStep() {
 		checkIfTargetDead();
 		if (movingRight() == true)  {
