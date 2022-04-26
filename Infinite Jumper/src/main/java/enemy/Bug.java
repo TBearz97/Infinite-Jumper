@@ -26,6 +26,7 @@ public abstract class Bug extends MovableEntity implements Enemy, Spawnable {
 	public void render(SpriteBatch batch) {
 		checkIfTargetDead();
 		timeStep();
+		super.render(batch);
 		if (animHandler.dead)
 			map.removeEntity(this);
 	}
