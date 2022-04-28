@@ -83,7 +83,7 @@ public class PlatformerGame implements Screen{
 
 		}
 		
-		hud.update(Gdx.graphics.getDeltaTime());
+		hud.update(delta);
 
 		//renders the map
 		cam.update();
@@ -92,17 +92,18 @@ public class PlatformerGame implements Screen{
 			cam.position.y += cameraSpeed;
 		} else
 			cam.position.y += maxSpeed;
-		gameMap.update(Gdx.graphics.getDeltaTime());
+		gameMap.update(delta);
 		gameMap.render(cam,batch);
-		//adds to score as game is played
 		
-		batch.begin();
 		
-		//viewport.update(1500, 1000);
+	
+		
+		hud.stage.getViewport().apply();
 		batch.setProjectionMatrix(hud.stage.getCamera().combined);
-		batch.end();
-		
 		hud.stage.draw();
+		viewport.apply();
+		batch.setProjectionMatrix(viewport.getCamera().combined);
+		
 		
 		if(GameMap.restart) {
 			restart();
@@ -125,7 +126,9 @@ public class PlatformerGame implements Screen{
 
 	@Override
 	public void resize(int width, int height) {
+		hud.stage.getViewport().update(width, height);
 		viewport.update(width,height);
+		
 
 	}
 

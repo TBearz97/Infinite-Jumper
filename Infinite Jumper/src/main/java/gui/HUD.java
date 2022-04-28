@@ -14,6 +14,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.utils.SpriteDrawable;
 import com.badlogic.gdx.utils.Disposable;
 import com.badlogic.gdx.utils.viewport.FitViewport;
+import com.badlogic.gdx.utils.viewport.StretchViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 
 import entities.Entity;
@@ -56,7 +57,7 @@ public class HUD implements Disposable{
 	
 	public HUD(SpriteBatch sb) {
 		Score = 0;
-		viewport = new FitViewport(500, 500, new OrthographicCamera());
+		viewport = new StretchViewport(500, 500, new OrthographicCamera());
 		stage = new Stage(viewport, sb);
 		
 		firstInv = new Image(new SpriteDrawable(emptyFst));
@@ -157,7 +158,7 @@ public class HUD implements Disposable{
 		if(timeState>=1f){
 		// 1 second just passed
 		   timeState=0f; // reset our timer
-		    addScore(1); // call the function that you want
+		    addScore(1); 
 		}
 		
 	}
