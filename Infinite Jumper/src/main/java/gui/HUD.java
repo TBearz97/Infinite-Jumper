@@ -3,7 +3,9 @@ package gui;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.OrthographicCamera;
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
@@ -24,7 +26,11 @@ public class HUD implements Disposable{
 	
 	public Stage stage;
 	private Viewport viewport;
-	private AnimationHandler emptyInvAnim = new AnimationHandler(EntityType.Character);
+	
+	private Texture emptyFstTxt = new Texture("InvArt/Fst.png");
+	private Sprite emptyFst = new Sprite(emptyFstTxt);
+	private Texture emptySndTxt = new Texture("InvArt/Snd.png");
+	private Sprite emptySnd = new Sprite(emptySndTxt);
 	
 	private Player player1;
 	private static Label firstInvAmountLabel;
@@ -53,18 +59,16 @@ public class HUD implements Disposable{
 		viewport = new FitViewport(500, 500, new OrthographicCamera());
 		stage = new Stage(viewport, sb);
 		
-		emptyInvAnim.updateAnimation();
-		
-		firstInv = new Image(new SpriteDrawable(emptyInvAnim.getSprite()));
+		firstInv = new Image(new SpriteDrawable(emptyFst));
 		firstInvAmountLabel = new Label(String.format("%02d", 0), new Label.LabelStyle(new BitmapFont(), Color.WHITE));
-		secondInv = new Image(new SpriteDrawable(emptyInvAnim.getSprite()));
+		secondInv = new Image(new SpriteDrawable(emptySnd));
 		secondInvAmountLabel = new Label(String.format("%02d", 0), new Label.LabelStyle(new BitmapFont(), Color.WHITE));
 		rage = new Label("Rage", new Label.LabelStyle(new BitmapFont(), Color.WHITE));
 		rageTime = new Label("Off", new Label.LabelStyle(new BitmapFont(), Color.WHITE));
 		
-		player2fstInv = new Image(new SpriteDrawable(emptyInvAnim.getSprite()));
+		player2fstInv = new Image(new SpriteDrawable(emptyFst));
 		player2fstInvAmount = new Label(String.format("%02d", 0), new Label.LabelStyle(new BitmapFont(), Color.WHITE));
-		player2sndInv = new Image(new SpriteDrawable(emptyInvAnim.getSprite()));
+		player2sndInv = new Image(new SpriteDrawable(emptySnd));
 		player2sndInvAmount = new Label(String.format("%02d", 0), new Label.LabelStyle(new BitmapFont(), Color.WHITE));
 		player2rage = new Label("Rage", new Label.LabelStyle(new BitmapFont(), Color.WHITE));
 		player2rageTime = new Label("Off", new Label.LabelStyle(new BitmapFont(), Color.WHITE));
@@ -134,10 +138,15 @@ public class HUD implements Disposable{
 		else
 			rageTime.setText("Off");
 		
-		updateInventoryDisplay(firstInv, firstInvAmountLabel, secondInv, secondInvAmountLabel, player1);
+		
+
+		firstInv.setDrawable(new SpriteDrawable(updateSprite(firstInvAmountLabel, false, player1)));
+		secondInv.setDrawable(new SpriteDrawable(updateSprite(secondInvAmountLabel, true, player1)));
+		
 		
 		if (gui.GUI.MultiPlayer) {
-			updateInventoryDisplay(player2fstInv, player2fstInvAmount, player2sndInv, player2sndInvAmount, player2);
+			firstInv.setDrawable(new SpriteDrawable(updateSprite(firstInvAmountLabel, false, player2)));
+			secondInv.setDrawable(new SpriteDrawable(updateSprite(secondInvAmountLabel, true, player2)));
 			if (player2.getRage())
 				player2rageTime.setText(String.format("%02d", (int) (player2.maxRageTime - player2.rageTime)));
 			else
@@ -153,34 +162,70 @@ public class HUD implements Disposable{
 		
 	}
 	
-	private void updateInventoryDisplay (Image inv1, Label amount1, Image inv2, Label amount2, Player player) {
-		Entity firstInvEnt = currEnt(player, false);
-		Entity secondInvEnt = currEnt(player, true);
+//	private void updateInventoryDisplay (Image inv1, Label amount1, Image inv2, Label amount2, Player player) {
+//		Entity firstInvEnt = currEnt(player, false);
+//		Entity secondInvEnt = currEnt(player, true);
+//		
+//		if (firstInvEnt == null) {
+//			amount1.setText(String.format("%02d", 0));
+//			player.firstInv = emptyInvAnim;
+//		}	else if (player.firstInv.getType() == firstInvEnt.getType()){
+//			amount1.setText(String.format("%02d", player.getInventory().get(firstInvEnt.getType())));
+//		} else
+//			player.firstInv = new AnimationHandler(firstInvEnt.getType());
+//		
+//		if (secondInvEnt == null) {
+//			amount2.setText(String.format("%02d", 0));
+//			player.secondInv = emptyInvAnim;
+//		}	else if (player.secondInv.getType() == secondInvEnt.getType()){
+//			amount2.setText(String.format("%02d", player.getInventory().get(secondInvEnt.getType())));
+//		} else
+//			player.secondInv = new AnimationHandler(secondInvEnt.getType());
+//		
+//		
+//		player.firstInv.updateAnimation();
+//		inv1.setDrawable(new SpriteDrawable(player.firstInv.getSprite()));
+//		
+//		player.secondInv.updateAnimation();
+//		inv2.setDrawable(new SpriteDrawable(player.secondInv.getSprite()));
+//	}
+	
+	private Sprite updateSprite (Label amount, Boolean second, Player player) {
+		Entity InvEnt = currEnt(player, second);
 		
-		if (firstInvEnt == null) {
-			amount1.setText(String.format("%02d", 0));
-			player.firstInv = emptyInvAnim;
-		}	else if (player.firstInv.getType() == firstInvEnt.getType()){
-			amount1.setText(String.format("%02d", player.getInventory().get(firstInvEnt.getType())));
-		} else
-			player.firstInv = new AnimationHandler(firstInvEnt.getType());
-		
-		if (secondInvEnt == null) {
-			amount2.setText(String.format("%02d", 0));
-			player.secondInv = emptyInvAnim;
-		}	else if (player.secondInv.getType() == secondInvEnt.getType()){
-			amount2.setText(String.format("%02d", player.getInventory().get(secondInvEnt.getType())));
-		} else
-			player.secondInv = new AnimationHandler(secondInvEnt.getType());
-		
-		
-		player.firstInv.updateAnimation();
-		inv1.setDrawable(new SpriteDrawable(player.firstInv.getSprite()));
-		
-		player.secondInv.updateAnimation();
-		inv2.setDrawable(new SpriteDrawable(player.secondInv.getSprite()));
+		if (InvEnt != null) {
+			if (!second) {
+				if (player.firstInv.getType() == InvEnt.getType()) {
+					amount.setText(String.format("%02d", player.getInventory().get(InvEnt.getType())));
+				} else {
+					player.firstInv = new AnimationHandler(InvEnt.getType());
+				}
+
+				player.firstInv.updateAnimation();
+				return player.firstInv.getSprite();
+			} else {
+				if (player.secondInv.getType() == InvEnt.getType()) {
+				amount.setText(String.format("%02d", player.getInventory().get(InvEnt.getType())));
+				} else {
+					player.secondInv = new AnimationHandler(InvEnt.getType());
+				}
+				
+				player.secondInv.updateAnimation();
+				return player.secondInv.getSprite();
+			}
+		} else if (!second) {
+			amount.setText(String.format("%02d", 0));
+			return emptyFst;
+		} else {
+			amount.setText(String.format("%02d", 0));
+			return emptySnd;
+		}
 	}
 	
+	
+	/*
+	 * Returns the first or the second Entity in player inventory
+	 */
 	private Entity currEnt (Player player, boolean second) {
 		if(!player.getInventoryList().isEmpty() && !second)
 			return (Entity) player.getInventoryList().get(0);
