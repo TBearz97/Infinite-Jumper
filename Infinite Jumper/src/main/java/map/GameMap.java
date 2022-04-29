@@ -44,7 +44,7 @@ public abstract class GameMap implements ApplicationListener {
 	private HashSet<Entity> adding = new HashSet<>();
 	
 	
-	protected Player player1 = new Player(275, 100, this, playerJumpVelocity, playerSpeed, Keys.W, Keys.A, Keys.D, Keys.S, Keys.Q, Keys.E, 1);
+	protected Player player1 = new Player(275, 100, this, playerJumpVelocity, playerSpeed, Keys.W, Keys.A, Keys.D, Keys.S, Keys.Q, 1);
 	protected Player player2;
 	public Spawnable multRes = new MultiplayerRespawn(0, 0, this);
 	public Camera cam;
@@ -58,7 +58,7 @@ public abstract class GameMap implements ApplicationListener {
 		hud.setPlayer1(player1);
 		
 		if (GUI.MultiPlayer){
-			player2 = new Player(225, 100, this, playerJumpVelocity, playerSpeed, Keys.UP, Keys.LEFT, Keys.RIGHT, Keys.DOWN, Keys.SHIFT_LEFT, Keys.CONTROL_LEFT, 2);
+			player2 = new Player(225, 100, this, playerJumpVelocity, playerSpeed, Keys.UP, Keys.LEFT, Keys.RIGHT, Keys.DOWN, Keys.SHIFT_RIGHT, 2);
 			entities.add(player2);
 			playerStatus.put(player2, true);
 			hud.setPlayer2(player2);

@@ -11,16 +11,16 @@
 	<packaging>jar</packaging>
 
 	<!-- FIXME - set app name -->
-	<name>mvn-app</name>
+	<name>InfiniteJumper</name>
 	<!-- FIXME change it to the project's website -->
-	<url>http://www.example.com</url>
+	<url>https://git.app.uib.no/Torbjorn.Okland/team-5-2</url>
 
 	<properties>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<maven.compiler.release>17</maven.compiler.release>
 		<libgdx.version>1.10.0</libgdx.version>
 		<!-- FIXME - set to app's main class' -->
-		<main.class>inf112.skeleton.app.Main</main.class>
+		<main.class>gui.Main</main.class>
 		<jvm.extra.args></jvm.extra.args>
 	</properties>
 
