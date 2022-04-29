@@ -24,8 +24,8 @@ public class Player extends MovableEntity {
 	public float maxRageTime;
 	private boolean rage = false;
 	
-	public AnimationHandler firstInv = new AnimationHandler(EntityType.Character);
-	public AnimationHandler secondInv = new AnimationHandler(EntityType.Character);
+	public AnimationHandler firstInv = new AnimationHandler(this);
+	public AnimationHandler secondInv = new AnimationHandler(this);
 
 	public Player(float x, float y, GameMap map, float jumpVelocity, int SPEED, int JUMP, int LEFT, int RIGHT, int DOWN, int ACTIVE, int id) {
 		super(x, y, EntityType.Character, map, jumpVelocity, SPEED);
