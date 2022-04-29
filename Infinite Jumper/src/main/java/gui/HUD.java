@@ -177,7 +177,7 @@ public class HUD implements Disposable{
 	    	stage.addActor(player2Inv);
 	}
 	
-	@Override
+	@Override  
 	public void dispose() {
 		stage.dispose();
 		

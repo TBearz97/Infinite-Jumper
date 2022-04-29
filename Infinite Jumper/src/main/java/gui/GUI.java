@@ -7,7 +7,7 @@ import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.Texture;
 
-
+ 
 
 public class GUI implements Screen {
 	public static final int PLAY_BUTTON_WIDTH = 300;
