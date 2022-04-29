@@ -40,6 +40,11 @@ public class HUD implements Disposable{
 	private static Image secondInv;
 	private static Label rage;
 	private static Label rageTime;
+	private static Image up = new Image(new Texture("ControllerImages/W.png"));
+	private static Image down = new Image(new Texture("ControllerImages/S.png"));
+	private static Image left = new Image(new Texture("ControllerImages/A.png"));
+	private static Image right = new Image(new Texture("ControllerImages/D.png"));
+	private static Image active = new Image(new Texture("ControllerImages/Q.png"));
 	
 	
 	private Player player2;
@@ -49,6 +54,11 @@ public class HUD implements Disposable{
 	private static Image player2sndInv;
 	private static Label player2rage;
 	private static Label player2rageTime;
+	private static Image player2up = new Image(new Texture("ControllerImages/Up.png"));
+	private static Image player2down = new Image(new Texture("ControllerImages/Down.png"));
+	private static Image player2left = new Image(new Texture("ControllerImages/Left.png"));
+	private static Image player2right = new Image(new Texture("ControllerImages/Right.png"));
+	private static Image player2active = new Image(new Texture("ControllerImages/ShiftRight.png"));
 	
 	private static Integer Score;
 	private static Label scoreLabel;
@@ -100,6 +110,26 @@ public class HUD implements Disposable{
 	    invTable.setFillParent(true);
 	    invTable.add(rage);
 	    invTable.add(rageTime);
+	    invTable.row();
+	    invTable.setFillParent(true);
+	    invTable.add(new Label("Jump", new Label.LabelStyle(new BitmapFont(), Color.WHITE)));
+	    invTable.add(up);
+	    invTable.row();
+	    invTable.setFillParent(true);
+	    invTable.add(new Label("Left", new Label.LabelStyle(new BitmapFont(), Color.WHITE)));
+	    invTable.add(left);
+	    invTable.row();
+	    invTable.setFillParent(true);
+	    invTable.add(new Label("Right", new Label.LabelStyle(new BitmapFont(), Color.WHITE)));
+	    invTable.add(right);
+	    invTable.row();
+	    invTable.setFillParent(true);
+	    invTable.add(new Label("Down", new Label.LabelStyle(new BitmapFont(), Color.WHITE)));
+	    invTable.add(down);
+	    invTable.row();
+	    invTable.setFillParent(true);
+	    invTable.add(new Label("Active", new Label.LabelStyle(new BitmapFont(), Color.WHITE)));
+	    invTable.add(active);
 	    
 	    Table player2Inv = new Table();
     	player2Inv.top().right();
@@ -119,6 +149,26 @@ public class HUD implements Disposable{
 	    player2Inv.setFillParent(true);
 	    player2Inv.add(player2rage);
 	    player2Inv.add(player2rageTime);
+	    player2Inv.row();
+	    player2Inv.setFillParent(true);
+	    player2Inv.add(new Label("Jump", new Label.LabelStyle(new BitmapFont(), Color.WHITE)));
+	    player2Inv.add(player2up);
+	    player2Inv.row();
+	    player2Inv.setFillParent(true);
+	    player2Inv.add(new Label("Left", new Label.LabelStyle(new BitmapFont(), Color.WHITE)));
+	    player2Inv.add(player2left);
+	    player2Inv.row();
+	    player2Inv.setFillParent(true);
+	    player2Inv.add(new Label("Right", new Label.LabelStyle(new BitmapFont(), Color.WHITE)));
+	    player2Inv.add(player2right);
+	    player2Inv.row();
+	    player2Inv.setFillParent(true);
+	    player2Inv.add(new Label("Down", new Label.LabelStyle(new BitmapFont(), Color.WHITE)));
+	    player2Inv.add(player2down);
+	    player2Inv.row();
+	    player2Inv.setFillParent(true);
+	    player2Inv.add(new Label("Active", new Label.LabelStyle(new BitmapFont(), Color.WHITE)));
+	    player2Inv.add(player2active);
 	    
 	    stage.addActor(table);
 	    stage.addActor(invTable);
@@ -146,8 +196,8 @@ public class HUD implements Disposable{
 		
 		
 		if (gui.GUI.MultiPlayer) {
-			firstInv.setDrawable(new SpriteDrawable(updateSprite(firstInvAmountLabel, false, player2)));
-			secondInv.setDrawable(new SpriteDrawable(updateSprite(secondInvAmountLabel, true, player2)));
+			player2fstInv.setDrawable(new SpriteDrawable(updateSprite(player2fstInvAmount, false, player2)));
+			player2sndInv.setDrawable(new SpriteDrawable(updateSprite(player2sndInvAmount, true, player2)));
 			if (player2.getRage())
 				player2rageTime.setText(String.format("%02d", (int) (player2.maxRageTime - player2.rageTime)));
 			else
