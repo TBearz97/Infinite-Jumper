@@ -46,6 +46,13 @@ Retrospektiv: I løpet av de siste månende har vi blitt flinkere til å samarbeide
 *Diskuterte inventory-systemet og hvordan vi ønsker det skal se ut
 *
 
+**Møte 29/04 (Ole, Torbjørn, Jonas, Mikkel tilstede):**
+
+- Finpussing før innlevering 
+
+
+
+
 
 ## Deloppgave 1:
     
@@ -70,16 +77,16 @@ Vi er alle enig om at prosjektet har i sin helhet gått veldig bra. **Hva har vi 
 
 ### **Stretch Goals:**
 
-- Power ups: Vi skal lage en rekke med power ups som super hopp... Disse skal man kunne plukke opp underveis og legge til i en inventory og bruke når ønskes
+- Power ups: Vi skal lage en rekke med power ups som rage(kan løpe gjennom fiender), platformer (spiller kan spawne platformer) Disse skal man kunne plukke opp underveis og legge til i en inventory og brukes når ønskes
 
 
 - Musikk og lydeffekter: Musikk mens spillet kjører og i hovedmenyen. Lydefekkter nårr spiller hopper, faller, plukker opp coins og dør
 
 
-- Tester: Vi mangler en rekke automatiske tester
+- Tester: Skrive manuelle tester som kan teste deler av koden som ikke kan testes automatisk grunnet at det er koblet opp mot grafikk 
 
 
-- HUD - Vise power ups 
+- HUD - Vise tilgjenlig power ups 
 
 
 - "Death screen": meny som kommer opp når spilleren dør
@@ -91,13 +98,16 @@ Vi er alle enig om at prosjektet har i sin helhet gått veldig bra. **Hva har vi 
 **Prioriteringer og hva vi har gjort siden forrige gang**
 - I denne omgangen har den øverste prioritering vært tester, men grunnet at spillet vårt er koblet til grafikk måtte disse testene være manuelle. Vi har skrevet manuelle tester i filen (obligatoriskOppgave4.md)
 - Etter testingen har prioritering vært å fulløre kravene i stretch goals. 
-- Musikk/lyd, power ups, manuelle tester har blitt gjort siden forrige gang
+- Musikk/lyd, power ups, manuelle tester, nye fiender, HUD har blitt gjort siden forrige gang
 
 
 
 
 
 #### **Brukerhistorie:**
+![alt text for screen readers](brukerhistorietabell1.png "Brukerhistorietabell").
+![alt text for screen readers](brukerhistorietabell2.png "Brukerhistorietabell").
+
 
 
 
@@ -105,7 +115,11 @@ Vi er alle enig om at prosjektet har i sin helhet gått veldig bra. **Hva har vi 
 
 ### **Produkt og kode:**
 
+
 #### **Utbedring av feil:**
+Etter forrige obligatorisk oppgave hadde vi fått trekk på Testet. Testene våre funket ikke grunnet at koden er koblet til tekstur, vi har dermed skrevet manuelle tester 
+
+Vi hadde også fått trekk på brukerhistorie, dette har vi fikset opp i. 
 
 #### **Klassediagram:**
 ![Klassediagram](Infinite%20Jumper%20Diagram.png "Klassediagram").
