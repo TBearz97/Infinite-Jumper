@@ -6,8 +6,7 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.utils.Scaling;
-import com.badlogic.gdx.utils.viewport.ScalingViewport;
+
 
 
 public class GUI implements Screen {
@@ -36,7 +35,7 @@ public class GUI implements Screen {
 	public GUI(D2game game) {
 		this.game = game;
 		
-		//PLAY_BUTTON_HEIGHT = Gdx.graphics.getHeight();
+		
 		
 		//sets Texture as new png
 		playButtonActive = new Texture("menu/singleplayer2.png");

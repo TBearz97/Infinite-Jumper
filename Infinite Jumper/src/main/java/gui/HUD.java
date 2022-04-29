@@ -67,11 +67,11 @@ public class HUD implements Disposable{
 	
 	public HUD(SpriteBatch sb) {
 		Score = 0;
-		viewport = new StretchViewport(500, 500, new OrthographicCamera());
-		stage = new Stage(viewport, sb);
+		viewport = new StretchViewport(500, 500, new OrthographicCamera()); //Sets viewport as stretchviewport
+		stage = new Stage(viewport, sb); //Sets stage with viewport and spritebatch
 		
-		firstInv = new Image(new SpriteDrawable(emptyFst));
-		firstInvAmountLabel = new Label(String.format("%02d", 0), new Label.LabelStyle(new BitmapFont(), Color.WHITE));
+		firstInv = new Image(new SpriteDrawable(emptyFst)); //Creates image
+		firstInvAmountLabel = new Label(String.format("%02d", 0), new Label.LabelStyle(new BitmapFont(), Color.WHITE));//Creates label and sets style and labelstyle
 		secondInv = new Image(new SpriteDrawable(emptySnd));
 		secondInvAmountLabel = new Label(String.format("%02d", 0), new Label.LabelStyle(new BitmapFont(), Color.WHITE));
 		rage = new Label("Rage", new Label.LabelStyle(new BitmapFont(), Color.WHITE));
@@ -86,6 +86,7 @@ public class HUD implements Disposable{
 		
 		scoreLabel = new Label(String.format("%06d", Score), new Label.LabelStyle(new BitmapFont(), Color.WHITE));
 		
+		//Creates tables and adds labels and images to table, and specifies where to place it
 		Table table = new Table();
 		table.top().right();
 		table.row();
@@ -170,7 +171,7 @@ public class HUD implements Disposable{
 	    player2Inv.add(new Label("Active", new Label.LabelStyle(new BitmapFont(), Color.WHITE)));
 	    player2Inv.add(player2active);
 	    
-	    stage.addActor(table);
+	    stage.addActor(table); //Adds tables to stage
 	    stage.addActor(invTable);
 	    if (gui.GUI.MultiPlayer)
 	    	stage.addActor(player2Inv);
@@ -181,7 +182,7 @@ public class HUD implements Disposable{
 		stage.dispose();
 		
 	}
-	
+	//Updates Hud while game is being played
 	public void update(float delta) {
 		
 		if (player1.getRage())
@@ -205,41 +206,14 @@ public class HUD implements Disposable{
 		}
 		
 		timeState+=Gdx.graphics.getDeltaTime();
-		if(timeState>=1f){
-		// 1 second just passed
-		   timeState=0f; // reset our timer
+		if(timeState>=1f){//Checks if 1 second has passed
+		   timeState=0f; // reset timer
 		    addScore(1); 
 		}
 		
 	}
 	
-//	private void updateInventoryDisplay (Image inv1, Label amount1, Image inv2, Label amount2, Player player) {
-//		Entity firstInvEnt = currEnt(player, false);
-//		Entity secondInvEnt = currEnt(player, true);
-//		
-//		if (firstInvEnt == null) {
-//			amount1.setText(String.format("%02d", 0));
-//			player.firstInv = emptyInvAnim;
-//		}	else if (player.firstInv.getType() == firstInvEnt.getType()){
-//			amount1.setText(String.format("%02d", player.getInventory().get(firstInvEnt.getType())));
-//		} else
-//			player.firstInv = new AnimationHandler(firstInvEnt.getType());
-//		
-//		if (secondInvEnt == null) {
-//			amount2.setText(String.format("%02d", 0));
-//			player.secondInv = emptyInvAnim;
-//		}	else if (player.secondInv.getType() == secondInvEnt.getType()){
-//			amount2.setText(String.format("%02d", player.getInventory().get(secondInvEnt.getType())));
-//		} else
-//			player.secondInv = new AnimationHandler(secondInvEnt.getType());
-//		
-//		
-//		player.firstInv.updateAnimation();
-//		inv1.setDrawable(new SpriteDrawable(player.firstInv.getSprite()));
-//		
-//		player.secondInv.updateAnimation();
-//		inv2.setDrawable(new SpriteDrawable(player.secondInv.getSprite()));
-//	}
+
 	
 	private Sprite updateSprite (Label amount, Boolean second, Player player) {
 		Entity InvEnt = currEnt(player, second);
@@ -292,7 +266,7 @@ public class HUD implements Disposable{
 			return null;
 		}
 	}
-	
+	//Adds to score
 	public static void addScore(int amount) {
 		Score+=amount;
 	    scoreLabel.setText(String.format("%06d", Score));

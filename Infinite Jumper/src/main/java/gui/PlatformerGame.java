@@ -28,7 +28,7 @@ public class PlatformerGame implements Screen{
 	private HUD hud;
 	
 	
-	Lwjgl3ApplicationConfiguration cfg = new Lwjgl3ApplicationConfiguration();
+
 
 
 	public  PlatformerGame(Game game) {
@@ -62,10 +62,7 @@ public class PlatformerGame implements Screen{
 	}
 
 	@Override
-	public void show() {
-		// TODO Auto-generated method stub
-
-	}
+	public void show() {}
 
   
 	@Override
@@ -136,21 +133,16 @@ public class PlatformerGame implements Screen{
 	}
 
 	@Override
-	public void pause() {
-		// TODO Auto-generated method stub
-
-	}
+	public void pause() {}
 
 	@Override
-	public void resume() {
-		// TODO Auto-generated method stub
-
-	}
+	public void resume() {}
 
 	@Override
-	public void hide() {
-		// TODO Auto-generated method stub
-
-	}
+	public void hide() {}
+	
+	
+	
+	
 }
 
