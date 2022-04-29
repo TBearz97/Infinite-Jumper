@@ -26,7 +26,7 @@ public class PlatformerGame implements Screen{
 	float cameraSpeed = 0.4f;
 	float maxSpeed = 1.2f;
 	private HUD hud;
-	
+	private boolean paused = false;
 	
 
 
@@ -50,6 +50,7 @@ public class PlatformerGame implements Screen{
 		gameMap = new TiledGameMap(hud);
 		D2game.ingamemusic.play();
 
+		
 	}
 
 
@@ -110,12 +111,30 @@ public class PlatformerGame implements Screen{
 			GameMap.restart = false;
 		}
 		
+        
+		if(Gdx.input.isKeyJustPressed(Keys.P)){
+			if(paused) {
+				Gdx.graphics.setContinuousRendering(true);
+				paused = false;
+			
+			}
+			else if(!paused) {
+				pause();
+			}
+			
+		}
+		
 		}
 
 
 	public void restart() {
 		D2game.deathSound.play();
-		game.setScreen(new PlatformerGame(game));
+		Gdx.graphics.setContinuousRendering(false);
+		if(Gdx.input.isKeyJustPressed(Keys.U)) {
+			Gdx.graphics.setContinuousRendering(true);
+			game.setScreen(new PlatformerGame(game)); 
+			
+		}
 		D2game.ingamemusic.stop();
 		D2game.ingamemusic2.stop();
 		D2game.ingamemusic3.stop();
@@ -133,7 +152,10 @@ public class PlatformerGame implements Screen{
 	}
 
 	@Override
-	public void pause() {}
+	public void pause() {
+		Gdx.graphics.setContinuousRendering(false);
+		paused = true;
+	}
 
 	@Override
 	public void resume() {}
