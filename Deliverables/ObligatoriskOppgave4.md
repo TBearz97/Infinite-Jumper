@@ -22,18 +22,18 @@ https://github.com/TBearz97/Team-5/projects/1
    -    Andrei: Testing
 
 
-### Referat fra mÃ¸ter siden forrige leveranse:
+### Referat fra møter siden forrige leveranse:
 
 **Møte 19/04 (Mikkel, Torbjørn og Jonas tilstedet):**
 
  I dette møtet startet vi med å diskutere punktene fra deloppgave 1 før siste obligatorisk oppgave. Vi ble enig i om at alt fortsatt fungerte bra. Rollene vi har er tilstrekelig og fungerer bra. I tillegg er alle medlemer er fornøyd med både gruppedynamikken og kommunikasjonen.
 
-Retrospektiv: I løpet av de siste månende har vi blitt flinkere til å samarbeide på programmerings oppgaver, noe vi har hatt lite erfaring med tidligere. Vi har blitt bedre til å møtes for å diskutere fremtidige oppgaver, og gi sammendrag av hva vi har gjort. Ved spørsmålet om hva som kan forbedres så føler vi at det er lite forbedringspotensialle på prosjektstrukuren vår. Det ble sagt at om gruppen hadde vært større kunne vi hatt problemer med kommunikasjon nÃ¥r det gjelder kommentering av kode osv.
+Retrospektiv: I løpet av de siste månende har vi blitt flinkere til å samarbeide på å programmere sammen med andre, noe vi har hatt lite erfaring med tidligere. Vi har blitt bedre til å møtes for å diskutere fremtidige oppgaver, og gi sammendrag av hva vi har gjort. Ved spørsmålet om hva som kan forbedres så føler vi at det er lite forbedringspotensialle på prosjektstrukuren sånn som den er nå. Det ble sagt at om gruppen hadde vært større kunne vi hatt problemer med kommunikasjon når det gjelder forklaring/kommentering av kode osv, men siden vi har møtes såpass ofte har dette gått veldig greit. 
 
-â€¢ Jobbet med manuelle tester, power ups og HUD
+ Jobbet med manuelle tester, power ups og HUD
 
 
-**MÃ¸te 22/04 (Mikkel, Ole, Torbjørn og Jonas tilstedet):**
+**Møte 22/04 (Mikkel, Ole, Torbjørn og Jonas tilstedet):**
 
 *Ble enige om hva alle må gjøre for at vi skal bli ferdig til oblig4 frist.
 *Briefing om strukturendring i animation handling
@@ -58,6 +58,12 @@ Retrospektiv: I løpet av de siste månende har vi blitt flinkere til å samarbeide
     
 De fleste punktene ble nevnt i møtereferatet fra 19/4. 
 
+Forklaring av grupperoller:
+Teamlead: Organisering av møter, fikser grupperom, dytter oppgaven videre. Tar beslutninger dersom det er uenighet. Kundekontakt: Mellomleddet mellom bedrift og kunde. Passer på at kunden opplever et bra produkt. Testing: Teste ulike aspekter ved koden og sørge for at ting fungerer korrekt i samsvar med brukerhistorier. Developer: Ansvar for å skrive og revidere kode. Design: Ansvar for pixelart og animasjon.
+
+
+Vi valgte å bruke prosjektmetodikken kanban. Kanban har fokus på å visualisere arbeidsflyten gjennom et project board, hvor man har tre kolonner for ting man tenker å utføre, ting man holder på med, og ting man har fullført. Kanban har som mål å begrense mengden arbeid som er pågående, slik at det er lettest mulig å holde oversikt over hva som foregår og unngå konflikter i koden. Kanban er en fleksibel fremgangsmetode, som forsøker å redusere mengden tid som går til bortkastet arbeid.Vi føler at Kanban fortsatt fungerer godt for oss. Vi er svært fornøyde med valgene vi har tatt.
+
 **Gjør et retrospektiv hvor dere vurderer prosjektet har gått. Hva har dere gjort bra, hva hadde dere gjort annerledes hvis dere begynte på nytt?**
 
 Vi er alle enig om at prosjektet har i sin helhet gått veldig bra. **Hva har vi gjort bra:**
@@ -70,8 +76,9 @@ Vi er alle enig om at prosjektet har i sin helhet gått veldig bra. **Hva har vi 
 
 **Hva hadde vi gjort annerledes:**
 
-- Hvis vi hadde startet med prosjektet nå hadde vi vektlagt god kommunikasjon fra start. Vi brukte litt tid før vi skjønte hvor viktig kommunikasjon var. 
+- Hvis vi hadde startet med prosjektet nå hadde vi vektlagt god kommunikasjon fra start. Vi brukte litt tid før vi skjønte hvor viktig kommunikasjon var for oppgaven. 
 - Vi hadde startet med en bedre plan om hva slags spill vi skulle lage.
+- Når det gjelder selve programmeringsdelen av oppgaven burde vi lest oss litt opp på libgdx før vi staret.
 
 ## Deloppgave 2:
 
@@ -185,6 +192,11 @@ Grunnet at hele spillet vårt et knyttet opp til texture måtte vi teste spillet m
 **BUG (røde monsteret)**
 - Start spillet, se at rød bug beveger seg seg i rett linje til den kolliderer med siden av skjermen, deretter snu og fly tilbake (endless loop)
 
+**BUG (Brunt og oransj monsteret)**
+- Stat spillet, set at en sort bug faller nedover i rett linje, den skal falle gjennom platformer og ut av skjermen. 
+
+
+
 
 
 
@@ -213,9 +225,48 @@ Grunnet at hele spillet vårt et knyttet opp til texture måtte vi teste spillet m
 ### **Spawning test**
 **Platform spawning**
 - Start spillet og begynn å beveg spilleren oppover platformene. Nye platformer skal bli spawnet mens kamera beveger seg oppover. De nederste platformene som er ute av kamerat syn blir borte.
-  
+
 **Fiende spawning**
 -Start spillet og begynn å beveg spilleren oppover platformene. Nye fiender skal bli spawnet på platformer når kamera beveger seg oppover. 
+
+
+### **Power Ups**
+**Rage test**
+- Beveg spiller mot en rage power up (flamme grafikk), deretter trykk på Q for å bruke den. Når brukt skal spilleren bli rød og en nedtelling i HUDEN starter. Så lenge rage != off kan spilleren kollidere med fiender. Da skal fienden forsvinne. Når nedettelingen i HUDen er ferdig vil spilleren komme tilbake til vanlig farge og det vil stå rage = off i Huden. 5 sekunder vil bli lagt til i nedtelling per rage power up som blir brukt
+
+**Platform Power up test**
+- Beveg spiller mot en rage power up (platform grafikk), deretter trykk på Q for å bruke den. En ny 32 pixel platform skal spawne der brukeren trykket Q. Den nye platformen blir 16 pixler større per platform power up som blir brukt dersom det blir brukt mer enn 1.
+
+**Multilayer respawn test**
+- I multiplayer modus drep den ene spilleren. Da skal multiplayer respawn power upen starte å spawne. Beveg den levende spilleren mot denne power upen og bruk den med Q. Når power upen blir brukt skal den døde spilleren gjenopplives. 
+
+
+### **HUD test**
+**Hud test**
+- Start spillet og se at HUDen er oppe i venster hjørnet det skal stå:
+
+1st 2nd 
+
+Rage:off
+
+Jump: W
+
+Left: A
+
+Right: D
+
+Down: S
+
+Active: Q
+
+Escape: Esq
+
+**Inventory test**
+- Beveg spilleren mot en power up eller mynt. Graffiken av dette objektet vil vises under 1st i HUDen, under grafikken skal antallet av objektet i inventory stå. 
+- Beveg spiller mot en annen power up ellet mynt som først plukket opp. Som tidligere skal grafikken av dette objektet vises i HUDen, men under 2nd
+- Trykk på Q for å bruke en power up eller mynt. Når brukt vil 1st objektet forsvinne objektet under 2nd bli flyttet til 1st. Dersom spilleren har plukket opp mer enn to objekter vil neste objekt komme opp under 2nd 
+
+
 
 
 
