@@ -271,6 +271,15 @@ Escape: Esq
 - Trykk på Q for å bruke en power up eller mynt. Når brukt vil 1st objektet forsvinne objektet under 2nd bli flyttet til 1st. Dersom spilleren har plukket opp mer enn to objekter vil neste objekt komme opp under 2nd 
 
 
+### **Pause/Resume test**
+
+**Pause test**
+- Trykk på P og se at spillet blir satt på pause.
+
+**Resume test**
+- Trykk på P når spiller et satt på pause og se at spillet starter igjen.
+
+
 
 
 
@@ -284,7 +293,7 @@ Escape: Esq
 - Beveg spilleren slik at den kolliderer med en fiende. Spilleren skal dø og spillet skal startes på nytt
 
 **Respawn test**
-- Etter spilleren dør, vil src/main/resources/Music/death.wav lydeffekten bli spilt. Deretter skal score bli satt til 0, og spilleren skal respawne på startplatformen.
+- Etter spilleren dør, vil src/main/resources/Music/death.wav lydeffekten bli spilt. Spille blir satt på pause trykk på "R" for å restarte, deretter skal score bli satt til 0, og spilleren skal respawne på startplatformen.
 
 
 
