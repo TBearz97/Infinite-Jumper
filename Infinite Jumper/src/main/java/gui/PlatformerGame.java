@@ -132,7 +132,7 @@ public class PlatformerGame implements Screen{
 		Gdx.graphics.setContinuousRendering(false);
 		if(Gdx.input.isKeyJustPressed(Keys.U)) {
 			Gdx.graphics.setContinuousRendering(true);
-			game.setScreen(new PlatformerGame(game));
+			game.setScreen(new PlatformerGame(game)); 
 			
 		}
 		D2game.ingamemusic.stop();
