@@ -3,6 +3,9 @@ package gui;
 import com.badlogic.gdx.Game;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input.Keys;
+import com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application;
+import com.badlogic.gdx.backends.lwjgl3.Lwjgl3ApplicationConfiguration;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
@@ -23,9 +26,9 @@ public class PlatformerGame implements Screen{
 	float cameraSpeed = 0.4f;
 	float maxSpeed = 1.2f;
 	private HUD hud;
-
-
-
+	
+	
+	Lwjgl3ApplicationConfiguration cfg = new Lwjgl3ApplicationConfiguration();
 
 
 	public  PlatformerGame(Game game) {
@@ -93,7 +96,9 @@ public class PlatformerGame implements Screen{
 		gameMap.update(delta);
 		gameMap.render(cam,batch);
 		
-		
+		if(Gdx.input.isKeyPressed(Keys.ESCAPE)) {
+			Gdx.app.exit();
+		}
 	
 		
 		hud.stage.getViewport().apply();

@@ -20,7 +20,7 @@ public class D2game extends Game{
 	public void create() {
 
 		batch = new SpriteBatch();
-		this.setScreen(new GUI(500, 500, this)); //Sets new screen to GUI
+		this.setScreen(new GUI(this)); //Sets new screen to GUI
 		ingamemusic2 = Gdx.audio.newMusic(Gdx.files.internal("src/main/resources/Music/mixkit-sports-rock-78.mp3"));
 		ingamemusic = Gdx.audio.newMusic(Gdx.files.internal("src/main/resources/Music/mixkit-need-for-speed-369.mp3"));
 		ingamemusic3 = Gdx.audio.newMusic(Gdx.files.internal("src/main/resources/Music/daredevil.mp3"));

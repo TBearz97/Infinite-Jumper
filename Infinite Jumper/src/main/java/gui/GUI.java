@@ -10,7 +10,7 @@ import com.badlogic.gdx.utils.Scaling;
 import com.badlogic.gdx.utils.viewport.ScalingViewport;
 
 
-public class GUI extends ScalingViewport implements Screen {
+public class GUI implements Screen {
 	public static final int PLAY_BUTTON_WIDTH = 300;
 	public static final int PLAY_BUTTON_HEIGHT = 120;
 	public static final int EXIT_BUTTON_WIDTH = 300;
@@ -33,8 +33,7 @@ public class GUI extends ScalingViewport implements Screen {
 	Texture twoPlayerButtonInactive;
 	Texture background = new Texture("InfiniteMap/Background.png");
 
-	public GUI(float worldWidth, float worldHeight, D2game game) {
-		super(Scaling.fit, worldWidth, worldHeight);
+	public GUI(D2game game) {
 		this.game = game;
 		
 		//PLAY_BUTTON_HEIGHT = Gdx.graphics.getHeight();
@@ -51,8 +50,7 @@ public class GUI extends ScalingViewport implements Screen {
 	}
 
 
-	
-		
+
 	@Override
 	public void show() {}
 
@@ -105,7 +103,6 @@ public class GUI extends ScalingViewport implements Screen {
 				game.batch.draw(twoPlayerButtonInactive, x, TWO_PLAYER_BUTTON_y, TWO_PLAYER_BUTTON_WIDTH, TWO_PLAYER_BUTTON_HEIGHT); // else draw inactive exit button
 
 			}
-
 
 		game.batch.end();
 
