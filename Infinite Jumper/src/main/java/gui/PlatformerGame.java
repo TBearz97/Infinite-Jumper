@@ -13,6 +13,7 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 
+import entities.PlayerController;
 import map.GameMap;
 import map.TiledGameMap;
 
@@ -110,19 +111,7 @@ public class PlatformerGame implements Screen{
 			restart();
 			GameMap.restart = false;
 		}
-		
-        
-		if(Gdx.input.isKeyJustPressed(Keys.P)){
-			if(paused) {
-				Gdx.graphics.setContinuousRendering(true);
-				paused = false;
-			
-			}
-			else if(!paused) {
-				pause();
-			}
-			
-		}
+
 		
 		}
 
@@ -132,13 +121,8 @@ public class PlatformerGame implements Screen{
 		D2game.ingamemusic.stop();
 		D2game.ingamemusic2.stop();
 		D2game.ingamemusic3.stop();
-		Gdx.graphics.setContinuousRendering(false);
-		if(Gdx.input.isKeyJustPressed(Keys.R)) {
-			Gdx.graphics.setContinuousRendering(true);
-			game.setScreen(new PlatformerGame(game)); 
-			
-		}
-		
+		game.setScreen(new PlatformerGame(game));
+
 		D2game.ingamemusic.play();
 	}
 
@@ -154,8 +138,7 @@ public class PlatformerGame implements Screen{
 
 	@Override
 	public void pause() {
-		Gdx.graphics.setContinuousRendering(false);
-		paused = true;
+
 	}
 
 	@Override
