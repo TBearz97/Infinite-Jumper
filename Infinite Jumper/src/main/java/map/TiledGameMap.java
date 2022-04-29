@@ -114,7 +114,9 @@ public class TiledGameMap extends GameMap {
 		}
 	}
 
-	
+	/*
+	 * Spawns a random spawnable on a platform
+	 */
 	private void spawnOnPlatform(Platform x) {
 
 		int totalRate = 0;

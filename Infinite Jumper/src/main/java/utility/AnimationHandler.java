@@ -103,7 +103,9 @@ public class AnimationHandler {
 	}
 	
 
-	
+	/*
+	 * Finds the files for the given entity and adds it to the animationhandler
+	 */
 	private void setupAnimation() {
 		String path = "target/classes/" + entType.toString();
 		path = adjustPath(path);

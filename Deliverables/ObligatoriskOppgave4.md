@@ -1,4 +1,4 @@
-# Oblig 4 â€“ *Infinite Jumper*
+# Oblig 4  *Infinite Jumper*
 Team: *Team 5* (Gruppe 5): *Mikkel, Torbjørn, Ole, Jonas, Andrei*
 
 **Project Board:**
@@ -30,25 +30,25 @@ https://github.com/TBearz97/Team-5/projects/1
 
 Retrospektiv: I løpet av de siste månende har vi blitt flinkere til å samarbeide på å programmere sammen med andre, noe vi har hatt lite erfaring med tidligere. Vi har blitt bedre til å møtes for å diskutere fremtidige oppgaver, og gi sammendrag av hva vi har gjort. Ved spørsmålet om hva som kan forbedres så føler vi at det er lite forbedringspotensialle på prosjektstrukuren sånn som den er nå. Det ble sagt at om gruppen hadde vært større kunne vi hatt problemer med kommunikasjon når det gjelder forklaring/kommentering av kode osv, men siden vi har møtes såpass ofte har dette gått veldig greit. 
 
- Jobbet med manuelle tester, power ups og HUD
+ - Jobbet med manuelle tester, power ups og HUD
 
 
 **Møte 22/04 (Mikkel, Ole, Torbjørn og Jonas tilstedet):**
 
-*Ble enige om hva alle må gjøre for at vi skal bli ferdig til oblig4 frist.
-*Briefing om strukturendring i animation handling
-*Snakket om og fikset HUD.
+- Ble enige om hva alle må gjøre for at vi skal bli ferdig til oblig4 frist.
+- Briefing om strukturendring i animation handling
+- Snakket om og fikset HUD.
 
 **Møte 26/04 (Ole, Torbjørn, Jonas, Andrei tilstede):**
 
-*Valgte tidspunkt for gruppepresentasjon
-*Diskuterte abstraksjon av klassene før ferdigstilling av prosjekt
-*Diskuterte inventory-systemet og hvordan vi ønsker det skal se ut
-*
+- Valgte tidspunkt for gruppepresentasjon
+- Diskuterte abstraksjon av klassene før ferdigstilling av prosjekt
+- Diskuterte inventory-systemet og hvordan vi ønsker det skal se ut
+
 
 **Møte 29/04 (Ole, Torbjørn, Jonas, Mikkel tilstede):**
 
-- Finpussing før innlevering 
+-  Finpussing før innlevering 
 
 
 
@@ -61,8 +61,8 @@ De fleste punktene ble nevnt i møtereferatet fra 19/4.
 Forklaring av grupperoller:
 Teamlead: Organisering av møter, fikser grupperom, dytter oppgaven videre. Tar beslutninger dersom det er uenighet. Kundekontakt: Mellomleddet mellom bedrift og kunde. Passer på at kunden opplever et bra produkt. Testing: Teste ulike aspekter ved koden og sørge for at ting fungerer korrekt i samsvar med brukerhistorier. Developer: Ansvar for å skrive og revidere kode. Design: Ansvar for pixelart og animasjon.
 
-
-Vi valgte å bruke prosjektmetodikken kanban. Kanban har fokus på å visualisere arbeidsflyten gjennom et project board, hvor man har tre kolonner for ting man tenker å utføre, ting man holder på med, og ting man har fullført. Kanban har som mål å begrense mengden arbeid som er pågående, slik at det er lettest mulig å holde oversikt over hva som foregår og unngå konflikter i koden. Kanban er en fleksibel fremgangsmetode, som forsøker å redusere mengden tid som går til bortkastet arbeid.Vi føler at Kanban fortsatt fungerer godt for oss. Vi er svært fornøyde med valgene vi har tatt.
+**Prosjektmetodikk**:
+Vi valgte å bruke prosjektmetodikken kanban. Kanban har fokus på å visualisere arbeidsflyten gjennom et project board, hvor man har tre kolonner for ting man tenker å utføre, ting man holder på med, og ting man har fullført. Kanban har som mål å begrense mengden arbeid som er pågående, slik at det er lettest mulig å holde oversikt over hva som foregår og unngå konflikter i koden. Kanban er en fleksibel fremgangsmetode, som forsøker å redusere mengden tid som går til bortkastet arbeid.Vi føler at Kanban har fungert godt for oss gjennom hele prosjektet, og vi er svært fornøyde med valgene vi har tatt.
 
 **Gjør et retrospektiv hvor dere vurderer prosjektet har gått. Hva har dere gjort bra, hva hadde dere gjort annerledes hvis dere begynte på nytt?**
 
@@ -187,7 +187,7 @@ Grunnet at hele spillet vårt et knyttet opp til texture måtte vi teste spillet m
 
 ### **Fiende bevegelse test**
 **BUG (grønne monsteret)**
-- Start spillet, gå forbi en møtende bug og se at den endrer retning når distansen er større enn 50 units (og buggen er på bakken). Sjekk for både høyre og venstre.
+- Start spillet, gå forbi en møtende grønn bug og se at den endrer retning når distansen er større enn 50 units (og buggen er på bakken). Sjekk for både høyre og venstre.
 
 **BUG (røde monsteret)**
 - Start spillet, se at rød bug beveger seg seg i rett linje til den kolliderer med siden av skjermen, deretter snu og fly tilbake (endless loop)
@@ -216,7 +216,7 @@ Grunnet at hele spillet vårt et knyttet opp til texture måtte vi teste spillet m
 - Start spillet deretter vil score gå opp med 1 per sekund 
 
 **Gold coin brukt**
-- bruk/plukk opp en gold coin så går score opp med 10
+- Beveg spilleren mot en coin deretter trykk "Q" for å bruke  gold coin så skal score gå opp med 10
 
 ### **Kamera test**
 **Kamera bevegelse**
@@ -232,17 +232,17 @@ Grunnet at hele spillet vårt et knyttet opp til texture måtte vi teste spillet m
 
 ### **Power Ups**
 **Rage test**
-- Beveg spiller mot en rage power up (flamme grafikk), deretter trykk på Q for å bruke den. Når brukt skal spilleren bli rød og en nedtelling i HUDEN starter. Så lenge rage != off kan spilleren kollidere med fiender. Da skal fienden forsvinne. Når nedettelingen i HUDen er ferdig vil spilleren komme tilbake til vanlig farge og det vil stå rage = off i Huden. 5 sekunder vil bli lagt til i nedtelling per rage power up som blir brukt
+- Beveg spiller mot en rage power up (flamme grafikk), deretter trykk på "Q" for å bruke den. Når brukt skal spilleren bli rød og en nedtelling i HUDEN starter. Så lenge rage != off kan spilleren kollidere med fiender. Da skal fienden forsvinne. Når nedettelingen i HUDen er ferdig vil spilleren komme tilbake til vanlig farge og det vil stå rage = off i Huden. 5 sekunder vil bli lagt til i nedtelling per rage power up som blir brukt
 
 **Platform Power up test**
-- Beveg spiller mot en rage power up (platform grafikk), deretter trykk på Q for å bruke den. En ny 32 pixel platform skal spawne der brukeren trykket Q. Den nye platformen blir 16 pixler større per platform power up som blir brukt dersom det blir brukt mer enn 1.
+- Beveg spiller mot en rage power up (platform grafikk), deretter trykk på "Q" for å bruke den. En ny 32 pixel platform skal spawne der brukeren trykket Q. Den nye platformen blir 16 pixler større per platform power up som blir brukt dersom det blir brukt mer enn 1.
 
 **Multilayer respawn test**
-- I multiplayer modus drep den ene spilleren. Da skal multiplayer respawn power upen starte å spawne. Beveg den levende spilleren mot denne power upen og bruk den med Q. Når power upen blir brukt skal den døde spilleren gjenopplives. 
+- I multiplayer modus drep den ene spilleren. Da skal multiplayer respawn power upen(+ graikk) starte å spawne. Beveg den levende spilleren mot denne power upen og bruk den med Q. Når power upen blir brukt skal den døde spilleren gjenopplives. 
 
 
 ### **HUD test**
-**Hud test**
+**Single player HUD test**
 - Start spillet og se at HUDen er oppe i venster hjørnet det skal stå:
 
 1st 2nd 
@@ -260,6 +260,10 @@ Down: S
 Active: Q
 
 Escape: Esq
+
+**Multiplayer HUD test**
+- Start spillet i multiplayer. En synlig HUD i både høyere og venstere skal dukke opp. Den til venstere skal være samme som single player (se test Single player HUD test). Den til høyere skal være lik, men istedet for WADSQ er knappene "Up", "Left", "Down", "Right", "Right Shift" 
+
 
 **Inventory test**
 - Beveg spilleren mot en power up eller mynt. Graffiken av dette objektet vil vises under 1st i HUDen, under grafikken skal antallet av objektet i inventory stå. 
