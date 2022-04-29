@@ -23,8 +23,7 @@ public class TiledGameMap extends GameMap {
 	Platform best;
 	List<Platform> temp;
 	boolean bestUsed = false;
-	boolean test = true;
-	
+
 
 	public TiledGameMap (HUD hud) {
 		super(hud);

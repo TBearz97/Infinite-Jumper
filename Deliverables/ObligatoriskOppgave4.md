@@ -121,6 +121,8 @@ Etter forrige obligatorisk oppgave hadde vi fått trekk på Testet. Testene våre f
 
 Vi hadde også fått trekk på brukerhistorie, dette har vi fikset opp i. 
 
+Vi har også fått brukt spotbugs for å rydde opp i koden og bugs. 
+
 #### **Klassediagram:**
 ![Klassediagram](Infinite%20Jumper%20Diagram.png "Klassediagram").
 
@@ -219,7 +221,7 @@ Grunnet at hele spillet vårt et knyttet opp til texture måtte vi teste spillet m
 
 
 
-### **DÃ¸d test**
+### **Død test**
 **Fall test**
 - Beveg spilleren slik at den ikke lenger er i kamera sitt synspunkt. Spilleren skal deretter død og spillet skal starte på nytt
 

@@ -53,8 +53,6 @@ public class Rock extends MovableEntity implements Enemy,Spawnable{
 
 	protected boolean moveY(float amount) {
 		float newY = pos.y + amount;
-		if(collisionAtNewPos(posX(), newY)) {
-		}
 		pos.y = newY;
 		grounded = false;
 		return true;

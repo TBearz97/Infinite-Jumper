@@ -20,10 +20,8 @@ public class PlatformerGame implements Screen{
 	Game game;
 	GameMap gameMap;
 	private Viewport viewport;
-	float deltaX, deltaY;
 	float cameraSpeed = 0.4f;
 	float maxSpeed = 1.2f;
-	float timeState=0f;
 	private HUD hud;
 
 
