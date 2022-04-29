@@ -129,15 +129,16 @@ public class PlatformerGame implements Screen{
 
 	public void restart() {
 		D2game.deathSound.play();
+		D2game.ingamemusic.stop();
+		D2game.ingamemusic2.stop();
+		D2game.ingamemusic3.stop();
 		Gdx.graphics.setContinuousRendering(false);
-		if(Gdx.input.isKeyJustPressed(Keys.U)) {
+		if(Gdx.input.isKeyJustPressed(Keys.R)) {
 			Gdx.graphics.setContinuousRendering(true);
 			game.setScreen(new PlatformerGame(game)); 
 			
 		}
-		D2game.ingamemusic.stop();
-		D2game.ingamemusic2.stop();
-		D2game.ingamemusic3.stop();
+		
 		D2game.ingamemusic.play();
 	}
 

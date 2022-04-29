@@ -45,6 +45,9 @@ public class HUD implements Disposable{
 	private static Image left = new Image(new Texture("ControllerImages/A.png"));
 	private static Image right = new Image(new Texture("ControllerImages/D.png"));
 	private static Image active = new Image(new Texture("ControllerImages/Q.png"));
+	private static Image pause = new Image(new Texture("ControllerImages/P.png"));
+	private static Image exit = new Image(new Texture("ControllerImages/Esc.png"));
+	private static Image restart = new Image(new Texture("ControllerImages/ResetPanel.png"));
 	
 	
 	private Player player2;
@@ -93,6 +96,8 @@ public class HUD implements Disposable{
 	    table.setFillParent(true);
 	    table.add(scoreLabel).expandX();
 	    
+			
+	    
 	    Table invTable = new Table();
 	    invTable.top().left();
 	    invTable.row();
@@ -111,6 +116,14 @@ public class HUD implements Disposable{
 	    invTable.setFillParent(true);
 	    invTable.add(rage);
 	    invTable.add(rageTime);
+	    invTable.row();
+	    invTable.setFillParent(true);
+	    invTable.add(new Label("Pause", new Label.LabelStyle(new BitmapFont(), Color.WHITE)));
+	    invTable.add(pause);
+	    invTable.row();
+	    invTable.setFillParent(true);
+	    invTable.add(new Label("Exit", new Label.LabelStyle(new BitmapFont(), Color.WHITE)));
+	    invTable.add(exit);
 	    invTable.row();
 	    invTable.setFillParent(true);
 	    invTable.add(new Label("Jump", new Label.LabelStyle(new BitmapFont(), Color.WHITE)));
@@ -171,13 +184,20 @@ public class HUD implements Disposable{
 	    player2Inv.add(new Label("Active", new Label.LabelStyle(new BitmapFont(), Color.WHITE)));
 	    player2Inv.add(player2active);
 	    
+	    
+	    invTable.row();
+	    invTable.setFillParent(true);
+	    invTable.add(restart);
+		stage.addActor(invTable);
+	    
+	    
 	    stage.addActor(table); //Adds tables to stage
 	    stage.addActor(invTable);
 	    if (gui.GUI.MultiPlayer)
 	    	stage.addActor(player2Inv);
 	}
 	
-	@Override  
+	@Override
 	public void dispose() {
 		stage.dispose();
 		
@@ -270,6 +290,10 @@ public class HUD implements Disposable{
 	public static void addScore(int amount) {
 		Score+=amount;
 	    scoreLabel.setText(String.format("%06d", Score));
+	}
+	
+	public static void restarPanel() {
+		;
 	}
 	
 	public static Label getScoreLabel() {
