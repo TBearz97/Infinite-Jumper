@@ -45,10 +45,8 @@ public class HUD implements Disposable{
 	private static Image left = new Image(new Texture("ControllerImages/A.png"));
 	private static Image right = new Image(new Texture("ControllerImages/D.png"));
 	private static Image active = new Image(new Texture("ControllerImages/Q.png"));
-	private static Image pause = new Image(new Texture("ControllerImages/P.png"));
 	private static Image exit = new Image(new Texture("ControllerImages/Esc.png"));
-	private static Image restart = new Image(new Texture("ControllerImages/ResetPanel.png"));
-	
+
 	
 	private Player player2;
 	private static Label player2fstInvAmount;
@@ -118,10 +116,6 @@ public class HUD implements Disposable{
 	    invTable.add(rageTime);
 	    invTable.row();
 	    invTable.setFillParent(true);
-	    invTable.add(new Label("Pause", new Label.LabelStyle(new BitmapFont(), Color.WHITE)));
-	    invTable.add(pause);
-	    invTable.row();
-	    invTable.setFillParent(true);
 	    invTable.add(new Label("Exit", new Label.LabelStyle(new BitmapFont(), Color.WHITE)));
 	    invTable.add(exit);
 	    invTable.row();
@@ -187,7 +181,6 @@ public class HUD implements Disposable{
 	    
 	    invTable.row();
 	    invTable.setFillParent(true);
-	    invTable.add(restart);
 		stage.addActor(invTable);
 	    
 	    
