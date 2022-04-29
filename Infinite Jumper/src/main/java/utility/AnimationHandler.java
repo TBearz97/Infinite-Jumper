@@ -105,7 +105,7 @@ public class AnimationHandler {
 
 	
 	private void setupAnimation() {
-		String path = "src/main/resources/" + entType.toString();
+		String path = "target/classes/" + entType.toString();
 		path = adjustPath(path);
 		
 		File dir = new File(path);
